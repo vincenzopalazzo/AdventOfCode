@@ -30,6 +30,8 @@ Solved with [Roc](https://github.com/roc-lang/roc) (0.1.0) and the [basic-cli](h
   "red" property>`. Hand-rolled JSON parser (no JSON builtin in 0.1.0).
 - Day 13: [Knights of the Dinner Table](day13/main.roc) - reads the happiness pairs
   on stdin and prints `part1 <optimal arrangement>` and `part2 <optimal with you added>`.
+- Day 14: [Reindeer Olympics](day14/main.roc) - reads the reindeer specs on stdin and
+  prints `part1 <winning distance after 2503s>` and `part2 <points of the leader>`.
 
 ```bash
 roc run day1/main.roc < inputs/aoc2015_day1.in
@@ -45,6 +47,7 @@ roc run day10/main.roc < inputs/aoc2015_day10.in
 roc run day11/main.roc < inputs/aoc2015_day11.in
 roc run day12/main.roc < inputs/aoc2015_day12.in
 roc run day13/main.roc < inputs/aoc2015_day13.in
+roc run day14/main.roc < inputs/aoc2015_day14.in
 ```
 
 ## License
