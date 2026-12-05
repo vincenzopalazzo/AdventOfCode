@@ -8,11 +8,15 @@ Solved with [Roc](https://github.com/roc-lang/roc) (0.1.0) and the [basic-cli](h
   on stdin and prints `part1 <paper ft²>` and `part2 <ribbon ft>`.
 - Day 3: [Perfectly Spherical Houses in a Vacuum](day3/main.roc) - reads the moves on
   stdin and prints `part1 <houses>` and `part2 <houses with Robo-Santa>`.
+- Day 4: [The Ideal Stocking Stuffer](day4/main.roc) - reads the secret key on
+  stdin and prints `part1 <lowest n>` and `part2 <lowest n for six zeroes>`.
+  MD5 implemented in pure Roc (no Crypto builtin for MD5 in 0.1.0).
 
 ```bash
 roc run day1/main.roc < inputs/aoc2015_day1.in
 roc run day2/main.roc < inputs/aoc2015_day2.in
 roc run day3/main.roc < inputs/aoc2015_day3.in
+roc run day4/main.roc < inputs/aoc2015_day4.in
 ```
 
 ## License
