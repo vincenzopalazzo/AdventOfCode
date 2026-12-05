@@ -4,9 +4,12 @@ Solved with [Roc](https://github.com/roc-lang/roc) (0.1.0) and the [basic-cli](h
 
 - Day 1: [Not Quite Lisp](day1/main.roc) - reads the instructions on stdin and prints
   `part1 <floor>` and `part2 <position>`.
+- Day 2: [I Was Told There Would Be No Math](day2/main.roc) - reads the box dimensions
+  on stdin and prints `part1 <paper ft²>` and `part2 <ribbon ft>`.
 
 ```bash
 roc run day1/main.roc < inputs/aoc2015_day1.in
+roc run day2/main.roc < inputs/aoc2015_day2.in
 ```
 
 ## License
