@@ -13,6 +13,8 @@ Solved with [Roc](https://github.com/roc-lang/roc) (0.1.0) and the [basic-cli](h
   MD5 implemented in pure Roc (no Crypto builtin for MD5 in 0.1.0).
 - Day 5: [Doesn't He Have Intern-Elves For This?](day5/main.roc) - reads the
   strings on stdin and prints `part1 <nice count>` and `part2 <nice count>`.
+- Day 6: [Probably a Fire Hazard](day6/main.roc) - reads the light instructions on
+  stdin and prints `part1 <lit count>` and `part2 <total brightness>`.
 
 ```bash
 roc run day1/main.roc < inputs/aoc2015_day1.in
@@ -20,6 +22,7 @@ roc run day2/main.roc < inputs/aoc2015_day2.in
 roc run day3/main.roc < inputs/aoc2015_day3.in
 roc run day4/main.roc < inputs/aoc2015_day4.in
 roc run day5/main.roc < inputs/aoc2015_day5.in
+roc run day6/main.roc < inputs/aoc2015_day6.in
 ```
 
 ## License
