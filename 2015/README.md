@@ -15,6 +15,8 @@ Solved with [Roc](https://github.com/roc-lang/roc) (0.1.0) and the [basic-cli](h
   strings on stdin and prints `part1 <nice count>` and `part2 <nice count>`.
 - Day 6: [Probably a Fire Hazard](day6/main.roc) - reads the light instructions on
   stdin and prints `part1 <lit count>` and `part2 <total brightness>`.
+- Day 7: [Some Assembly Required](day7/main.roc) - reads the circuit instructions
+  on stdin and prints `part1 <wire a>` and `part2 <wire a with b overridden>`.
 
 ```bash
 roc run day1/main.roc < inputs/aoc2015_day1.in
@@ -23,6 +25,7 @@ roc run day3/main.roc < inputs/aoc2015_day3.in
 roc run day4/main.roc < inputs/aoc2015_day4.in
 roc run day5/main.roc < inputs/aoc2015_day5.in
 roc run day6/main.roc < inputs/aoc2015_day6.in
+roc run day7/main.roc < inputs/aoc2015_day7.in
 ```
 
 ## License
