@@ -25,6 +25,9 @@ Solved with [Roc](https://github.com/roc-lang/roc) (0.1.0) and the [basic-cli](h
   stdin and prints `part1 <length after 40>` and `part2 <length after 50>`.
 - Day 11: [Corporate Policy](day11/main.roc) - reads the seed on stdin and prints
   `part1 <next password>` and `part2 <the one after that>`.
+- Day 12: [JSAbacusFramework.io](day12/main.roc) - reads the JSON document on stdin
+  and prints `part1 <sum of all numbers>` and `part2 <sum, ignoring objects with a
+  "red" property>`. Hand-rolled JSON parser (no JSON builtin in 0.1.0).
 
 ```bash
 roc run day1/main.roc < inputs/aoc2015_day1.in
@@ -38,6 +41,7 @@ roc run day8/main.roc < inputs/aoc2015_day8.in
 roc run day9/main.roc < inputs/aoc2015_day9.in
 roc run day10/main.roc < inputs/aoc2015_day10.in
 roc run day11/main.roc < inputs/aoc2015_day11.in
+roc run day12/main.roc < inputs/aoc2015_day12.in
 ```
 
 ## License
