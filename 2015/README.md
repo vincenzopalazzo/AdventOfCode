@@ -28,6 +28,8 @@ Solved with [Roc](https://github.com/roc-lang/roc) (0.1.0) and the [basic-cli](h
 - Day 12: [JSAbacusFramework.io](day12/main.roc) - reads the JSON document on stdin
   and prints `part1 <sum of all numbers>` and `part2 <sum, ignoring objects with a
   "red" property>`. Hand-rolled JSON parser (no JSON builtin in 0.1.0).
+- Day 13: [Knights of the Dinner Table](day13/main.roc) - reads the happiness pairs
+  on stdin and prints `part1 <optimal arrangement>` and `part2 <optimal with you added>`.
 
 ```bash
 roc run day1/main.roc < inputs/aoc2015_day1.in
@@ -42,6 +44,7 @@ roc run day9/main.roc < inputs/aoc2015_day9.in
 roc run day10/main.roc < inputs/aoc2015_day10.in
 roc run day11/main.roc < inputs/aoc2015_day11.in
 roc run day12/main.roc < inputs/aoc2015_day12.in
+roc run day13/main.roc < inputs/aoc2015_day13.in
 ```
 
 ## License
