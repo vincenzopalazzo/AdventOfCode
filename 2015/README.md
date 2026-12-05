@@ -19,6 +19,8 @@ Solved with [Roc](https://github.com/roc-lang/roc) (0.1.0) and the [basic-cli](h
   on stdin and prints `part1 <wire a>` and `part2 <wire a with b overridden>`.
 - Day 8: [Matchsticks](day8/main.roc) - reads the string literals on stdin and
   prints `part1 <code minus memory>` and `part2 <encoded increase>`.
+- Day 9: [All in a Single Night](day9/main.roc) - reads the distances on stdin and
+  prints `part1 <shortest route>` and `part2 <longest route>`.
 
 ```bash
 roc run day1/main.roc < inputs/aoc2015_day1.in
@@ -29,6 +31,7 @@ roc run day5/main.roc < inputs/aoc2015_day5.in
 roc run day6/main.roc < inputs/aoc2015_day6.in
 roc run day7/main.roc < inputs/aoc2015_day7.in
 roc run day8/main.roc < inputs/aoc2015_day8.in
+roc run day9/main.roc < inputs/aoc2015_day9.in
 ```
 
 ## License
