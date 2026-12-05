@@ -50,7 +50,7 @@ roc run day11/main.roc < inputs/aoc2015_day11.in
 roc run day12/main.roc < inputs/aoc2015_day12.in
 roc run day13/main.roc < inputs/aoc2015_day13.in
 roc run day14/main.roc < inputs/aoc2015_day14.in
-roc run day15/main.roc < inputs/aoc2015_day15.in
+roc run day16/main.roc < inputs/aoc2015_day16.in
 ```
 
 ## License
