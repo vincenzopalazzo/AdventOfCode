@@ -32,6 +32,8 @@ Solved with [Roc](https://github.com/roc-lang/roc) (0.1.0) and the [basic-cli](h
   on stdin and prints `part1 <optimal arrangement>` and `part2 <optimal with you added>`.
 - Day 14: [Reindeer Olympics](day14/main.roc) - reads the reindeer specs on stdin and
   prints `part1 <winning distance after 2503s>` and `part2 <points of the leader>`.
+- Day 15: [Science for Hungry People](day15/main.roc) - reads the ingredients on stdin and
+  prints `part1 <best score>` and `part2 <best 500-calorie score>`.
 
 ```bash
 roc run day1/main.roc < inputs/aoc2015_day1.in
@@ -48,6 +50,7 @@ roc run day11/main.roc < inputs/aoc2015_day11.in
 roc run day12/main.roc < inputs/aoc2015_day12.in
 roc run day13/main.roc < inputs/aoc2015_day13.in
 roc run day14/main.roc < inputs/aoc2015_day14.in
+roc run day15/main.roc < inputs/aoc2015_day15.in
 ```
 
 ## License
