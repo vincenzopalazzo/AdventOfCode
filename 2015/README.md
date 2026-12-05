@@ -11,12 +11,15 @@ Solved with [Roc](https://github.com/roc-lang/roc) (0.1.0) and the [basic-cli](h
 - Day 4: [The Ideal Stocking Stuffer](day4/main.roc) - reads the secret key on
   stdin and prints `part1 <lowest n>` and `part2 <lowest n for six zeroes>`.
   MD5 implemented in pure Roc (no Crypto builtin for MD5 in 0.1.0).
+- Day 5: [Doesn't He Have Intern-Elves For This?](day5/main.roc) - reads the
+  strings on stdin and prints `part1 <nice count>` and `part2 <nice count>`.
 
 ```bash
 roc run day1/main.roc < inputs/aoc2015_day1.in
 roc run day2/main.roc < inputs/aoc2015_day2.in
 roc run day3/main.roc < inputs/aoc2015_day3.in
 roc run day4/main.roc < inputs/aoc2015_day4.in
+roc run day5/main.roc < inputs/aoc2015_day5.in
 ```
 
 ## License
