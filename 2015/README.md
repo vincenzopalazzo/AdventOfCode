@@ -6,10 +6,13 @@ Solved with [Roc](https://github.com/roc-lang/roc) (0.1.0) and the [basic-cli](h
   `part1 <floor>` and `part2 <position>`.
 - Day 2: [I Was Told There Would Be No Math](day2/main.roc) - reads the box dimensions
   on stdin and prints `part1 <paper ft²>` and `part2 <ribbon ft>`.
+- Day 3: [Perfectly Spherical Houses in a Vacuum](day3/main.roc) - reads the moves on
+  stdin and prints `part1 <houses>` and `part2 <houses with Robo-Santa>`.
 
 ```bash
 roc run day1/main.roc < inputs/aoc2015_day1.in
 roc run day2/main.roc < inputs/aoc2015_day2.in
+roc run day3/main.roc < inputs/aoc2015_day3.in
 ```
 
 ## License
