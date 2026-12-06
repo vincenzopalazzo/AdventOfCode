@@ -18,6 +18,7 @@ import daythirteen
 import dayfourteen
 import dayfifteen
 import daysixteen
+import dayseventeen
 
 struct AdventureOfCode {
 mut:
@@ -149,6 +150,12 @@ fn main() {
 		}
 		'16_2' {
 			println(daysixteen.packet_expression_value(conf.input))
+		}
+		'17_1' {
+			println(dayseventeen.max_height(conf.input))
+		}
+		'17_2' {
+			println(dayseventeen.velocity_count(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
