@@ -17,6 +17,7 @@ import daytwelve
 import daythirteen
 import dayfourteen
 import dayfifteen
+import daysixteen
 
 struct AdventureOfCode {
 mut:
@@ -142,6 +143,12 @@ fn main() {
 		}
 		'15_2' {
 			println(dayfifteen.lowest_risk_tiled(conf.input))
+		}
+		'16_1' {
+			println(daysixteen.packet_version_sum(conf.input))
+		}
+		'16_2' {
+			println(daysixteen.packet_expression_value(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
