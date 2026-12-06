@@ -11,6 +11,7 @@ import daysix
 import dayseven
 import dayeight
 import daynine
+import dayten
 
 struct AdventureOfCode {
 mut:
@@ -100,6 +101,12 @@ fn main() {
 		}
 		'9_2' {
 			println(daynine.largest_basins_product(conf.input))
+		}
+		'10_1' {
+			println(dayten.syntax_error_score(conf.input))
+		}
+		'10_2' {
+			println(dayten.middle_autocomplete_score(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
