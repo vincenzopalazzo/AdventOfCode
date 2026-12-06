@@ -25,6 +25,7 @@ that it is [v lang](https://vlang.io/)
 - Day 15: Chiton (part 1 & 2, 2021-12-06, AoC accepted)
 - Day 16: Packet Decoder (part 1 & 2, 2021-12-06, AoC accepted)
 - Day 17: Trick Shot (part 1 & 2, 2021-12-06, AoC accepted)
+- Day 18: Snailfish (part 1 & 2, 2021-12-06, AoC accepted)
 
 Run: `./adventure2021 -d 4 -b 1 -i inputs/4.txt`
 
@@ -70,5 +71,5 @@ DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
 OR OTHER DEALINGS IN THE SOFTWARE.
 - Day 15: Chiton (part 1 & 2, 2021-12-06, AoC accepted)
 - Day 16: Packet Decoder (part 1 & 2, 2021-12-06, AoC accepted)
-- Day 16: Packet Decoder (part 1 & 2, 2021-12-06, AoC accepted)
 - Day 17: Trick Shot (part 1 & 2, 2021-12-06, AoC accepted)
+- Day 18: Snailfish (part 1 & 2, 2021-12-06, AoC accepted)

@@ -19,6 +19,7 @@ import dayfourteen
 import dayfifteen
 import daysixteen
 import dayseventeen
+import dayeighteen
 
 struct AdventureOfCode {
 mut:
@@ -156,6 +157,12 @@ fn main() {
 		}
 		'17_2' {
 			println(dayseventeen.velocity_count(conf.input))
+		}
+		'18_1' {
+			println(dayeighteen.sum_magnitude(conf.input))
+		}
+		'18_2' {
+			println(dayeighteen.max_magnitude(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
