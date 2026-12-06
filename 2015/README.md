@@ -34,6 +34,14 @@ Solved with [Roc](https://github.com/roc-lang/roc) (0.1.0) and the [basic-cli](h
   prints `part1 <winning distance after 2503s>` and `part2 <points of the leader>`.
 - Day 15: [Science for Hungry People](day15/main.roc) - reads the ingredients on stdin and
   prints `part1 <best score>` and `part2 <best 500-calorie score>`.
+- Day 16: [Aunt Sue](day16/main.roc) - reads the sue memories on stdin and prints
+  `part1 <which sue>` and `part2 <which sue with ranged-out reads>`.
+- Day 17: [No Such Thing as Too Much](day17/main.roc) - reads the container sizes on stdin and
+  prints `part1 <number of combinations>` and `part2 <number using the fewest containers>`.
+- Day 18: [Like a GIF For Your Yard](day18/main.roc) - reads the light grid on stdin and
+  prints `part1 <number of lit lights after 100 steps>` and `part2 <lit with corners stuck on>`.
+- Day 19: [Medicine for Rudolph](day19/main.roc) - reads the replacement rules and the molecule on
+  stdin and prints `part1 <number of distinct molecules>` and `part2 <fewest steps from e>`.
 
 ```bash
 roc run day1/main.roc < inputs/aoc2015_day1.in
@@ -50,7 +58,11 @@ roc run day11/main.roc < inputs/aoc2015_day11.in
 roc run day12/main.roc < inputs/aoc2015_day12.in
 roc run day13/main.roc < inputs/aoc2015_day13.in
 roc run day14/main.roc < inputs/aoc2015_day14.in
+roc run day15/main.roc < inputs/aoc2015_day15.in
+roc run day16/main.roc < inputs/aoc2015_day16.in
+roc run day17/main.roc < inputs/aoc2015_day17.in
 roc run day18/main.roc < inputs/aoc2015_day18.in
+roc run day19/main.roc < inputs/aoc2015_day19.in
 ```
 
 ## License
