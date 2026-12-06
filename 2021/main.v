@@ -7,6 +7,7 @@ import daytwo
 import daythree
 import dayfour
 import dayfive
+import daysix
 
 struct AdventureOfCode {
 mut:
@@ -72,6 +73,12 @@ fn main() {
 		}
 		'5_2' {
 			println(dayfive.hydrothermal_overlap_all(conf.input))
+		}
+		'6_1' {
+			println(daysix.lanternfish_80(conf.input))
+		}
+		'6_2' {
+			println(daysix.lanternfish_256(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
