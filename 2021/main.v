@@ -15,6 +15,7 @@ import dayten
 import dayeleven
 import daytwelve
 import daythirteen
+import dayfourteen
 
 struct AdventureOfCode {
 mut:
@@ -128,6 +129,12 @@ fn main() {
 		}
 		'13_2' {
 			println(daythirteen.folded_code(conf.input))
+		}
+		'14_1' {
+			println(dayfourteen.polymer_difference_10(conf.input))
+		}
+		'14_2' {
+			println(dayfourteen.polymer_difference_40(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
