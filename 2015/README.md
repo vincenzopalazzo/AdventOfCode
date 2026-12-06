@@ -44,6 +44,8 @@ Solved with [Roc](https://github.com/roc-lang/roc) (0.1.0) and the [basic-cli](h
   stdin and prints `part1 <number of distinct molecules>` and `part2 <fewest steps from e>`.
 - Day 20: [Infinite Elves and Infinite Houses](day20/main.roc) - reads the threshold on
   stdin and prints `part1 <lowest house for 10x presents>` and `part2 <lowest house with 50-house cap>`.
+- Day 21: [RPG Simulator 20XX](day21/main.roc) - reads the boss stats on
+  stdin and prints `part1 <cheapest gold spent to win>` and `part2 <most gold spent and still lose>`.
 
 ```bash
 roc run day1/main.roc < inputs/aoc2015_day1.in
@@ -66,6 +68,7 @@ roc run day17/main.roc < inputs/aoc2015_day17.in
 roc run day18/main.roc < inputs/aoc2015_day18.in
 roc run day19/main.roc < inputs/aoc2015_day19.in
 roc run day20/main.roc < inputs/aoc2015_day20.in
+roc run day21/main.roc < inputs/aoc2015_day21.in
 ```
 
 ## License
