@@ -13,6 +13,7 @@ import dayeight
 import daynine
 import dayten
 import dayeleven
+import daytwelve
 
 struct AdventureOfCode {
 mut:
@@ -114,6 +115,12 @@ fn main() {
 		}
 		'11_2' {
 			println(dayeleven.first_sync_step(conf.input))
+		}
+		'12_1' {
+			println(daytwelve.count_paths_once(conf.input))
+		}
+		'12_2' {
+			println(daytwelve.count_paths_twice(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
