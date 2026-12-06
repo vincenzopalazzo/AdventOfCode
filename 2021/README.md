@@ -30,6 +30,7 @@ that it is [v lang](https://vlang.io/)
 - Day 20: Trench Map (part 1 & 2, 2021-12-06, AoC accepted, 5359/12333)
 - Day 21: Dirac Dice (part 1 & 2, 2021-12-06, AoC accepted, 1004670/492043106122795)
 - Day 22: Reactor Reboot (part 1 & 2, 2021-12-06, AoC accepted, 587097/1359673068597669)
+- Day 23: Amphipod (part 1 & 2, 2021-12-06, AoC accepted, 15111/47625)
 
 Run: `./adventure2021 -d 4 -b 1 -i inputs/4.txt`
 
@@ -81,3 +82,4 @@ OR OTHER DEALINGS IN THE SOFTWARE.
 - Day 20: Trench Map (part 1 & 2, 2021-12-06, AoC accepted, 5359/12333)
 - Day 21: Dirac Dice (part 1 & 2, 2021-12-06, AoC accepted, 1004670/492043106122795)
 - Day 22: Reactor Reboot (part 1 & 2, 2021-12-06, AoC accepted, 587097/1359673068597669)
+- Day 23: Amphipod (part 1 & 2, 2021-12-06, AoC accepted, 15111/47625)
