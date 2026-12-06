@@ -20,6 +20,7 @@ import dayfifteen
 import daysixteen
 import dayseventeen
 import dayeighteen
+import daynineteen
 
 struct AdventureOfCode {
 mut:
@@ -163,6 +164,12 @@ fn main() {
 		}
 		'18_2' {
 			println(dayeighteen.max_magnitude(conf.input))
+		}
+		'19_1' {
+			println(daynineteen.beacon_count(conf.input))
+		}
+		'19_2' {
+			println(daynineteen.max_manhattan(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')

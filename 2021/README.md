@@ -26,6 +26,7 @@ that it is [v lang](https://vlang.io/)
 - Day 16: Packet Decoder (part 1 & 2, 2021-12-06, AoC accepted)
 - Day 17: Trick Shot (part 1 & 2, 2021-12-06, AoC accepted)
 - Day 18: Snailfish (part 1 & 2, 2021-12-06, AoC accepted)
+- Day 19: Beacon Scanner (part 1 & 2, 2021-12-06, AoC accepted, 483/14804)
 
 Run: `./adventure2021 -d 4 -b 1 -i inputs/4.txt`
 
@@ -73,3 +74,4 @@ OR OTHER DEALINGS IN THE SOFTWARE.
 - Day 16: Packet Decoder (part 1 & 2, 2021-12-06, AoC accepted)
 - Day 17: Trick Shot (part 1 & 2, 2021-12-06, AoC accepted)
 - Day 18: Snailfish (part 1 & 2, 2021-12-06, AoC accepted)
+- Day 19: Beacon Scanner (part 1 & 2, 2021-12-06, AoC accepted, 483/14804)
