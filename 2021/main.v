@@ -26,6 +26,7 @@ import daytwentyone
 import daytwentytwo
 import daytwentythree
 import daytwentyfour
+import daytwentyfive
 
 struct AdventureOfCode {
 mut:
@@ -205,6 +206,9 @@ fn main() {
 		}
 		'24_2' {
 			println(daytwentyfour.smallest_model(conf.input))
+		}
+		'25_1' {
+			println(daytwentyfive.stop_step(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')

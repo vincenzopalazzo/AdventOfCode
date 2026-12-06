@@ -85,3 +85,4 @@ OR OTHER DEALINGS IN THE SOFTWARE.
 - Day 22: Reactor Reboot (part 1 & 2, 2021-12-06, AoC accepted, 587097/1359673068597669)
 - Day 23: Amphipod (part 1 & 2, 2021-12-06, AoC accepted, 15111/47625)
 - Day 24: Arithmetic Logic Unit (part 1 & 2, 2021-12-06, AoC accepted, 91398299697996/41171183141291)
+- Day 25: Sea Cucumber (part 1, 2021-12-07, AoC accepted, 489)
