@@ -10,6 +10,7 @@ import dayfive
 import daysix
 import dayseven
 import dayeight
+import daynine
 
 struct AdventureOfCode {
 mut:
@@ -93,6 +94,12 @@ fn main() {
 		}
 		'8_2' {
 			println(dayeight.sum_outputs(conf.input))
+		}
+		'9_1' {
+			println(daynine.risk_level_sum(conf.input))
+		}
+		'9_2' {
+			println(daynine.largest_basins_product(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')

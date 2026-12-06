@@ -16,6 +16,7 @@ that it is [v lang](https://vlang.io/)
 - Day 6: Lanternfish (part 1 & 2, 2021-12-06, AoC accepted)
 - Day 7: The Treachery of Whales (part 1 & 2, 2021-12-06, AoC accepted)
 - Day 8: Seven Segment Search (part 1 & 2, 2021-12-06, AoC accepted)
+- Day 9: Smoke Basin (part 1 & 2, 2021-12-06, AoC accepted)
 
 Run: `./adventure2021 -d 4 -b 1 -i inputs/4.txt`
 
