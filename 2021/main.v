@@ -12,6 +12,7 @@ import dayseven
 import dayeight
 import daynine
 import dayten
+import dayeleven
 
 struct AdventureOfCode {
 mut:
@@ -107,6 +108,12 @@ fn main() {
 		}
 		'10_2' {
 			println(dayten.middle_autocomplete_score(conf.input))
+		}
+		'11_1' {
+			println(dayeleven.flashes_after_100(conf.input))
+		}
+		'11_2' {
+			println(dayeleven.first_sync_step(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
