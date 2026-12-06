@@ -22,6 +22,7 @@ import dayseventeen
 import dayeighteen
 import daynineteen
 import daytwenty
+import daytwentyone
 
 struct AdventureOfCode {
 mut:
@@ -177,6 +178,12 @@ fn main() {
 		}
 		'20_2' {
 			println(daytwenty.lit_fifty(conf.input))
+		}
+		'21_1' {
+			println(daytwentyone.practice_game(conf.input))
+		}
+		'21_2' {
+			println(daytwentyone.dirac_dice(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
