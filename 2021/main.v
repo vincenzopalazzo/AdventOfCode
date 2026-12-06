@@ -25,6 +25,7 @@ import daytwenty
 import daytwentyone
 import daytwentytwo
 import daytwentythree
+import daytwentyfour
 
 struct AdventureOfCode {
 mut:
@@ -198,6 +199,12 @@ fn main() {
 		}
 		'23_2' {
 			println(daytwentythree.min_energy(conf.input))
+		}
+		'24_1' {
+			println(daytwentyfour.largest_model(conf.input))
+		}
+		'24_2' {
+			println(daytwentyfour.smallest_model(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
