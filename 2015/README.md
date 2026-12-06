@@ -48,6 +48,8 @@ Solved with [Roc](https://github.com/roc-lang/roc) (0.1.0) and the [basic-cli](h
   stdin and prints `part1 <cheapest gold spent to win>` and `part2 <most gold spent and still lose>`.
 - Day 22: [Wizard Simulator 20XX](day22/main.roc) - reads the boss stats on
   stdin and prints `part1 <least mana spent to win>` and `part2 <least mana spent to win on hard>`.
+- Day 23: [Opening the Turing Lock](day23/main.roc) - reads the bytecode on
+  stdin and prints `part1 <register b with a=0>` and `part2 <register b with a=1>`.
 
 ```bash
 roc run day1/main.roc < inputs/aoc2015_day1.in
@@ -72,6 +74,7 @@ roc run day19/main.roc < inputs/aoc2015_day19.in
 roc run day20/main.roc < inputs/aoc2015_day20.in
 roc run day21/main.roc < inputs/aoc2015_day21.in
 roc run day22/main.roc < inputs/aoc2015_day22.in
+roc run day23/main.roc < inputs/aoc2015_day23.in
 ```
 
 ## License
