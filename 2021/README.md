@@ -6,6 +6,15 @@ all the solution are made executable under only one main.
 The name "If it is not experimental it is no fun" it is referer to the programming language user,
 that it is [v lang](https://vlang.io/)
 
+### Days
+
+- Day 1: sonar sweep (part 1 & 2)
+- Day 2: dive (part 1 & 2)
+- Day 3: binary diagnostics (part 1 & 2)
+- Day 4: Giant Squid (part 1 & 2, 2021-12-06, AoC accepted)
+
+Run: `./adventure2021 -d 4 -b 1 -i inputs/4.txt`
+
 You can compile the source with the following code
 
 ```bash

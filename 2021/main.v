@@ -5,6 +5,7 @@ import flag
 import dayone
 import daytwo
 import daythree
+import dayfour
 
 struct AdventureOfCode {
 mut:
@@ -58,6 +59,12 @@ fn main() {
 		}
 		'3_2' {
 			println(daythree.calculate_life_support(conf.input))
+		}
+		'4_1' {
+			println(dayfour.bingo_first_score(conf.input))
+		}
+		'4_2' {
+			println(dayfour.bingo_last_score(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
