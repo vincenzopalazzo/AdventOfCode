@@ -9,6 +9,7 @@ import dayfour
 import dayfive
 import daysix
 import dayseven
+import dayeight
 
 struct AdventureOfCode {
 mut:
@@ -86,6 +87,12 @@ fn main() {
 		}
 		'7_2' {
 			println(dayseven.align_cheapest_crab(conf.input))
+		}
+		'8_1' {
+			println(dayeight.count_easy(conf.input))
+		}
+		'8_2' {
+			println(dayeight.sum_outputs(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
