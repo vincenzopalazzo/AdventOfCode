@@ -16,6 +16,7 @@ import dayeleven
 import daytwelve
 import daythirteen
 import dayfourteen
+import dayfifteen
 
 struct AdventureOfCode {
 mut:
@@ -135,6 +136,12 @@ fn main() {
 		}
 		'14_2' {
 			println(dayfourteen.polymer_difference_40(conf.input))
+		}
+		'15_1' {
+			println(dayfifteen.lowest_risk(conf.input))
+		}
+		'15_2' {
+			println(dayfifteen.lowest_risk_tiled(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')

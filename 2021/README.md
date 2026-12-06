@@ -22,6 +22,7 @@ that it is [v lang](https://vlang.io/)
 - Day 12: Passage Pathing (part 1 & 2, 2021-12-06, AoC accepted)
 - Day 13: Transparent Origami (part 1 & 2, 2021-12-06, AoC accepted)
 - Day 14: Extended Polymerization (part 1 & 2, 2021-12-06, AoC accepted)
+- Day 15: Chiton (part 1 & 2, 2021-12-06, AoC accepted)
 
 Run: `./adventure2021 -d 4 -b 1 -i inputs/4.txt`
 
