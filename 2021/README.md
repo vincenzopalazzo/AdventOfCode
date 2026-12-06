@@ -12,6 +12,7 @@ that it is [v lang](https://vlang.io/)
 - Day 2: dive (part 1 & 2)
 - Day 3: binary diagnostics (part 1 & 2)
 - Day 4: Giant Squid (part 1 & 2, 2021-12-06, AoC accepted)
+- Day 5: Hydrothermal Venture (part 1 & 2, 2021-12-06, AoC accepted)
 
 Run: `./adventure2021 -d 4 -b 1 -i inputs/4.txt`
 
