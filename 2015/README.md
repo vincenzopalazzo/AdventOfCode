@@ -42,6 +42,8 @@ Solved with [Roc](https://github.com/roc-lang/roc) (0.1.0) and the [basic-cli](h
   prints `part1 <number of lit lights after 100 steps>` and `part2 <lit with corners stuck on>`.
 - Day 19: [Medicine for Rudolph](day19/main.roc) - reads the replacement rules and the molecule on
   stdin and prints `part1 <number of distinct molecules>` and `part2 <fewest steps from e>`.
+- Day 20: [Infinite Elves and Infinite Houses](day20/main.roc) - reads the threshold on
+  stdin and prints `part1 <lowest house for 10x presents>` and `part2 <lowest house with 50-house cap>`.
 
 ```bash
 roc run day1/main.roc < inputs/aoc2015_day1.in
@@ -63,6 +65,7 @@ roc run day16/main.roc < inputs/aoc2015_day16.in
 roc run day17/main.roc < inputs/aoc2015_day17.in
 roc run day18/main.roc < inputs/aoc2015_day18.in
 roc run day19/main.roc < inputs/aoc2015_day19.in
+roc run day20/main.roc < inputs/aoc2015_day20.in
 ```
 
 ## License
