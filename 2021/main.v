@@ -14,6 +14,7 @@ import daynine
 import dayten
 import dayeleven
 import daytwelve
+import daythirteen
 
 struct AdventureOfCode {
 mut:
@@ -121,6 +122,12 @@ fn main() {
 		}
 		'12_2' {
 			println(daytwelve.count_paths_twice(conf.input))
+		}
+		'13_1' {
+			println(daythirteen.count_after_first_fold(conf.input))
+		}
+		'13_2' {
+			println(daythirteen.folded_code(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
