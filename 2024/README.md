@@ -14,6 +14,7 @@ Puzzle write-ups: https://adventofcode.com/2024
 - Day 6: Guard Gallivant (part 1 & 2, AoC accepted, 2026-12-07, answers 4722 / 1602)
 - Day 7: Bridge Repair (part 1 & 2, AoC accepted, 2026-12-07, answers 975671981569 / 223472064194845)
 - Day 8: Resonant Collinearity (part 1 & 2, AoC accepted, 2026-12-07, answers 398 / 1333)
+- Day 9: Disk Fragmenter (part 1 & 2, AoC accepted, 2026-12-07, answers 6288707484810 / 6311837662089)
 
 ## Running
 
