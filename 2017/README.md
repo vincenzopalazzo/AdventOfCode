@@ -16,5 +16,6 @@ zig build-exe dayN/dayN.zig -O ReleaseFast -femit-bin=/tmp/dayN
 - Day 2: Corruption Checksum (part 1 & 2, AoC accepted 2026-12-07, answers 45351 / 275)
 - Day 3: Spiral Memory (part 1 & 2, AoC accepted 2026-12-07, answers 326 / 363010)
 - Day 4: High-Entropy Passphrases (part 1 & 2, AoC accepted 2026-12-07, answers 383 / 265)
+- Day 5: A Maze of Twisty Trampolines, All Alike (part 1 & 2, AoC accepted 2026-12-07, answers 374269 / 27720699)
 
-Status: days 5-25 not started.
+Status: days 6-25 not started.
