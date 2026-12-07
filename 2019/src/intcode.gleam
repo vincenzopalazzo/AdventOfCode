@@ -1,0 +1,125 @@
+// Shared Intcode VM for AoC 2019.
+
+import gleam/dict.{type Dict}
+import gleam/list
+
+pub type Mem =
+  Dict(Int, Int)
+
+pub fn from_list(xs: List(Int)) -> Mem {
+  xs
+  |> list.index_map(fn(x, i) { #(i, x) })
+  |> dict.from_list
+}
+
+pub fn get(mem: Mem, i: Int) -> Int {
+  case dict.get(mem, i) {
+    Ok(v) -> v
+    Error(_) -> 0
+  }
+}
+
+fn param(mem: Mem, ip: Int, k: Int, mode: Int, rb: Int) -> Int {
+  let v = get(mem, ip + k)
+  case mode {
+    0 -> get(mem, v)
+    1 -> v
+    _ -> get(mem, rb + v)
+  }
+}
+
+fn addr(mem: Mem, ip: Int, k: Int, mode: Int, rb: Int) -> Int {
+  let v = get(mem, ip + k)
+  case mode {
+    2 -> rb + v
+    _ -> v
+  }
+}
+
+pub type RunResult {
+  RunResult(mem: Mem, output: List(Int), halted: Bool)
+}
+
+pub fn run(mem: Mem, inputs: List(Int)) -> RunResult {
+  loop(mem, 0, 0, list.reverse(inputs), [], 0)
+}
+
+fn loop(mem: Mem, ip: Int, rb: Int, inputs: List(Int), output: List(Int), steps: Int) -> RunResult {
+  case steps > 50_000_000 {
+    True -> RunResult(mem, list.reverse(output), False)
+    False -> {
+      let instr = get(mem, ip)
+      let op = instr % 100
+      let mode1 = instr / 100 % 10
+      let mode2 = instr / 1000 % 10
+      let mode3 = instr / 10000 % 10
+      case op {
+        1 -> {
+          let a = param(mem, ip, 1, mode1, rb)
+          let b = param(mem, ip, 2, mode2, rb)
+          let t = addr(mem, ip, 3, mode3, rb)
+          loop(dict.insert(mem, t, a + b), ip + 4, rb, inputs, output, steps + 1)
+        }
+        2 -> {
+          let a = param(mem, ip, 1, mode1, rb)
+          let b = param(mem, ip, 2, mode2, rb)
+          let t = addr(mem, ip, 3, mode3, rb)
+          loop(dict.insert(mem, t, a * b), ip + 4, rb, inputs, output, steps + 1)
+        }
+        3 -> {
+          case inputs {
+            [] -> RunResult(mem, list.reverse(output), False)
+            [x, ..rest] -> {
+              let t = addr(mem, ip, 1, mode1, rb)
+              loop(dict.insert(mem, t, x), ip + 2, rb, rest, output, steps + 1)
+            }
+          }
+        }
+        4 -> {
+          let v = param(mem, ip, 1, mode1, rb)
+          loop(mem, ip + 2, rb, inputs, [v, ..output], steps + 1)
+        }
+        5 -> {
+          let cond = param(mem, ip, 1, mode1, rb)
+          case cond != 0 {
+            True -> loop(mem, param(mem, ip, 2, mode2, rb), rb, inputs, output, steps + 1)
+            False -> loop(mem, ip + 3, rb, inputs, output, steps + 1)
+          }
+        }
+        6 -> {
+          let cond = param(mem, ip, 1, mode1, rb)
+          case cond == 0 {
+            True -> loop(mem, param(mem, ip, 2, mode2, rb), rb, inputs, output, steps + 1)
+            False -> loop(mem, ip + 3, rb, inputs, output, steps + 1)
+          }
+        }
+        7 -> {
+          let a = param(mem, ip, 1, mode1, rb)
+          let b = param(mem, ip, 2, mode2, rb)
+          let t = addr(mem, ip, 3, mode3, rb)
+          let v = case a < b {
+            True -> 1
+            False -> 0
+          }
+          loop(dict.insert(mem, t, v), ip + 4, rb, inputs, output, steps + 1)
+        }
+        8 -> {
+          let a = param(mem, ip, 1, mode1, rb)
+          let b = param(mem, ip, 2, mode2, rb)
+          let t = addr(mem, ip, 3, mode3, rb)
+          let v = case a == b {
+            True -> 1
+            False -> 0
+          }
+          loop(dict.insert(mem, t, v), ip + 4, rb, inputs, output, steps + 1)
+        }
+        9 -> {
+          let v = param(mem, ip, 1, mode1, rb)
+          loop(mem, ip + 2, rb + v, inputs, output, steps + 1)
+        }
+        99 -> RunResult(mem, list.reverse(output), True)
+        _ -> RunResult(mem, list.reverse(output), False)
+      }
+    }
+  }
+}
