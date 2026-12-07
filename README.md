@@ -16,16 +16,16 @@ problem, and in addition to relax my self during the day :smile:
 ## Solutions
 
 - [Year 2015](2015): Solved. [Roc](https://github.com/roc-lang/roc).
-- [Year 2016](2016): Planned. Ruby.
-- [Year 2017](2017): Planned. Rust.
-- [Year 2018](2018): Planned. JavaScript (Node).
-- [Year 2019](2019): Planned. C++.
-- [Year 2020](2020): Planned. Python 3.
+- [Year 2016](2016): In progress (Day 1 done). Ruby.
+- [Year 2017](2017): Planned. Zig.
+- [Year 2018](2018): Planned. V.
+- [Year 2019](2019): Planned. Gleam.
+- [Year 2020](2020): Planned. Nim.
 - [Year 2021](2021): Renamed "If it is not experimental it is no fun", and solved with [v lang](https://vlang.io/).
 - [Year 2022](2022): Planned. Roc.
-- [Year 2023](2023): Planned. Swift.
+- [Year 2023](2023): Planned. Ruby.
 - [Year 2024](2024): Solved through Day 19 (Days 20–25 pending). Go.
-- [Year 2025](2025): Planned. Java.
+- [Year 2025](2025): Toolchain pinned. Carbon.
 - Year 2026: Solved through Day 7 (Days 8–12 pending). Algol 68, lives in the separate [aoc-algol68](https://git.hedwig.sh/vincenzopalazzo/aoc-algol68) repo.
 
 

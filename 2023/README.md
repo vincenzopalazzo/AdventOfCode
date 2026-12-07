@@ -1,6 +1,6 @@
 # Advent of Code 2023
 
-Solutions will be written in Swift.
+Solutions will be written in Ruby.
 
 Puzzle write-ups: https://adventofcode.com/2023
 

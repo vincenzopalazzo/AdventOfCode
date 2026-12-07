@@ -1,0 +1,3 @@
+tools/*.tar.gz
+tools/carbon_toolchain-*/
+build/
