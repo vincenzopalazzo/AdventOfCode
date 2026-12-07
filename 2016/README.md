@@ -14,5 +14,6 @@ ruby dayN/dayN.rb < inputs/aoc2016_dayN.in
 - Day 1: No Time for a Taxicab (part 1 & 2, AoC accepted, 2026-12-07, answers 161 / 110)
 - Day 2: Bathroom Security (part 1 & 2, AoC accepted 2026-12-07, answers 12578 / 516DD)
 - Day 3: Squares With Three Sides (part 1 & 2, AoC accepted 2026-12-07, answers 869 / 1544)
+- Day 4: Security Through Obscurity (part 1 & 2, AoC accepted 2026-12-07, answers 278221 / 267)
 
-Status: not started for Days 4-25.
+Status: not started for Days 5-25.
