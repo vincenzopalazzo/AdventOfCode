@@ -18,6 +18,7 @@ Puzzle write-ups: https://adventofcode.com/2024
 - Day 10: Hoof It (part 1 & 2, AoC accepted, 2026-12-07, answers 459 / 1034)
 - Day 11: Plutonian Pebbles (part 1 & 2, AoC accepted, 2026-12-07, answers 183248 / 218811774248729)
 - Day 12: Garden Groups (part 1 & 2, AoC accepted, 2026-12-07, answers 1486324 / 898684)
+- Day 13: Claw Contraption (part 1 & 2, AoC accepted, 2026-12-07, answers 36870 / 78101482023732)
 
 ## Running
 
