@@ -14,5 +14,6 @@ zig build-exe dayN/dayN.zig -O ReleaseFast -femit-bin=/tmp/dayN
 
 - Day 1: Inverse Captcha (part 1 & 2, AoC accepted 2026-12-07, answers 1089 / 1156)
 - Day 2: Corruption Checksum (part 1 & 2, AoC accepted 2026-12-07, answers 45351 / 275)
+- Day 3: Spiral Memory (part 1 & 2, AoC accepted 2026-12-07, answers 326 / 363010)
 
-Status: days 3-25 not started.
+Status: days 4-25 not started.
