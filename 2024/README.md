@@ -12,6 +12,7 @@ Puzzle write-ups: https://adventofcode.com/2024
 - Day 4: Ceres Search (part 1 & 2, AoC accepted, 2026-12-07, answers 2507 / 1969)
 - Day 5: Print Queue (part 1 & 2, AoC accepted, 2026-12-07, answers 5588 / 5331)
 - Day 6: Guard Gallivant (part 1 & 2, AoC accepted, 2026-12-07, answers 4722 / 1602)
+- Day 7: Bridge Repair (part 1 & 2, AoC accepted, 2026-12-07, answers 975671981569 / 223472064194845)
 
 ## Running
 
