@@ -23,6 +23,7 @@ Puzzle write-ups: https://adventofcode.com/2024
 - Day 15: Warehouse Woes (part 1 & 2, AoC accepted, 2026-12-07, answers 1490942 / 1519202)
 - Day 16: Reindeer Maze (part 1 & 2, AoC accepted, 2026-12-07, answers 75416 / 476)
 - Day 17: Chronospatial Computer (part 1 & 2, AoC accepted, 2026-12-07, answers 6,7,5,2,1,3,5,1,7 / 216549846240877)
+- Day 18: RAM Run (part 1 & 2, AoC accepted, 2026-12-07, answers 360 / 58,62)
 
 ## Running
 

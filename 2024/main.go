@@ -81,6 +81,10 @@ var Solutions = map[int]func(string) (*string, error){
 	171: core.SolveDay17ProblemOne,
 	// Day 17 - Problem 2 = 172
 	172: core.SolveDay17ProblemTwo,
+	// Day 18 - Problem 1 = 181
+	181: core.SolveDay18ProblemOne,
+	// Day 18 - Problem 2 = 182
+	182: core.SolveDay18ProblemTwo,
 }
 
 func main() {
