@@ -9,3 +9,4 @@ Status: in progress.
 - Day 1: The Tyranny of the Rocket Equation (part 1 & 2, AoC accepted 2026-12-07, answers 3423279 / 5132018)
 
 - Day 2: 1202 Program Alarm (part 1 & 2, AoC accepted 2026-12-07, answers 3716293 / 6429)
+- Day 3: Crossed Wires (part 1 & 2, AoC accepted 2026-12-07, answers 860 / 9238)

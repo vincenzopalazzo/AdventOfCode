@@ -1,7 +1,6 @@
 // Erlang FFI helpers: argv + file reading.
 
 import gleam/list
-import gleam/string
 import gleam/bit_array
 
 @external(erlang, "init", "get_plain_arguments")
