@@ -1,7 +1,17 @@
 # Advent of Code 2017
 
-Solutions will be written in Zig.
-
+Solutions are written in Zig (0.16.0, stdlib only), one `dayN/dayN.zig` per day.
 Puzzle write-ups: https://adventofcode.com/2017
 
-Status: not started.
+How to run a day:
+
+```bash
+zig build-exe dayN/dayN.zig -O ReleaseFast -femit-bin=/tmp/dayN
+/tmp/dayN < inputs/aoc2017_dayN.in
+```
+
+## Days
+
+- Day 1: Inverse Captcha (part 1 & 2, AoC accepted 2026-12-07, answers 1089 / 1156)
+
+Status: days 2-25 not started.
