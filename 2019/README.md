@@ -4,4 +4,7 @@ Solutions will be written in Gleam.
 
 Puzzle write-ups: https://adventofcode.com/2019
 
-Status: not started.
+Status: in progress.
+
+- Day 1: The Tyranny of the Rocket Equation (part 1 & 2, AoC accepted 2026-12-07, answers 3423279 / 5132018)
+
