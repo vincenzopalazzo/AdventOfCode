@@ -1,7 +1,16 @@
 # Advent of Code 2016
 
-Solutions will be written in Ruby.
-
+Solutions are written in Ruby (stdlib only), one `dayN/dayN.rb` per day.
 Puzzle write-ups: https://adventofcode.com/2016
 
-Status: not started.
+How to run a day:
+
+```bash
+ruby dayN/dayN.rb < inputs/aoc2016_dayN.in
+```
+
+## Days
+
+- Day 1: No Time for a Taxicab (part 1 & 2, AoC accepted, 2026-12-07, answers 161 / 110)
+
+Status: not started for Days 2-25.
