@@ -17,6 +17,7 @@ Puzzle write-ups: https://adventofcode.com/2024
 - Day 9: Disk Fragmenter (part 1 & 2, AoC accepted, 2026-12-07, answers 6288707484810 / 6311837662089)
 - Day 10: Hoof It (part 1 & 2, AoC accepted, 2026-12-07, answers 459 / 1034)
 - Day 11: Plutonian Pebbles (part 1 & 2, AoC accepted, 2026-12-07, answers 183248 / 218811774248729)
+- Day 12: Garden Groups (part 1 & 2, AoC accepted, 2026-12-07, answers 1486324 / 898684)
 
 ## Running
 
