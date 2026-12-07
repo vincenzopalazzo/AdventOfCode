@@ -9,6 +9,7 @@ Puzzle write-ups: https://adventofcode.com/2024
 - Day 1: historically significant (part 1 & 2, AoC accepted)
 - Day 2: Red-Nosed Reports (part 1 & 2, AoC accepted, 2026-12-07, answers 314 / 373)
 - Day 3: Mull It Over (part 1 & 2, AoC accepted, 2026-12-07, answers 185797128 / 89798695)
+- Day 4: Ceres Search (part 1 & 2, AoC accepted, 2026-12-07, answers 2507 / 1969)
 
 ## Running
 
