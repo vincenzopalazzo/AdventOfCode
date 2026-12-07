@@ -1,0 +1,30 @@
+# Advent of Code 2024
+
+Solutions are written in Go, under a single `main` binary, one file per day in `core/`.
+
+Puzzle write-ups: https://adventofcode.com/2024
+
+## Days
+
+- Day 1: historically significant (part 1 & 2, AoC accepted)
+- Day 2: Red-Nosed Reports (part 1 & 2, AoC accepted, 2026-12-07, answers 314 / 373)
+
+## Running
+
+```bash
+go build -o aoc2024 .
+./aoc2024 run 2 1           # Day 2 problem 1 (reads input/aoc2024_day2_es1.in)
+./aoc2024 run 2 2 --example # Day 2 problem 2 against the example input
+```
+
+The `--example` flag loads `input/aoc2024_day<N>eg_es<P>.in` instead of the real input.
+Answers are written to `./output/`.
+
+## Layout
+
+- `main.go` — dispatch table `Solutions`, keyed by `day*10 + problem`
+- `core/dayN.go` — `SolveDayNProblemOne` / `SolveDayNProblemTwo`
+- `cmd/cmd.go` — [kong](https://github.com/alecthomas/kong) CLI
+- `utils/io.go` — file helpers
+- `input/` — puzzle inputs and example inputs
+- `output/` — answers produced by runs

@@ -12,10 +12,15 @@ import (
 )
 
 var Solutions = map[int]func(string) (*string, error){
-	// Day 1 - Problem 1 = 2
-	2: core.SolveDay1ProblemOne,
-	// Day 1 - Problem 2 = 3
-	3: core.SolveDay1ProblemTwo,
+	// Key is `day*10 + problem`
+	// Day 1 - Problem 1 = 11
+	11: core.SolveDay1ProblemOne,
+	// Day 1 - Problem 2 = 12
+	12: core.SolveDay1ProblemTwo,
+	// Day 2 - Problem 1 = 21
+	21: core.SolveDay2ProblemOne,
+	// Day 2 - Problem 2 = 22
+	22: core.SolveDay2ProblemTwo,
 }
 
 func main() {
@@ -44,9 +49,9 @@ func main() {
 			contentString = *content
 		}
 
-		sol, ok := Solutions[day+problem]
+		sol, ok := Solutions[day*10+problem]
 		if !ok {
-			log.Errorf("Day %d not implemented", day)
+			log.Errorf("Day %d problem %d not implemented", day, problem)
 			os.Exit(1)
 		}
 		output, err := sol(contentString)
