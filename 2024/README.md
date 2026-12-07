@@ -21,6 +21,7 @@ Puzzle write-ups: https://adventofcode.com/2024
 - Day 13: Claw Contraption (part 1 & 2, AoC accepted, 2026-12-07, answers 36870 / 78101482023732)
 - Day 14: Restroom Redoubt (part 1 & 2, AoC accepted, 2026-12-07, answers 218965032 / 7037)
 - Day 15: Warehouse Woes (part 1 & 2, AoC accepted, 2026-12-07, answers 1490942 / 1519202)
+- Day 16: Reindeer Maze (part 1 & 2, AoC accepted, 2026-12-07, answers 75416 / 476)
 
 ## Running
 
