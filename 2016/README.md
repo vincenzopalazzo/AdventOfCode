@@ -16,5 +16,6 @@ ruby dayN/dayN.rb < inputs/aoc2016_dayN.in
 - Day 3: Squares With Three Sides (part 1 & 2, AoC accepted 2026-12-07, answers 869 / 1544)
 - Day 4: Security Through Obscurity (part 1 & 2, AoC accepted 2026-12-07, answers 278221 / 267)
 - Day 5: How About a Nice Game of Chess? (part 1 & 2, AoC accepted 2026-12-07, answers 801b56a7 / 424a0197)
+- Day 6: Signals and Noise (part 1 & 2, AoC accepted 2026-12-07, answers umejzgdw / aovueakv)
 
-Status: not started for Days 6-25.
+Status: not started for Days 7-25.
