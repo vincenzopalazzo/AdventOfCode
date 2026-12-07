@@ -10,3 +10,4 @@ Status: in progress.
 
 - Day 2: 1202 Program Alarm (part 1 & 2, AoC accepted 2026-12-07, answers 3716293 / 6429)
 - Day 3: Crossed Wires (part 1 & 2, AoC accepted 2026-12-07, answers 860 / 9238)
+- Day 4: Secure Container (part 1 & 2, AoC accepted 2026-12-07, answers 1178 / 763)
