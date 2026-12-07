@@ -12,5 +12,6 @@ ruby dayN/dayN.rb < inputs/aoc2016_dayN.in
 ## Days
 
 - Day 1: No Time for a Taxicab (part 1 & 2, AoC accepted, 2026-12-07, answers 161 / 110)
+- Day 2: Bathroom Security (part 1 & 2, AoC accepted 2026-12-07, answers 12578 / 516DD)
 
-Status: not started for Days 2-25.
+Status: not started for Days 3-25.
