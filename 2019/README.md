@@ -19,3 +19,4 @@ Status: in progress.
 - Day 10: Monitoring Station (part 1 & 2, AoC accepted 2026-12-07, answers 274 / 305)
 - Day 11: Space Police (part 1 & 2, AoC accepted 2026-12-07, answers 2219 / HAFULAPE)
 - Day 12: The N-Body Problem (part 1 & 2, AoC accepted 2026-12-07, answers 10189 / 469671086427712)
+- Day 13: Care Package (part 1 & 2, AoC accepted 2026-12-07, answers 348 / 16999)
