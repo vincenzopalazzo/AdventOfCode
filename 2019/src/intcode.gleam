@@ -41,7 +41,7 @@ pub type RunResult {
 }
 
 pub fn run(mem: Mem, inputs: List(Int)) -> RunResult {
-  loop(mem, 0, 0, list.reverse(inputs), [], 0)
+  loop(mem, 0, 0, inputs, [], 0)
 }
 
 fn loop(mem: Mem, ip: Int, rb: Int, inputs: List(Int), output: List(Int), steps: Int) -> RunResult {
