@@ -24,5 +24,6 @@ zig build-exe dayN/dayN.zig -O ReleaseFast -femit-bin=/tmp/dayN
 - Day 10: Knot Hash (part 1 & 2, AoC accepted 2026-12-08, answers 9656 / 20b7b54c92bf73cf3e5631458a715149)
 - Day 11: Hex Ed (part 1 & 2, AoC accepted 2026-12-08, answers 664 / 1447)
 - Day 12: Digital Plumber (part 1 & 2, AoC accepted 2026-12-08, answers 115 / 221)
+- Day 13: Packet Scanners (part 1 & 2, AoC accepted 2026-12-08, answers 1640 / 3960702)
 
-Status: days 13-25 not started.
+Status: days 14-25 not started.
