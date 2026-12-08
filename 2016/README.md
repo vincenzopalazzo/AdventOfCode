@@ -26,5 +26,6 @@ ruby dayN/dayN.rb < inputs/aoc2016_dayN.in
 - Day 13: A Maze of Twisty Little Cubicles (part 1 & 2, AoC accepted 2026-12-08, answers 90 / 135)
 - Day 14: One-Time Pad (part 1 & 2, AoC accepted 2026-12-08, answers 18626 / 20092)
 - Day 15: Timing is Everything (part 1 & 2, AoC accepted 2026-12-08, answers 203660 / 2408135)
+- Day 16: Dragon Checksum (part 1 & 2, AoC accepted 2026-12-08, answers 00000100100001100 / 00011010100010010)
 
-Status: not started for Days 16-25.
+Status: not started for Days 17-25.
