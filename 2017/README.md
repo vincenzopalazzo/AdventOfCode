@@ -26,5 +26,6 @@ zig build-exe dayN/dayN.zig -O ReleaseFast -femit-bin=/tmp/dayN
 - Day 12: Digital Plumber (part 1 & 2, AoC accepted 2026-12-08, answers 115 / 221)
 - Day 13: Packet Scanners (part 1 & 2, AoC accepted 2026-12-08, answers 1640 / 3960702)
 - Day 14: Disk Defragmentation (part 1 & 2, AoC accepted 2026-12-08, answers 8226 / 1128)
+- Day 15: Dueling Generators (part 1 & 2, AoC accepted 2026-12-08, answers 592 / 320)
 
-Status: days 15-25 not started.
+Status: days 16-25 not started.
