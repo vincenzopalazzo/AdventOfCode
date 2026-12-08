@@ -19,5 +19,6 @@ ruby dayN/dayN.rb < inputs/aoc2016_dayN.in
 - Day 6: Signals and Noise (part 1 & 2, AoC accepted 2026-12-07, answers umejzgdw / aovueakv)
 - Day 7: Internet Protocol Version 7 (part 1 & 2, AoC accepted 2026-12-08, answers 118 / 260)
 - Day 8: Two-Factor Authentication (part 1 & 2, AoC accepted 2026-12-08, answers 128 / EOARGPHYAO)
+- Day 9: Explosives in Cyberspace (part 1 & 2, AoC accepted 2026-12-08, answers 99145 / 10943094568)
 
-Status: not started for Days 9-25.
+Status: not started for Days 10-25.
