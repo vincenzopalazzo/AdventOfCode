@@ -18,5 +18,6 @@ ruby dayN/dayN.rb < inputs/aoc2016_dayN.in
 - Day 5: How About a Nice Game of Chess? (part 1 & 2, AoC accepted 2026-12-07, answers 801b56a7 / 424a0197)
 - Day 6: Signals and Noise (part 1 & 2, AoC accepted 2026-12-07, answers umejzgdw / aovueakv)
 - Day 7: Internet Protocol Version 7 (part 1 & 2, AoC accepted 2026-12-08, answers 118 / 260)
+- Day 8: Two-Factor Authentication (part 1 & 2, AoC accepted 2026-12-08, answers 128 / EOARGPHYAO)
 
-Status: not started for Days 8-25.
+Status: not started for Days 9-25.
