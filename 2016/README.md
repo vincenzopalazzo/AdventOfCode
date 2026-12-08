@@ -31,5 +31,6 @@ ruby dayN/dayN.rb < inputs/aoc2016_dayN.in
 - Day 18: Like a Rogue (part 1 & 2, AoC accepted 2026-12-08, answers 1939 / 19999535)
 - Day 19: An Elephant Named Joseph (part 1 & 2, AoC accepted 2026-12-08, answers 1834903 / 1420280)
 - Day 20: Firewall Rules (part 1 & 2, AoC accepted 2026-12-08, answers 19449262 / 119)
+- Day 21: Scrambled Letters and Hash (part 1 & 2, AoC accepted 2026-12-08, answers bdfhgeca / gdfcabeh)
 
-Status: not started for Days 21-25.
+Status: not started for Days 22-25.
