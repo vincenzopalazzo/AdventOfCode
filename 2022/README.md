@@ -14,6 +14,7 @@ Days solved:
 - Day 1: Calorie Counting (part 1 & 2, AoC accepted 2026-12-08, answers 68442 / 204837)
 - Day 2: Rock Paper Scissors (part 1 & 2, AoC accepted 2026-12-08, answers 13009 / 10398)
 - Day 3: Rucksack Reorganization (part 1 & 2, AoC accepted 2026-12-08, answers 7763 / 2569)
+- Day 4: Camp Cleanup (part 1 & 2, AoC accepted 2026-12-08, answers 576 / 905)
 
-Status: not started for Days 4-25.
+Status: not started for Days 5-25.
 
