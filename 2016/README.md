@@ -28,5 +28,6 @@ ruby dayN/dayN.rb < inputs/aoc2016_dayN.in
 - Day 15: Timing is Everything (part 1 & 2, AoC accepted 2026-12-08, answers 203660 / 2408135)
 - Day 16: Dragon Checksum (part 1 & 2, AoC accepted 2026-12-08, answers 00000100100001100 / 00011010100010010)
 - Day 17: Two Steps Forward (part 1 & 2, AoC accepted 2026-12-08, answers DRLRDDURDR / 500)
+- Day 18: Like a Rogue (part 1 & 2, AoC accepted 2026-12-08, answers 1939 / 19999535)
 
-Status: not started for Days 18-25.
+Status: not started for Days 19-25.
