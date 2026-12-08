@@ -22,3 +22,4 @@ Status: in progress.
 - Day 13: Care Package (part 1 & 2, AoC accepted 2026-12-07, answers 348 / 16999)
 - Day 14: Space Stoichiometry (part 1 & 2, AoC accepted 2026-12-07, answers 783895 / 1896688)
 - Day 15: Oxygen System (part 1 & 2, AoC accepted 2026-12-07, answers 234 / 292)
+- Day 16: Flawed Frequency Transmission (part 1 & 2, AoC accepted 2026-12-07, answers 74608727 / 57920757)
