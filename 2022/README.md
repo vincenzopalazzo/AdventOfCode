@@ -21,6 +21,7 @@ Days solved:
 - Day 8: Treetop Tree House (part 1 & 2, AoC accepted 2026-12-08, answers 1859 / 332640)
 - Day 9: Rope Bridge (part 1 & 2, AoC accepted 2026-12-08, answers 6236 / 2449)
 - Day 10: Cathode-Ray Tube (part 1 & 2, AoC accepted 2026-12-08, answers 14360 / BGKAEREZ)
+- Day 11: Monkey in the Middle (part 1 & 2, AoC accepted 2026-12-08, answers 56350 / 13954061248)
 
-Status: not started for Days 11-25.
+Status: not started for Days 12-25.
 
