@@ -12,6 +12,7 @@ Run: `roc run dayN/main.roc < inputs/aoc2022_dayN.in`
 Days solved:
 
 - Day 1: Calorie Counting (part 1 & 2, AoC accepted 2026-12-08, answers 68442 / 204837)
+- Day 2: Rock Paper Scissors (part 1 & 2, AoC accepted 2026-12-08, answers 13009 / 10398)
 
-Status: not started for Days 2-25.
+Status: not started for Days 3-25.
 
