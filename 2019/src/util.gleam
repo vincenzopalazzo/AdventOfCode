@@ -1,9 +1,17 @@
 // Erlang FFI helpers: argv + file reading.
 
 import gleam/bit_array
+import gleam/list
 
 @external(erlang, "init", "get_plain_arguments")
-pub fn argv() -> List(String)
+fn plain_args() -> List(String)
+
+@external(erlang, "erlang", "list_to_binary")
+fn to_binary(x: String) -> String
+
+pub fn argv() -> List(String) {
+  list.map(plain_args(), to_binary)
+}
 
 @external(erlang, "file", "read_file")
 pub fn read_file(path: String) -> Result(BitArray, String)

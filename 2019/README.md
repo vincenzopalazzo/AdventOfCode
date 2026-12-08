@@ -14,3 +14,4 @@ Status: in progress.
 - Day 5: Sunny with a Chance of Asteroids (part 1 & 2, AoC accepted 2026-12-07, answers 13787043 / 3892695)
 - Day 6: Universal Orbit Map (part 1 & 2, AoC accepted 2026-12-07, answers 151345 / 391)
 - Day 7: Amplification Circuit (part 1 & 2, AoC accepted 2026-12-07, answers 118936 / 57660948)
+- Day 8: Space Image Format (part 1 & 2, AoC accepted 2026-12-07, answers 1920 / PCULA)
