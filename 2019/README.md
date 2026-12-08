@@ -16,3 +16,4 @@ Status: in progress.
 - Day 7: Amplification Circuit (part 1 & 2, AoC accepted 2026-12-07, answers 118936 / 57660948)
 - Day 8: Space Image Format (part 1 & 2, AoC accepted 2026-12-07, answers 1920 / PCULA)
 - Day 9: Sensor Boost (part 1 & 2, AoC accepted 2026-12-07, answers 3280416268 / 80210)
+- Day 10: Monitoring Station (part 1 & 2, AoC accepted 2026-12-07, answers 274 / 305)

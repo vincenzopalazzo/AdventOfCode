@@ -28,3 +28,6 @@ pub fn range(from: Int, to: Int) -> List(Int) {
     False -> [from, ..range(from + 1, to)]
   }
 }
+
+@external(erlang, "math", "atan2")
+pub fn atan2(y: Float, x: Float) -> Float
