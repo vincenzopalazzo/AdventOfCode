@@ -22,5 +22,6 @@ zig build-exe dayN/dayN.zig -O ReleaseFast -femit-bin=/tmp/dayN
 - Day 8: I Heard You Like Registers (part 1 & 2, AoC accepted 2026-12-08, answers 4832 / 5443)
 - Day 9: Stream Processing (part 1 & 2, AoC accepted 2026-12-08, answers 10616 / 5101)
 - Day 10: Knot Hash (part 1 & 2, AoC accepted 2026-12-08, answers 9656 / 20b7b54c92bf73cf3e5631458a715149)
+- Day 11: Hex Ed (part 1 & 2, AoC accepted 2026-12-08, answers 664 / 1447)
 
-Status: days 11-25 not started.
+Status: days 12-25 not started.
