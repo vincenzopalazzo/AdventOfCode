@@ -22,6 +22,7 @@ Days solved:
 - Day 9: Rope Bridge (part 1 & 2, AoC accepted 2026-12-08, answers 6236 / 2449)
 - Day 10: Cathode-Ray Tube (part 1 & 2, AoC accepted 2026-12-08, answers 14360 / BGKAEREZ)
 - Day 11: Monkey in the Middle (part 1 & 2, AoC accepted 2026-12-08, answers 56350 / 13954061248)
+- Day 12: Hill Climbing Algorithm (part 1 & 2, AoC accepted 2026-12-08, answers 350 / 349)
 
-Status: not started for Days 12-25.
+Status: not started for Days 13-25.
 
