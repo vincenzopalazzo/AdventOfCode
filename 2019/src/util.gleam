@@ -31,3 +31,18 @@ pub fn range(from: Int, to: Int) -> List(Int) {
 
 @external(erlang, "math", "atan2")
 pub fn atan2(y: Float, x: Float) -> Float
+
+@external(erlang, "erlang", "list_to_binary")
+fn codes_to_bitarray(codes: List(Int)) -> BitArray
+
+@external(erlang, "erlang", "binary_to_list")
+fn binary_to_list(s: String) -> List(Int)
+
+pub fn codes_to_string(codes: List(Int)) -> String {
+  let assert Ok(s) = bit_array.to_string(codes_to_bitarray(codes))
+  s
+}
+
+pub fn string_to_codes(s: String) -> List(Int) {
+  binary_to_list(s)
+}

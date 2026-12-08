@@ -23,3 +23,4 @@ Status: in progress.
 - Day 14: Space Stoichiometry (part 1 & 2, AoC accepted 2026-12-07, answers 783895 / 1896688)
 - Day 15: Oxygen System (part 1 & 2, AoC accepted 2026-12-07, answers 234 / 292)
 - Day 16: Flawed Frequency Transmission (part 1 & 2, AoC accepted 2026-12-07, answers 74608727 / 57920757)
+- Day 17: Set and Forget (part 1 & 2, AoC accepted 2026-12-07, answers 14332 / 1034009)
