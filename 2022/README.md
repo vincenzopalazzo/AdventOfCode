@@ -23,6 +23,7 @@ Days solved:
 - Day 10: Cathode-Ray Tube (part 1 & 2, AoC accepted 2026-12-08, answers 14360 / BGKAEREZ)
 - Day 11: Monkey in the Middle (part 1 & 2, AoC accepted 2026-12-08, answers 56350 / 13954061248)
 - Day 12: Hill Climbing Algorithm (part 1 & 2, AoC accepted 2026-12-08, answers 350 / 349)
+- Day 13: Distress Signal (part 1 & 2, AoC accepted 2026-12-08, answers 5625 / 23111)
 
-Status: not started for Days 13-25.
+Status: not started for Days 14-25.
 
