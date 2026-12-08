@@ -1,7 +1,17 @@
 # Advent of Code 2022
 
-Solved (maybe) with [Roc](https://github.com/roc-lang/roc) language
+Solved with [Roc](https://github.com/roc-lang/roc) language
 
 - Tutorial https://www.roc-lang.org/tutorial#tasks
 - STD Docs https://www.roc-lang.org/builtins/List
+- basic-cli 0.28.1, same setup as 2015
+
+Layout: `dayN/main.roc` (reads stdin), `inputs/aoc2022_dayN.in`
+Run: `roc run dayN/main.roc < inputs/aoc2022_dayN.in`
+
+Days solved:
+
+- Day 1: Calorie Counting (part 1 & 2, AoC accepted 2026-12-08, answers 68442 / 204837)
+
+Status: not started for Days 2-25.
 
