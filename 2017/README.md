@@ -21,5 +21,6 @@ zig build-exe dayN/dayN.zig -O ReleaseFast -femit-bin=/tmp/dayN
 - Day 7: Recursive Circus (part 1 & 2, AoC accepted 2026-12-07, answers gmcrj / 391)
 - Day 8: I Heard You Like Registers (part 1 & 2, AoC accepted 2026-12-08, answers 4832 / 5443)
 - Day 9: Stream Processing (part 1 & 2, AoC accepted 2026-12-08, answers 10616 / 5101)
+- Day 10: Knot Hash (part 1 & 2, AoC accepted 2026-12-08, answers 9656 / 20b7b54c92bf73cf3e5631458a715149)
 
-Status: days 10-25 not started.
+Status: days 11-25 not started.
