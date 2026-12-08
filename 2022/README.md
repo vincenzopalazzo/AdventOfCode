@@ -26,6 +26,7 @@ Days solved:
 - Day 13: Distress Signal (part 1 & 2, AoC accepted 2026-12-08, answers 5625 / 23111)
 - Day 14: Regolith Reservoir (part 1 & 2, AoC accepted 2026-12-08, answers 672 / 26831)
 - Day 15: Beacon Exclusion Zone (part 1 & 2, AoC accepted 2026-12-08, answers 4961647 / 12274327017867)
+- Day 16: Proboscidea Volcanium (part 1 & 2, AoC accepted 2026-12-08, answers 1857 / 2536)
 
-Status: not started for Days 16-25.
+Status: not started for Days 17-25.
 
