@@ -22,5 +22,6 @@ ruby dayN/dayN.rb < inputs/aoc2016_dayN.in
 - Day 9: Explosives in Cyberspace (part 1 & 2, AoC accepted 2026-12-08, answers 99145 / 10943094568)
 - Day 10: Balance Bots (part 1 & 2, AoC accepted 2026-12-08, answers 86 / 22847)
 - Day 11: Radioisotope Thermoelectric Generators (part 1 & 2, AoC accepted 2026-12-08, answers 37 / 61)
+- Day 12: Leonardo's Monorail (part 1 & 2, AoC accepted 2026-12-08, answers 317993 / 9227647)
 
-Status: not started for Days 12-25.
+Status: not started for Days 13-25.
