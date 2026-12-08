@@ -28,5 +28,6 @@ zig build-exe dayN/dayN.zig -O ReleaseFast -femit-bin=/tmp/dayN
 - Day 14: Disk Defragmentation (part 1 & 2, AoC accepted 2026-12-08, answers 8226 / 1128)
 - Day 15: Dueling Generators (part 1 & 2, AoC accepted 2026-12-08, answers 592 / 320)
 - Day 16: Permutation Promenade (part 1 & 2, AoC accepted 2026-12-08, answers lbdiomkhgcjanefp / ejkflpgnamhdcboi)
+- Day 17: Spinlock (part 1 & 2, AoC accepted 2026-12-08, answers 926 / 10150888)
 
-Status: days 17-25 not started.
+Status: days 18-25 not started.
