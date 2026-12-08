@@ -32,5 +32,6 @@ ruby dayN/dayN.rb < inputs/aoc2016_dayN.in
 - Day 19: An Elephant Named Joseph (part 1 & 2, AoC accepted 2026-12-08, answers 1834903 / 1420280)
 - Day 20: Firewall Rules (part 1 & 2, AoC accepted 2026-12-08, answers 19449262 / 119)
 - Day 21: Scrambled Letters and Hash (part 1 & 2, AoC accepted 2026-12-08, answers bdfhgeca / gdfcabeh)
+- Day 22: Grid Computing (part 1 & 2, AoC accepted 2026-12-08, answers 1045 / 265)
 
-Status: not started for Days 22-25.
+Status: not started for Days 23-25.
