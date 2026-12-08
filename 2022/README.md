@@ -18,6 +18,7 @@ Days solved:
 - Day 5: Supply Stacks (part 1 & 2, AoC accepted 2026-12-08, answers CNSZFDVLJ / QNDWLMGNS)
 - Day 6: Tuning Trouble (part 1 & 2, AoC accepted 2026-12-08, answers 1655 / 2665)
 - Day 7: No Space Left On Device (part 1 & 2, AoC accepted 2026-12-08, answers 1583951 / 214171)
+- Day 8: Treetop Tree House (part 1 & 2, AoC accepted 2026-12-08, answers 1859 / 332640)
 
-Status: not started for Days 8-25.
+Status: not started for Days 9-25.
 
