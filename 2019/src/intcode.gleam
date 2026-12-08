@@ -123,3 +123,69 @@ fn loop(mem: Mem, ip: Int, rb: Int, inputs: List(Int), output: List(Int), steps:
     }
   }
 }
+
+pub type Machine {
+  Machine(mem: Mem, ip: Int, rb: Int, steps: Int)
+}
+
+pub type Step {
+  StepOutput(Int, Machine)
+  StepHalted(Mem)
+  StepInput(Machine)
+  StepError(Machine)
+}
+
+pub fn start(mem: Mem) -> Machine {
+  Machine(mem, 0, 0, 0)
+}
+
+pub fn step(m: Machine) -> Step {
+  case m.steps > 50_000_000 {
+    True -> StepError(m)
+    False -> {
+      let Machine(mem, ip, rb, steps) = m
+      let instr = get(mem, ip)
+      let op = instr % 100
+      let mode1 = instr / 100 % 10
+      let mode2 = instr / 1000 % 10
+      let mode3 = instr / 10000 % 10
+      case op {
+        1 -> advance(Machine(dict.insert(mem, addr(mem, ip, 3, mode3, rb), param(mem, ip, 1, mode1, rb) + param(mem, ip, 2, mode2, rb)), ip + 4, rb, steps))
+        2 -> advance(Machine(dict.insert(mem, addr(mem, ip, 3, mode3, rb), param(mem, ip, 1, mode1, rb) * param(mem, ip, 2, mode2, rb)), ip + 4, rb, steps))
+        3 -> StepInput(Machine(mem, ip, rb, steps))
+        4 -> StepOutput(param(mem, ip, 1, mode1, rb), Machine(mem, ip + 2, rb, steps + 1))
+        5 -> case param(mem, ip, 1, mode1, rb) != 0 {
+          True -> advance(Machine(mem, param(mem, ip, 2, mode2, rb), rb, steps))
+          False -> advance(Machine(mem, ip + 3, rb, steps))
+        }
+        6 -> case param(mem, ip, 1, mode1, rb) == 0 {
+          True -> advance(Machine(mem, param(mem, ip, 2, mode2, rb), rb, steps))
+          False -> advance(Machine(mem, ip + 3, rb, steps))
+        }
+        7 -> advance(Machine(dict.insert(mem, addr(mem, ip, 3, mode3, rb), case param(mem, ip, 1, mode1, rb) < param(mem, ip, 2, mode2, rb) {
+          True -> 1
+          False -> 0
+        }), ip + 4, rb, steps))
+        8 -> advance(Machine(dict.insert(mem, addr(mem, ip, 3, mode3, rb), case param(mem, ip, 1, mode1, rb) == param(mem, ip, 2, mode2, rb) {
+          True -> 1
+          False -> 0
+        }), ip + 4, rb, steps))
+        9 -> advance(Machine(mem, ip + 2, rb + param(mem, ip, 1, mode1, rb), steps))
+        99 -> StepHalted(mem)
+        _ -> StepError(m)
+      }
+    }
+  }
+}
+
+fn advance(m: Machine) -> Step {
+  step(Machine(m.mem, m.ip, m.rb, m.steps + 1))
+}
+
+pub fn feed(m: Machine, input: Int) -> Machine {
+  let Machine(mem, ip, rb, steps) = m
+  let instr = get(mem, ip)
+  let mode1 = instr / 100 % 10
+  let t = addr(mem, ip, 1, mode1, rb)
+  Machine(dict.insert(mem, t, input), ip + 2, rb, steps + 1)
+}
