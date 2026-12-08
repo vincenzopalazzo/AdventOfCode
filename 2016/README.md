@@ -34,5 +34,6 @@ ruby dayN/dayN.rb < inputs/aoc2016_dayN.in
 - Day 21: Scrambled Letters and Hash (part 1 & 2, AoC accepted 2026-12-08, answers bdfhgeca / gdfcabeh)
 - Day 22: Grid Computing (part 1 & 2, AoC accepted 2026-12-08, answers 1045 / 265)
 - Day 23: Safe Cracking (part 1 & 2, AoC accepted 2026-12-08, answers 14445 / 479011005)
+- Day 24: Air Duct Spelunking (part 1 & 2, AoC accepted 2026-12-08, answers 500 / 748)
 
-Status: not started for Days 24-25.
+Status: not started for Day 25.
