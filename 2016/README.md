@@ -24,5 +24,6 @@ ruby dayN/dayN.rb < inputs/aoc2016_dayN.in
 - Day 11: Radioisotope Thermoelectric Generators (part 1 & 2, AoC accepted 2026-12-08, answers 37 / 61)
 - Day 12: Leonardo's Monorail (part 1 & 2, AoC accepted 2026-12-08, answers 317993 / 9227647)
 - Day 13: A Maze of Twisty Little Cubicles (part 1 & 2, AoC accepted 2026-12-08, answers 90 / 135)
+- Day 14: One-Time Pad (part 1 & 2, AoC accepted 2026-12-08, answers 18626 / 20092)
 
-Status: not started for Days 14-25.
+Status: not started for Days 15-25.
