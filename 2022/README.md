@@ -16,6 +16,7 @@ Days solved:
 - Day 3: Rucksack Reorganization (part 1 & 2, AoC accepted 2026-12-08, answers 7763 / 2569)
 - Day 4: Camp Cleanup (part 1 & 2, AoC accepted 2026-12-08, answers 576 / 905)
 - Day 5: Supply Stacks (part 1 & 2, AoC accepted 2026-12-08, answers CNSZFDVLJ / QNDWLMGNS)
+- Day 6: Tuning Trouble (part 1 & 2, AoC accepted 2026-12-08, answers 1655 / 2665)
 
-Status: not started for Days 6-25.
+Status: not started for Days 7-25.
 
