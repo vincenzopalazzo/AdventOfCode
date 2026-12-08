@@ -17,6 +17,7 @@ Days solved:
 - Day 4: Camp Cleanup (part 1 & 2, AoC accepted 2026-12-08, answers 576 / 905)
 - Day 5: Supply Stacks (part 1 & 2, AoC accepted 2026-12-08, answers CNSZFDVLJ / QNDWLMGNS)
 - Day 6: Tuning Trouble (part 1 & 2, AoC accepted 2026-12-08, answers 1655 / 2665)
+- Day 7: No Space Left On Device (part 1 & 2, AoC accepted 2026-12-08, answers 1583951 / 214171)
 
-Status: not started for Days 7-25.
+Status: not started for Days 8-25.
 
