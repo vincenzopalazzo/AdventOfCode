@@ -20,5 +20,6 @@ zig build-exe dayN/dayN.zig -O ReleaseFast -femit-bin=/tmp/dayN
 - Day 6: Memory Reallocation (part 1 & 2, AoC accepted 2026-12-07, answers 3156 / 1610)
 - Day 7: Recursive Circus (part 1 & 2, AoC accepted 2026-12-07, answers gmcrj / 391)
 - Day 8: I Heard You Like Registers (part 1 & 2, AoC accepted 2026-12-08, answers 4832 / 5443)
+- Day 9: Stream Processing (part 1 & 2, AoC accepted 2026-12-08, answers 10616 / 5101)
 
-Status: days 9-25 not started.
+Status: days 10-25 not started.
