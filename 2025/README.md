@@ -21,4 +21,4 @@ make clean              # remove build outputs and the downloaded toolchain
 
 Puzzle write-ups: https://adventofcode.com/2025
 
-Status: Day 1 done (part 1 & 2, AoC accepted).
+Status: Day 1 done (part 1 & 2, AoC accepted); Day 2 done (part 1 & 2, AoC accepted).
