@@ -30,5 +30,12 @@ zig build-exe dayN/dayN.zig -O ReleaseFast -femit-bin=/tmp/dayN
 - Day 16: Permutation Promenade (part 1 & 2, AoC accepted 2026-12-08, answers lbdiomkhgcjanefp / ejkflpgnamhdcboi)
 - Day 17: Spinlock (part 1 & 2, AoC accepted 2026-12-08, answers 926 / 10150888)
 - Day 18: Duet (part 1 & 2, AoC accepted 2026-12-08, answers 3188 / 7112)
+- Day 19: A Series of Tubes (AoC accepted 2026-12-09, answers DTOUFARJQ / 16642)
+- Day 20: Particle Swarm (AoC accepted 2026-12-09, answers 150 / 657)
+- Day 21: Fractal Art (AoC accepted 2026-12-09, answers 188 / 2758764)
+- Day 22: Sporifica Virus (AoC accepted 2026-12-09, answers 5196 / 2511633)
+- Day 23: Coprocessor Conflagration (AoC accepted 2026-12-09, answers 9409 / 913)
+- Day 24: Electromagnetic Moat (AoC accepted 2026-12-09, answers 1868 / 1841)
+- Day 25: The Halting Problem (AoC accepted 2026-12-09, answer 3362; its part 2 is a story ending, no answer)
 
-Status: days 19-25 not started.
+Status: all 25 days complete.
