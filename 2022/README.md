@@ -27,6 +27,7 @@ Days solved:
 - Day 14: Regolith Reservoir (part 1 & 2, AoC accepted 2026-12-08, answers 672 / 26831)
 - Day 15: Beacon Exclusion Zone (part 1 & 2, AoC accepted 2026-12-08, answers 4961647 / 12274327017867)
 - Day 16: Proboscidea Volcanium (part 1 & 2, AoC accepted 2026-12-08, answers 1857 / 2536)
+- Day 17: Pyroclastic Flow (part 1 & 2, AoC accepted 2026-12-09, answers 3163 / 1560932944615)
 
-Status: not started for Days 17-25.
+Status: Days 18-25 not started.
 
