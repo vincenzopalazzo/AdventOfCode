@@ -25,6 +25,7 @@ Puzzle write-ups: https://adventofcode.com/2024
 - Day 17: Chronospatial Computer (part 1 & 2, AoC accepted, 2026-12-07, answers 6,7,5,2,1,3,5,1,7 / 216549846240877)
 - Day 18: RAM Run (part 1 & 2, AoC accepted, 2026-12-07, answers 360 / 58,62)
 - Day 19: Linen Layout (part 1 & 2, AoC accepted, 2026-12-07, answers 317 / 883443544805484)
+- Day 20: Race Condition (part 1 & 2, AoC accepted, 2026-12-09, answers 1402 / 1020244)
 
 ## Running
 
