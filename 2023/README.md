@@ -1,7 +1,14 @@
 # Advent of Code 2023
 
-Solutions will be written in Ruby.
+Solutions are written in **Ruby**.
 
 Puzzle write-ups: https://adventofcode.com/2023
 
-Status: not started.
+Layout: `dayN/main.rb` (reads stdin), `inputs/aoc2023_dayN.in`
+Run: `ruby dayN/main.rb < inputs/aoc2023_dayN.in`
+
+Days solved:
+
+- Day 1: Trebuchet?! (part 1 & 2, AoC accepted 2026-12-09, answers 55002 / 55093)
+
+Status: Days 2-25 not started.
