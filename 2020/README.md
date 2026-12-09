@@ -4,4 +4,6 @@ Solutions will be written in Nim.
 
 Puzzle write-ups: https://adventofcode.com/2020
 
-Status: not started.
+Status: in progress.
+
+- Day 1: Report Repair (part 1 & 2, AoC accepted 2026-12-09, answers 1015476 / 200878544)
