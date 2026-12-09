@@ -10,3 +10,4 @@ Status: in progress.
 - Day 2: Password Philosophy (part 1 & 2, AoC accepted 2026-12-09, answers 469 / 267)
 - Day 3: Toboggan Trajectory (part 1 & 2, AoC accepted 2026-12-09, answers 223 / 3517401300)
 - Day 4: Passport Processing (part 1 & 2, AoC accepted 2026-12-09, answers 210 / 131)
+- Day 5: Binary Boarding (part 1 & 2, AoC accepted 2026-12-09, answers 935 / 743)
