@@ -29,5 +29,7 @@ Days solved:
 - Day 16: Proboscidea Volcanium (part 1 & 2, AoC accepted 2026-12-08, answers 1857 / 2536)
 - Day 17: Pyroclastic Flow (part 1 & 2, AoC accepted 2026-12-09, answers 3163 / 1560932944615)
 
-Status: Days 18-25 not started.
+- Day 18: Boiling Boulders (part 1 & 2, AoC accepted 2026-12-09, answers 4340 / 2468)
+
+Status: Days 19-25 not started.
 
