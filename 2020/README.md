@@ -7,3 +7,4 @@ Puzzle write-ups: https://adventofcode.com/2020
 Status: in progress.
 
 - Day 1: Report Repair (part 1 & 2, AoC accepted 2026-12-09, answers 1015476 / 200878544)
+- Day 2: Password Philosophy (part 1 & 2, AoC accepted 2026-12-09, answers 469 / 267)
