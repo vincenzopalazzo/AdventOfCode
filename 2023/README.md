@@ -13,4 +13,6 @@ Days solved:
 
 - Day 2: Cube Conundrum (part 1 & 2, AoC accepted 2026-12-09, answers 2449 / 63981)
 
-Status: Days 3-25 not started.
+- Day 3: Gear Ratios (part 1 & 2, AoC accepted 2026-12-09, answers 535235 / 79844424)
+
+Status: Days 4-25 not started.
