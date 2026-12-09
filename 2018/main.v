@@ -3,6 +3,7 @@ module main
 import os
 import flag
 import dayone
+import daytwo
 
 struct AdventureOfCode {
 mut:
@@ -44,6 +45,12 @@ fn main() {
 		}
 		'1_2' {
 			println(dayone.first_duplicate_frequency(conf.input))
+		}
+		'2_1' {
+			println(daytwo.checksum(conf.input))
+		}
+		'2_2' {
+			println(daytwo.common_letters(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
