@@ -21,4 +21,4 @@ make clean              # remove build outputs and the downloaded toolchain
 
 Puzzle write-ups: https://adventofcode.com/2025
 
-Status: toolchain wired; days not started.
+Status: Day 1 done (part 1 & 2, AoC accepted).
