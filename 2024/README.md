@@ -26,6 +26,7 @@ Puzzle write-ups: https://adventofcode.com/2024
 - Day 18: RAM Run (part 1 & 2, AoC accepted, 2026-12-07, answers 360 / 58,62)
 - Day 19: Linen Layout (part 1 & 2, AoC accepted, 2026-12-07, answers 317 / 883443544805484)
 - Day 20: Race Condition (part 1 & 2, AoC accepted, 2026-12-09, answers 1402 / 1020244)
+- Day 21: Keypad Conundrum (part 1 & 2, AoC accepted, 2026-12-09, answers 176650 / 217698355426872)
 
 ## Running
 
