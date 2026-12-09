@@ -5,6 +5,7 @@ import flag
 import dayone
 import daytwo
 import daythree
+import dayfour
 
 struct AdventureOfCode {
 mut:
@@ -58,6 +59,12 @@ fn main() {
 		}
 		'3_2' {
 			println(daythree.intact_claim(conf.input))
+		}
+		'4_1' {
+			println(dayfour.sleepiest_guard_minute(conf.input))
+		}
+		'4_2' {
+			println(dayfour.most_frequent_sleep_minute(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')

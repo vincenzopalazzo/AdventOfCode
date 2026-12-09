@@ -29,6 +29,8 @@ run 2 1 12 inputs/2_ex.txt
 run 2 2 fgij inputs/2_ex2.txt
 run 3 1 4 inputs/3_ex.txt
 run 3 2 3 inputs/3_ex.txt
+run 4 1 240 inputs/4_ex.txt
+run 4 2 4455 inputs/4_ex.txt
 
 echo
 if [ "$fail" -ne 0 ]; then
