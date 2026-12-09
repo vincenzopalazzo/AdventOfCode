@@ -11,4 +11,6 @@ Days solved:
 
 - Day 1: Trebuchet?! (part 1 & 2, AoC accepted 2026-12-09, answers 55002 / 55093)
 
-Status: Days 2-25 not started.
+- Day 2: Cube Conundrum (part 1 & 2, AoC accepted 2026-12-09, answers 2449 / 63981)
+
+Status: Days 3-25 not started.
