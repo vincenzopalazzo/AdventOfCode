@@ -16,7 +16,7 @@ problem, and in addition to relax my self during the day :smile:
 ## Solutions
 
 - [Year 2015](2015): Solved. [Roc](https://github.com/roc-lang/roc).
-- [Year 2016](2016): In progress (Day 1 done). Ruby.
+- [Year 2016](2016): Solved. Ruby.
 - [Year 2017](2017): Planned. Zig.
 - [Year 2018](2018): Planned. V.
 - [Year 2019](2019): Planned. Gleam.
