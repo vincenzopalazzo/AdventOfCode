@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Verify the 2018 V solutions against the worked examples from the puzzle pages.
+# Usage: ./check.sh
+set -uo pipefail
+cd "$(dirname "$0")"
+
+v main.v -o adventure2018 || { echo 'BUILD FAILED'; exit 1; }
+
+fail=0
+run() { # <day> <problem> <expected> <input-file>
+  local got
+  got=$(./adventure2018 -d "$1" -b "$2" -i "$4")
+  if [ "$got" = "$3" ]; then
+    printf 'ok   day %s.%s -> %s\n' "$1" "$2" "$got"
+  else
+    printf 'FAIL day %s.%s: got %s, want %s\n' "$1" "$2" "$got" "$3"
+    fail=1
+  fi
+}
+
+# Example checks, filled in as each day is verified against its puzzle page.
+run 1 1 3 inputs/1_ex.txt
+run 1 2 2 inputs/1_ex.txt
+run 1 2 0 inputs/1_ex2a.txt
+run 1 2 10 inputs/1_ex2b.txt
+run 1 2 5 inputs/1_ex2c.txt
+run 1 2 14 inputs/1_ex2d.txt
+
+echo
+if [ "$fail" -ne 0 ]; then
+  echo 'check.sh: FAILURES'
+  exit 1
+fi
+echo 'check.sh: all example checks passed'
