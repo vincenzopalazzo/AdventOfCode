@@ -4,6 +4,7 @@ import os
 import flag
 import dayone
 import daytwo
+import daythree
 
 struct AdventureOfCode {
 mut:
@@ -51,6 +52,12 @@ fn main() {
 		}
 		'2_2' {
 			println(daytwo.common_letters(conf.input))
+		}
+		'3_1' {
+			println(daythree.overlapping_inches(conf.input))
+		}
+		'3_2' {
+			println(daythree.intact_claim(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
