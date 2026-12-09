@@ -6,6 +6,7 @@ import dayone
 import daytwo
 import daythree
 import dayfour
+import dayfive
 
 struct AdventureOfCode {
 mut:
@@ -65,6 +66,12 @@ fn main() {
 		}
 		'4_2' {
 			println(dayfour.most_frequent_sleep_minute(conf.input))
+		}
+		'5_1' {
+			println(dayfive.reacted_length(conf.input))
+		}
+		'5_2' {
+			println(dayfive.shortest_removal(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')

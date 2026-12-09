@@ -31,6 +31,8 @@ run 3 1 4 inputs/3_ex.txt
 run 3 2 3 inputs/3_ex.txt
 run 4 1 240 inputs/4_ex.txt
 run 4 2 4455 inputs/4_ex.txt
+run 5 1 10 inputs/5_ex.txt
+run 5 2 4 inputs/5_ex.txt
 
 echo
 if [ "$fail" -ne 0 ]; then
