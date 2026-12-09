@@ -24,3 +24,4 @@ Status: in progress.
 - Day 15: Oxygen System (part 1 & 2, AoC accepted 2026-12-07, answers 234 / 292)
 - Day 16: Flawed Frequency Transmission (part 1 & 2, AoC accepted 2026-12-07, answers 74608727 / 57920757)
 - Day 17: Set and Forget (part 1 & 2, AoC accepted 2026-12-07, answers 14332 / 1034009)
+- Day 18: Many-Worlds Interpretation (part 1 & 2, AoC accepted 2026-12-09, answers 7048 / 1836)
