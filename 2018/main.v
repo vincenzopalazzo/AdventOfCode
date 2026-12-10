@@ -13,6 +13,7 @@ import dayeight
 import daynine
 import dayten
 import dayeleven
+import daytwelve
 
 struct AdventureOfCode {
 mut:
@@ -123,6 +124,12 @@ fn main() {
 		}
 		'11_2' {
 			println(dayeleven.best_square_any_size(conf.input))
+		}
+		'12_1' {
+			println(daytwelve.plant_sum_after_twenty(conf.input))
+		}
+		'12_2' {
+			println(daytwelve.plant_sum_after_fifty_billion(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
