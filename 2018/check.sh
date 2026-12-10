@@ -37,6 +37,8 @@ run 6 1 17 inputs/6_ex.txt
 run 6 2 16 inputs/6_ex.txt -l 32
 run 7 1 CABDFE inputs/7_ex.txt
 run 7 2 15 inputs/7_ex.txt -w 2 -e 0
+run 8 1 138 inputs/8_ex.txt
+run 8 2 66 inputs/8_ex.txt
 
 echo
 if [ "$fail" -ne 0 ]; then

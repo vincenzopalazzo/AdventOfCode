@@ -9,6 +9,7 @@ import dayfour
 import dayfive
 import daysix
 import dayseven
+import dayeight
 
 struct AdventureOfCode {
 mut:
@@ -95,6 +96,12 @@ fn main() {
 		}
 		'7_2' {
 			println(dayseven.construction_time(conf.input, conf.workers, conf.extra))
+		}
+		'8_1' {
+			println(dayeight.tree_metadata_sum(conf.input))
+		}
+		'8_2' {
+			println(dayeight.root_node_value(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
