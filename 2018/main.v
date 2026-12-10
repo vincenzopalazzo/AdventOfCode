@@ -11,6 +11,7 @@ import daysix
 import dayseven
 import dayeight
 import daynine
+import dayten
 
 struct AdventureOfCode {
 mut:
@@ -109,6 +110,12 @@ fn main() {
 		}
 		'9_2' {
 			println(daynine.high_score_hundred_times(conf.input))
+		}
+		'10_1' {
+			print(dayten.message(conf.input))
+		}
+		'10_2' {
+			println(dayten.seconds_to_message(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
