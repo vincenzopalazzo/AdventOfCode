@@ -7,19 +7,9 @@ cd "$(dirname "$0")"
 v main.v -o adventure2018 || { echo 'BUILD FAILED'; exit 1; }
 
 fail=0
-run() { # <day> <problem> <expected> <input-file>
+run() { # <day> <problem> <expected> <input-file> [extra args...]
   local got
-  got=$(./adventure2018 -d "$1" -b "$2" -i "$4")
-  if [ "$got" = "$3" ]; then
-    printf 'ok   day %s.%s -> %s\n' "$1" "$2" "$got"
-  else
-    printf 'FAIL day %s.%s: got %s, want %s\n' "$1" "$2" "$got" "$3"
-    fail=1
-  fi
-}
-run_limit() { # <day> <problem> <expected> <limit> <input-file>
-  local got
-  got=$(./adventure2018 -d "$1" -b "$2" -l "$4" -i "$5")
+  got=$(./adventure2018 -d "$1" -b "$2" -i "$4" "${@:5}")
   if [ "$got" = "$3" ]; then
     printf 'ok   day %s.%s -> %s\n' "$1" "$2" "$got"
   else
@@ -44,7 +34,9 @@ run 4 2 4455 inputs/4_ex.txt
 run 5 1 10 inputs/5_ex.txt
 run 5 2 4 inputs/5_ex.txt
 run 6 1 17 inputs/6_ex.txt
-run_limit 6 2 16 32 inputs/6_ex.txt
+run 6 2 16 inputs/6_ex.txt -l 32
+run 7 1 CABDFE inputs/7_ex.txt
+run 7 2 15 inputs/7_ex.txt -w 2 -e 0
 
 echo
 if [ "$fail" -ne 0 ]; then

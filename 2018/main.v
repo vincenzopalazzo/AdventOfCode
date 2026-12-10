@@ -8,6 +8,7 @@ import daythree
 import dayfour
 import dayfive
 import daysix
+import dayseven
 
 struct AdventureOfCode {
 mut:
@@ -15,6 +16,8 @@ mut:
 	problem string
 	input   string
 	limit   int
+	workers int
+	extra   int
 }
 
 fn configure_cmd_args() AdventureOfCode {
@@ -27,6 +30,8 @@ fn configure_cmd_args() AdventureOfCode {
 	problem_str := fp.string('problem', `b`, '1', 'The problem of the day')
 	input_str := fp.string('input', `i`, '', 'The input for the problem')
 	limit_str := fp.int('limit', `l`, 10000, 'Total distance limit for day 6 part 2')
+	workers_str := fp.int('workers', `w`, 5, 'Number of workers for day 7 part 2')
+	extra_str := fp.int('extra', `e`, 60, 'Base seconds per step for day 7 part 2')
 
 	fp.finalize() or {
 		eprintln(err)
@@ -39,6 +44,8 @@ fn configure_cmd_args() AdventureOfCode {
 		problem: problem_str
 		input: input_str
 		limit: limit_str
+		workers: workers_str
+		extra: extra_str
 	}
 }
 
@@ -82,6 +89,12 @@ fn main() {
 		}
 		'6_2' {
 			println(daysix.total_distance_region(conf.input, conf.limit))
+		}
+		'7_1' {
+			println(dayseven.instruction_order(conf.input))
+		}
+		'7_2' {
+			println(dayseven.construction_time(conf.input, conf.workers, conf.extra))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
