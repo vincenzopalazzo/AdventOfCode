@@ -17,6 +17,16 @@ run() { # <day> <problem> <expected> <input-file>
     fail=1
   fi
 }
+run_limit() { # <day> <problem> <expected> <limit> <input-file>
+  local got
+  got=$(./adventure2018 -d "$1" -b "$2" -l "$4" -i "$5")
+  if [ "$got" = "$3" ]; then
+    printf 'ok   day %s.%s -> %s\n' "$1" "$2" "$got"
+  else
+    printf 'FAIL day %s.%s: got %s, want %s\n' "$1" "$2" "$got" "$3"
+    fail=1
+  fi
+}
 
 # Example checks, filled in as each day is verified against its puzzle page.
 run 1 1 3 inputs/1_ex.txt
@@ -33,6 +43,8 @@ run 4 1 240 inputs/4_ex.txt
 run 4 2 4455 inputs/4_ex.txt
 run 5 1 10 inputs/5_ex.txt
 run 5 2 4 inputs/5_ex.txt
+run 6 1 17 inputs/6_ex.txt
+run_limit 6 2 16 32 inputs/6_ex.txt
 
 echo
 if [ "$fail" -ne 0 ]; then
