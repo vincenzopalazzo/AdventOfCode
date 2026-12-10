@@ -10,6 +10,7 @@ import dayfive
 import daysix
 import dayseven
 import dayeight
+import daynine
 
 struct AdventureOfCode {
 mut:
@@ -102,6 +103,12 @@ fn main() {
 		}
 		'8_2' {
 			println(dayeight.root_node_value(conf.input))
+		}
+		'9_1' {
+			println(daynine.high_score(conf.input))
+		}
+		'9_2' {
+			println(daynine.high_score_hundred_times(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
