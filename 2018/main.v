@@ -12,6 +12,7 @@ import dayseven
 import dayeight
 import daynine
 import dayten
+import dayeleven
 
 struct AdventureOfCode {
 mut:
@@ -116,6 +117,12 @@ fn main() {
 		}
 		'10_2' {
 			println(dayten.seconds_to_message(conf.input))
+		}
+		'11_1' {
+			println(dayeleven.best_square(conf.input))
+		}
+		'11_2' {
+			println(dayeleven.best_square_any_size(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
