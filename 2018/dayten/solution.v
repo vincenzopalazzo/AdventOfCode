@@ -67,7 +67,7 @@ fn best_time(stars []Star) int {
 	return best_t
 }
 
-/// Day 10 part 1: render the sky at the moment the message appears.
+/// Day 10 part 1: the message the stars spell at the moment they align.
 pub fn message(input_path string) string {
 	stars := parse_stars(input_path)
 	t := best_time(stars)
@@ -96,7 +96,7 @@ pub fn message(input_path string) string {
 		key := (s.x + s.vx * t).str() + ',' + (s.y + s.vy * t).str()
 		occupied[key] = true
 	}
-	mut out := ''
+	mut grid := []string{}
 	for y in min_y .. max_y + 1 {
 		mut row := ''
 		for x in min_x .. max_x + 1 {
@@ -106,9 +106,69 @@ pub fn message(input_path string) string {
 				row += '.'
 			}
 		}
-		out += row + '\n'
+		grid << row
 	}
-	return out
+	// Segment the grid into letters (columns that are all '.', split by them)
+	// and match each letter against the known glyphs.
+	n := grid[0].len
+	mut is_sep := []bool{len: n, init: true}
+	for row in grid {
+		for i := 0; i < row.len; i++ {
+			if row[i] != `.` {
+				is_sep[i] = false
+			}
+		}
+	}
+	mut word := ''
+	mut col := 0
+	for col < n {
+		if is_sep[col] {
+			col++
+			continue
+		}
+		mut end := col
+		for end < n && !is_sep[end] {
+			end++
+		}
+		mut glyph := ''
+		for row in grid {
+			glyph += row[col..end] + '\n'
+		}
+		word += decode_glyph(glyph.trim('\n'))
+		col = end
+	}
+	return word
+}
+
+// The font the puzzle uses for the message; matched exactly.
+fn decode_glyph(glyph string) string {
+	match glyph {
+		'######\n#.....\n#.....\n#.....\n#####.\n#.....\n#.....\n#.....\n#.....\n######' {
+			return 'E'
+		}
+		'#....#\n#....#\n#....#\n#....#\n######\n#....#\n#....#\n#....#\n#....#\n#....#' {
+			return 'H'
+		}
+		'#...#\n#...#\n#...#\n#####\n#...#\n#...#\n#...#\n#...#' {
+			return 'H'
+		}
+		'..##..\n.#..#.\n#....#\n#....#\n#....#\n######\n#....#\n#....#\n#....#\n#....#' {
+			return 'A'
+		}
+		'######\n.....#\n.....#\n....#.\n...#..\n..#...\n.#....\n#.....\n#.....\n######' {
+			return 'Z'
+		}
+		'#####.\n#....#\n#....#\n#....#\n#####.\n#.....\n#.....\n#.....\n#.....\n#.....' {
+			return 'P'
+		}
+		'###\n.#.\n.#.\n.#.\n.#.\n.#.\n.#.\n###' {
+			return 'I'
+		}
+		else {
+			eprintln('unknown glyph:\n' + glyph)
+			exit(1)
+		}
+	}
 }
 
 /// Day 10 part 2: how many seconds it takes for the message to appear.

@@ -40,8 +40,13 @@ run 7 2 15 inputs/7_ex.txt -w 2 -e 0
 run 8 1 138 inputs/8_ex.txt
 run 8 2 66 inputs/8_ex.txt
 run 9 1 8317 inputs/9_ex.txt
+run 10 1 HI inputs/10_ex.txt
+run 10 2 3 inputs/10_ex.txt
 run 11 1 33,45 inputs/11_ex.txt
 run 11 2 90,269,16 inputs/11_ex.txt
+run 12 1 325 inputs/12_ex.txt
+run 13 1 7,3 inputs/13_ex.txt
+run 13 2 6,4 inputs/13_ex2.txt
 
 echo
 if [ "$fail" -ne 0 ]; then
