@@ -16,6 +16,7 @@ import dayeleven
 import daytwelve
 import daythirteen
 import dayfourteen
+import dayfifteen
 
 struct AdventureOfCode {
 mut:
@@ -144,6 +145,12 @@ fn main() {
 		}
 		'14_2' {
 			println(dayfourteen.recipes_before(conf.input))
+		}
+		'15_1' {
+			println(dayfifteen.combat_outcome(conf.input))
+		}
+		'15_2' {
+			println(dayfifteen.combat_outcome2(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
