@@ -23,6 +23,7 @@ import dayeighteen
 import daynineteen
 import daytwenty
 import daytwentyone
+import daytwentythree
 import daytwentytwo
 
 struct AdventureOfCode {
@@ -182,6 +183,12 @@ fn main() {
 		}
 		'22_2' {
 			println(daytwentytwo.fastest_path(conf.input))
+		}
+		'23_1' {
+			println(daytwentythree.in_range_of_strongest(conf.input))
+		}
+		'23_2' {
+			println(daytwentythree.min_origin_distance(conf.input))
 		}
 		'19_1' {
 			println(daynineteen.register_zero_part1(conf.input))
