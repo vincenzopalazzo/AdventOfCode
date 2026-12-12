@@ -19,6 +19,7 @@ import dayfourteen
 import dayfifteen
 import daysixteen
 import dayseventeen
+import dayeighteen
 
 struct AdventureOfCode {
 mut:
@@ -159,6 +160,12 @@ fn main() {
 		}
 		'16_2' {
 			println(daysixteen.test_program_register_zero(conf.input))
+		}
+		'18_1' {
+			println(dayeighteen.after_ten_minutes(conf.input))
+		}
+		'18_2' {
+			println(dayeighteen.after_billion_minutes(conf.input))
 		}
 		'17_1' {
 			println(dayseventeen.tiles_reached(conf.input))
