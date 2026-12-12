@@ -22,6 +22,8 @@ import dayseventeen
 import dayeighteen
 import daynineteen
 import daytwenty
+import daytwentyfour
+import daytwentyfive
 import daytwentyone
 import daytwentythree
 import daytwentytwo
@@ -189,6 +191,15 @@ fn main() {
 		}
 		'23_2' {
 			println(daytwentythree.min_origin_distance(conf.input))
+		}
+		'24_1' {
+			println(daytwentyfour.winning_army_units(conf.input))
+		}
+		'24_2' {
+			println(daytwentyfour.immune_win_with_boost(conf.input))
+		}
+		'25_1' {
+			println(daytwentyfive.constellation_count(conf.input))
 		}
 		'19_1' {
 			println(daynineteen.register_zero_part1(conf.input))

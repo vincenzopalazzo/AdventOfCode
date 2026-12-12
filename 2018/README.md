@@ -4,6 +4,6 @@ Solutions will be written in V.
 
 Puzzle write-ups: https://adventofcode.com/2018
 
-Status: days 1–23 solved (V). `./check.sh` example checks pass.
-AoC site: days 1–23 complete (46 stars accepted), including day 15 (201123, 54188), day 16 (563, 629) and day 17 (33004, 23294), day 18 (604884, 190820) and day 19 (1302, 13083798) and day 20 (3721, 8613) and day 21 (11050031, 11341721) and day 22 (9659, 1043) and day 23 (933, 70887840).
-Remaining: days 24–25.
+Status: days 1–25 solved (V). `./check.sh` example checks pass (days 24 and 6 part 2 verified against the worked examples: 5216/51 and 16).
+AoC site: all 25 days complete — days 1–24 two stars, day 25 one star (49 stars total, verified 2026-12-12). Day 6 part 2 answer 34096 accepted; day 24 (16530, 3313) accepted; day 25 (399) accepted.
+Day 25 has no submittable part 2 (it completes once 49 stars are held).
