@@ -18,6 +18,7 @@ import daythirteen
 import dayfourteen
 import dayfifteen
 import daysixteen
+import dayseventeen
 
 struct AdventureOfCode {
 mut:
@@ -158,6 +159,12 @@ fn main() {
 		}
 		'16_2' {
 			println(daysixteen.test_program_register_zero(conf.input))
+		}
+		'17_1' {
+			println(dayseventeen.tiles_reached(conf.input))
+		}
+		'17_2' {
+			println(dayseventeen.settled_count(conf.input))
 		}
 		else {
 			println('Error, the day $conf.day and problem $conf.problem are not supported')
