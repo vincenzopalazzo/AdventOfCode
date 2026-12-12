@@ -1,5 +1,7 @@
 # Advent of Code 2015
 
+Status: all 25 days complete (day 25 has only part 1; 49 stars, verified 2026-12-12).
+
 Solved with [Roc](https://github.com/roc-lang/roc) (0.1.0) and the [basic-cli](https://github.com/roc-lang/basic-cli) platform (0.28.1).
 
 - Day 1: [Not Quite Lisp](day1/main.roc) - reads the instructions on stdin and prints
