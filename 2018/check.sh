@@ -70,6 +70,8 @@ run 16 1 1 inputs/16_ex1.txt
 run 17 1 57 inputs/17_ex1.txt
 run 17 2 29 inputs/17_ex1.txt
 run 18 1 1147 inputs/18_ex1.txt
+run 19 1 6 inputs/19_ex1.txt
+run 19 2 6 inputs/19_ex1.txt
 
 echo
 if [ "$fail" -ne 0 ]; then
