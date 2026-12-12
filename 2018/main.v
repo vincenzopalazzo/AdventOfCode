@@ -23,6 +23,7 @@ import dayeighteen
 import daynineteen
 import daytwenty
 import daytwentyone
+import daytwentytwo
 
 struct AdventureOfCode {
 mut:
@@ -175,6 +176,12 @@ fn main() {
 		}
 		'21_2' {
 			println(daytwentyone.part2(conf.input))
+		}
+		'22_1' {
+			println(daytwentytwo.total_risk(conf.input))
+		}
+		'22_2' {
+			println(daytwentytwo.fastest_path(conf.input))
 		}
 		'19_1' {
 			println(daynineteen.register_zero_part1(conf.input))
