@@ -31,5 +31,5 @@ Days solved:
 
 - Day 18: Boiling Boulders (part 1 & 2, AoC accepted 2026-12-09, answers 4340 / 2468)
 
-Status: Days 19-25 not started.
+Status: Days 19-22 implemented (unverified — examples have not been run; the roc toolchain is not available in this environment and day 22's input file is missing). Days 23-25 not started.
 
