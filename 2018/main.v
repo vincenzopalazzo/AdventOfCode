@@ -21,6 +21,7 @@ import daysixteen
 import dayseventeen
 import dayeighteen
 import daynineteen
+import daytwenty
 
 struct AdventureOfCode {
 mut:
@@ -161,6 +162,12 @@ fn main() {
 		}
 		'16_2' {
 			println(daysixteen.test_program_register_zero(conf.input))
+		}
+		'20_1' {
+			println(daytwenty.furthest_doors(conf.input))
+		}
+		'20_2' {
+			println(daytwenty.rooms_1000_doors_or_more(conf.input))
 		}
 		'19_1' {
 			println(daynineteen.register_zero_part1(conf.input))
