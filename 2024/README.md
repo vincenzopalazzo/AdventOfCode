@@ -27,6 +27,10 @@ Puzzle write-ups: https://adventofcode.com/2024
 - Day 19: Linen Layout (part 1 & 2, AoC accepted, 2026-12-07, answers 317 / 883443544805484)
 - Day 20: Race Condition (part 1 & 2, AoC accepted, 2026-12-09, answers 1402 / 1020244)
 - Day 21: Keypad Conundrum (part 1 & 2, AoC accepted, 2026-12-09, answers 176650 / 217698355426872)
+- Day 22: Monkey Market (part 1 & 2: implemented, examples pass, unverified)
+- Day 23: LAN Party (part 1 & 2: implemented, examples pass, unverified)
+- Day 24: Crossed Wires (part 1 & 2: implemented, examples pass (part 1 example: 2024), unverified)
+- Day 25: Code Chronicle (implemented, examples pass, unverified)
 
 ## Running
 
