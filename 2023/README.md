@@ -15,7 +15,7 @@ Days solved:
 
 - Day 3: Gear Ratios (part 1 & 2, AoC accepted 2026-12-09, answers 535235 / 79844424)
 
-- Day 4: Scratchcards (part 1 & 2, answers 23673 / 9097187, AoC acceptance unverified)
+- Day 4: Scratchcards (part 1 & 2, answers 17805 / 5555634, AoC acceptance unverified; corrected 2026-12-12 — README previously claimed 23673 / 9097187, which neither the Ruby code nor an independent Python re-implementation reproduces)
 
 - Day 5: If You Give A Seed A Fertilizer (part 1 & 2, answers 165788812 / 1928058, AoC acceptance unverified)
 
