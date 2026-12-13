@@ -27,4 +27,9 @@ Puzzle write-ups: https://adventofcode.com/2019
 - Day 20: Donut Maze (part 1 & 2, AoC accepted 2026-12-12, answers 490 / 5648)
 - Day 21: Springdroid Adventure (part 1 & 2, AoC accepted 2026-12-13, answers 19357290 / 1136394042)
 
-Status: Days 1–21 complete (42★/50★, site-verified 2026-12-13). Days 22–25 not started.
+- Day 22: Slam Shuffle (part 1 & 2, AoC accepted 2026-12-13, answers 7665 / 41653717360577)
+- Day 23: Category Six (part 1 & 2, AoC accepted 2026-12-13, answers 23954 / 17265)
+- Day 24: Planet of Discord (part 1 & 2, AoC accepted 2026-12-13, answers 18859569 / 2067)
+- Day 25: Cryostasis (part 1 accepted 2026-12-13, answer 285213704; part 2 complete 2026-12-13 — align the warp drive with all fifty stars; no numeric answer)
+
+Status: Days 1–25 complete (50★/50★, site-verified 2026-12-13). Advent of Code 2019 finished.

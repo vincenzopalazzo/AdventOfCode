@@ -15,13 +15,13 @@ problem, and in addition to relax my self during the day :smile:
 
 ## Solutions
 
-Status wording: star counts below were verified directly against `https://adventofcode.com/events` on 2026-12-13 (total **522★ / 548★**).
+Status wording: star counts below were verified directly against `https://adventofcode.com/events` on 2026-12-13 (total **530★ / 548★**).
 
 - [Year 2015](2015): Complete (50★/50★, site-verified 2026-12-13). [Roc](https://github.com/roc-lang/roc).
 - [Year 2016](2016): Complete (50★/50★, site-verified 2026-12-13). Ruby.
 - [Year 2017](2017): Complete (50★/50★, site-verified 2026-12-13). Zig.
 - [Year 2018](2018): Complete (50★/50★, site-verified 2026-12-13; `./check.sh` green). V.
-- [Year 2019](2019): In progress (42★/50★, site-verified 2026-12-13). Days 1–21 complete; Days 22–25 not started. Gleam.
+- [Year 2019](2019): Complete (50★/50★, site-verified 2026-12-13). Gleam.
 - [Year 2020](2020): Complete (50★/50★, site-verified 2026-12-13). Nim.
 - [Year 2021](2021): Complete (50★/50★, site-verified 2026-12-13). V.
 - [Year 2022](2022): Complete (50★/50★, site-verified 2026-12-13). Roc.
