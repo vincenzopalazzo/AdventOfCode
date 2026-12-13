@@ -34,6 +34,9 @@ Days solved:
 - Day 20: Grove Positioning System (part 1 & 2, AoC accepted, site-verified 2026-12-13, answers 8028 / 8798438007673)
 - Day 21: Monkey Math (part 1 & 2, AoC accepted 2026-12-13, answers 62386792426088 / 3876027196185)
 - Day 22: Monkey Map (part 1 & 2, AoC accepted 2026-12-13, answers 66292 / 127012)
+- Day 23: Unstable Diffusion (part 1 & 2, AoC accepted 2026-12-13, answers 3906 / 895)
+- Day 24: Blizzard Basin (part 1 & 2, AoC accepted 2026-12-13, answers 308 / 908)
+- Day 25: Full of Hot Air (AoC accepted 2026-12-13, answers 20=02=120-=-2110-0=1 / blender epilogue)
 
-Status: Days 1–22 complete (44★/50★, site-verified 2026-12-13). Days 23–25 not started.
+Status: Days 1–25 complete (50★/50★, site-verified 2026-12-13). Final year message and epilogue button confirmed on the site.
 

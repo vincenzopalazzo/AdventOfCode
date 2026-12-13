@@ -15,7 +15,7 @@ problem, and in addition to relax my self during the day :smile:
 
 ## Solutions
 
-Status wording: star counts below were verified directly against `https://adventofcode.com/events` on 2026-12-13 (total **516★ / 548★**).
+Status wording: star counts below were verified directly against `https://adventofcode.com/events` on 2026-12-13 (total **522★ / 548★**).
 
 - [Year 2015](2015): Complete (50★/50★, site-verified 2026-12-13). [Roc](https://github.com/roc-lang/roc).
 - [Year 2016](2016): Complete (50★/50★, site-verified 2026-12-13). Ruby.
@@ -24,7 +24,7 @@ Status wording: star counts below were verified directly against `https://advent
 - [Year 2019](2019): In progress (42★/50★, site-verified 2026-12-13). Days 1–21 complete; Days 22–25 not started. Gleam.
 - [Year 2020](2020): Complete (50★/50★, site-verified 2026-12-13). Nim.
 - [Year 2021](2021): Complete (50★/50★, site-verified 2026-12-13). V.
-- [Year 2022](2022): In progress (44★/50★, site-verified 2026-12-13). Days 1–22 complete; Days 23–25 not started. Roc.
+- [Year 2022](2022): Complete (50★/50★, site-verified 2026-12-13). Roc.
 - [Year 2023](2023): Complete (50★/50★, site-verified 2026-12-13). Ruby.
 - [Year 2024](2024): Complete (50★/50★, site-verified 2026-12-13). Go.
 - [Year 2025](2025): In progress (6★/24★, site-verified 2026-12-13). Days 1–3 complete; Days 4–12 not started. Carbon (toolchain pinned in `Makefile`, nightly 2026.12.07, sha256-verified).
