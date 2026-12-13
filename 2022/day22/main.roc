@@ -113,7 +113,7 @@ negv = |v| (-v.0, -v.1, -v.2)
 cross : (I64, I64, I64), (I64, I64, I64) -> (I64, I64, I64)
 cross = |a, b| (a.1 * b.2 - a.2 * b.1, a.2 * b.0 - a.0 * b.2, a.0 * b.1 - a.1 * b.0)
 
-axisv : (I64, I64, I64), U8 -> (I64, I64, I64)
+axisv : ((I64, I64, I64), (I64, I64, I64), (I64, I64, I64)), U8 -> (I64, I64, I64)
 axisv = |o, dd| {
     if dd == 0 { o.1 } else if dd == 1 { o.2 } else if dd == 2 { negv(o.1) } else { negv(o.2) }
 }
@@ -130,7 +130,7 @@ dir_offset = |dd| {
 }
 
 contains_str : List(Str), Str -> Bool
-contains_str = |xs, target| List.fold(xs, Bool.false, |acc, x| if x == target { Bool.true } else { acc })
+contains_str = |xs, target| List.fold(xs, False, |acc, x| if x == target { True } else { acc })
 
 pick_root : List((I64, I64, I64, I64)) -> (I64, I64, I64, I64)
 pick_root = |faces| {
@@ -146,12 +146,12 @@ fold_orientation = |n, r, d, dd| {
 
 cell_has_tiles : List(Str), I64, I64, I64 -> Bool
 cell_has_tiles = |rows, x0, y0, s| {
-    List.fold(range_(0, i64_to_u64(s), []), Bool.false, |acc, dy| {
+    List.fold(range_(0, i64_to_u64(s), []), False, |acc, dy| {
         row = List.get(rows, i64_to_u64(y0 + u64_to_i64(dy))) ?? ""
         bytes = Str.to_utf8(row)
         List.fold(range_(0, i64_to_u64(s), []), acc, |ainner, dx| {
             b = List.get(bytes, i64_to_u64(x0 + u64_to_i64(dx))) ?? 32
-            if b != 32 { Bool.true } else { ainner }
+            if b != 32 { True } else { ainner }
         })
     })
 }
@@ -174,8 +174,8 @@ collect_faces = |rows, cols, s| {
 }
 
 find_face : List((I64, I64, I64, I64)), Str -> (I64, I64, I64, I64)
-find_face = |faces, key| {
-    List.fold(faces, (0, 0, 0, 0), |acc, f| if face_key(f.2, f.3) == key { f } else { acc })
+find_face = |faces, target| {
+    List.fold(faces, (0, 0, 0, 0), |acc, f| if face_key(f.2, f.3) == target { f } else { acc })
 }
 
 assign_orientations : List((I64, I64, I64, I64)) -> Dict(Str, ((I64, I64, I64), (I64, I64, I64), (I64, I64, I64)))
@@ -183,7 +183,7 @@ assign_orientations = |faces| {
     root = pick_root(faces)
     rkey = face_key(root.2, root.3)
     init = { ori: Dict.insert(Dict.empty(), rkey, ((0, -1, 0), (1, 0, 0), (0, 0, 1))), assigned: [rkey] }
-    state = List.fold(range_(0, i64_to_u64(List.len(faces)), []), init, |st, _| {
+    state = List.fold(range_(0, List.len(faces), []), init, |st, _| {
         List.fold(faces, st, |fst, f| {
             fkey = face_key(f.2, f.3)
             if !(contains_str(fst.assigned, fkey)) {
@@ -261,15 +261,15 @@ wrap_target = |rows, x, y, d| {
     } else if d == 2 {
         row = List.get(rows, i64_to_u64(y)) ?? ""
         bytes = Str.to_utf8(row)
-        fwd = List.fold(range_(0, List.len(bytes), []), 0.I64, |a, xx| {
+        fwd = List.fold(range_(0, List.len(bytes), []), -1.I64, |a, xx| {
             b = List.get(bytes, xx) ?? 32
             if b != 32 and u64_to_i64(xx) < x { if u64_to_i64(xx) > a { u64_to_i64(xx) } else { a } } else { a }
         })
-        back = List.fold(range_(0, List.len(bytes), []), 0.I64, |a, xx| {
+        back = List.fold(range_(0, List.len(bytes), []), -1.I64, |a, xx| {
             b = List.get(bytes, xx) ?? 32
             if b != 32 { if u64_to_i64(xx) > a { u64_to_i64(xx) } else { a } } else { a }
         })
-        (if fwd == 0 { back } else { fwd }, y)
+        (if fwd == -1 { back } else { fwd }, y)
     } else if d == 1 {
         fwd = List.fold(range_(0, List.len(rows), []), 9999.I64, |a, yy| {
             row = List.get(rows, yy) ?? ""
@@ -285,19 +285,19 @@ wrap_target = |rows, x, y, d| {
         })
         (x, (if fwd == 9999 { back } else { fwd }))
     } else {
-        fwd = List.fold(range_(0, List.len(rows), []), 0.I64, |a, yy| {
+        fwd = List.fold(range_(0, List.len(rows), []), -1.I64, |a, yy| {
             row = List.get(rows, yy) ?? ""
             bytes = Str.to_utf8(row)
             b = List.get(bytes, i64_to_u64(x)) ?? 32
             if b != 32 and u64_to_i64(yy) < y { if u64_to_i64(yy) > a { u64_to_i64(yy) } else { a } } else { a }
         })
-        back = List.fold(range_(0, List.len(rows), []), 0.I64, |a, yy| {
+        back = List.fold(range_(0, List.len(rows), []), -1.I64, |a, yy| {
             row = List.get(rows, yy) ?? ""
             bytes = Str.to_utf8(row)
             b = List.get(bytes, i64_to_u64(x)) ?? 32
             if b != 32 { if u64_to_i64(yy) > a { u64_to_i64(yy) } else { a } } else { a }
         })
-        (x, (if fwd == 0 { back } else { fwd }))
+        (x, (if fwd == -1 { back } else { fwd }))
     }
 }
 

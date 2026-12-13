@@ -19,7 +19,7 @@ def dists(grid, h, w, sr, sc, max_steps)
   until queue.empty?
     r, c, d = queue.shift
     dist[[r, c]] = d
-    break if d >= max_steps
+    next if d >= max_steps
     [[1, 0], [-1, 0], [0, 1], [0, -1]].each do |dr, dc|
       nr = r + dr; nc = c + dc
       tilem = grid[nr % h][nc % w]

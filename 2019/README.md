@@ -4,8 +4,6 @@ Solutions will be written in Gleam.
 
 Puzzle write-ups: https://adventofcode.com/2019
 
-Status: in progress.
-
 - Day 1: The Tyranny of the Rocket Equation (part 1 & 2, AoC accepted 2026-12-07, answers 3423279 / 5132018)
 
 - Day 2: 1202 Program Alarm (part 1 & 2, AoC accepted 2026-12-07, answers 3716293 / 6429)
@@ -25,4 +23,8 @@ Status: in progress.
 - Day 16: Flawed Frequency Transmission (part 1 & 2, AoC accepted 2026-12-07, answers 74608727 / 57920757)
 - Day 17: Set and Forget (part 1 & 2, AoC accepted 2026-12-07, answers 14332 / 1034009)
 - Day 18: Many-Worlds Interpretation (part 1 & 2, AoC accepted 2026-12-09, answers 7048 / 1836)
+- Day 19: Tractor Beam (part 1 & 2, AoC accepted 2026-12-13, answers 154 / 9791328)
 - Day 20: Donut Maze (part 1 & 2, AoC accepted 2026-12-12, answers 490 / 5648)
+- Day 21: Springdroid Adventure (part 1 & 2, AoC accepted 2026-12-13, answers 19357290 / 1136394042)
+
+Status: Days 1–21 complete (42★/50★, site-verified 2026-12-13). Days 22–25 not started.

@@ -46,63 +46,121 @@ parse_blueprint = |line| {
     { id: id, ore_ore: ore_ore, clay_ore: clay_ore, obs_ore: obs_ore, obs_clay: obs_clay, geode_ore: geode_ore, geode_obs: geode_obs, max_ore: max_ore }
 }
 
+ceil_div : I64, I64 -> I64
+ceil_div = |num, den| {
+    if num <= 0 {
+        0
+    } else {
+        (num + den - 1) / den
+    }
+}
+
+max_i64 : I64, I64 -> I64
+max_i64 = |a, b| if a > b { a } else { b }
+
 search : Blueprint, State, I64 -> I64
 search = |bp, st, best| {
-    if st.t == 0 {
-        if st.geode > best { st.geode } else { best }
+    base = st.geode + st.geode_r * st.t
+    b0 = max_i64(best, base)
+    upper = base + st.t * (st.t - 1) / 2
+    if st.t <= 1 or upper <= b0 {
+        b0
     } else {
-        # resources produced at the start of this minute
-        ore = st.ore + st.ore_r
-        clay = st.clay + st.clay_r
-        obs = st.obs + st.obs_r
-        geode = st.geode + st.geode_r
-
-        opts = []
-        # geode robot
-        geode_affordable = ore >= bp.geode_ore and obs >= bp.geode_obs
-        opts2 = if geode_affordable {
-            List.append(opts, { t: st.t - 1, ore_r: st.ore_r, clay_r: st.clay_r, obs_r: st.obs_r, geode_r: st.geode_r + 1, ore: ore - bp.geode_ore, clay: clay, obs: obs - bp.geode_obs, geode: geode })
-        } else {
-            opts
-        }
-
-        # obsidian robot (saturation: never produce more obs per minute than bp.geode_obs)
-        opts3 = if st.obs_r < bp.geode_obs and ore >= bp.obs_ore and clay >= bp.obs_clay {
-            List.append(opts2, { t: st.t - 1, ore_r: st.ore_r, clay_r: st.clay_r, obs_r: st.obs_r + 1, geode_r: st.geode_r, ore: ore - bp.obs_ore, clay: clay - bp.obs_clay, obs: obs, geode: geode })
-        } else {
-            opts2
-        }
-
-        # clay robot (saturation: never produce more clay per minute than bp.obs_clay)
-        opts4 = if st.clay_r < bp.obs_clay and ore >= bp.clay_ore {
-            List.append(opts3, { t: st.t - 1, ore_r: st.ore_r, clay_r: st.clay_r + 1, obs_r: st.obs_r, geode_r: st.geode_r, ore: ore - bp.clay_ore, clay: clay, obs: obs, geode: geode })
-        } else {
-            opts3
-        }
-
-        # ore robot (saturation: never produce more ore per minute than bp.max_ore)
-        opts5 = if st.ore_r < bp.max_ore and ore >= bp.ore_ore {
-            List.append(opts4, { t: st.t - 1, ore_r: st.ore_r + 1, clay_r: st.clay_r, obs_r: st.obs_r, geode_r: st.geode_r, ore: ore - bp.ore_ore, clay: clay, obs: obs, geode: geode })
-        } else {
-            opts4
-        }
-
-        # wait branch; dominated by building a geode robot when one is affordable
-        opts6 = if !geode_affordable {
-            List.append(opts5, { t: st.t - 1, ore_r: st.ore_r, clay_r: st.clay_r, obs_r: st.obs_r, geode_r: st.geode_r, ore: ore, clay: clay, obs: obs, geode: geode })
-        } else {
-            opts5
-        }
-
-        List.fold(opts6, best, |acc, opt| {
-            upper = opt.geode + opt.geode_r * opt.t + opt.t * (opt.t + 1) / 2
-            if upper <= acc {
-                acc
+        # 1. Try building a geode robot next
+        b1 = if st.obs_r > 0 {
+            w_ore = ceil_div(bp.geode_ore - st.ore, st.ore_r)
+            w_obs = ceil_div(bp.geode_obs - st.obs, st.obs_r)
+            dt = max_i64(w_ore, w_obs) + 1
+            if dt < st.t {
+                nxt = {
+                    t: st.t - dt,
+                    ore_r: st.ore_r,
+                    clay_r: st.clay_r,
+                    obs_r: st.obs_r,
+                    geode_r: st.geode_r + 1,
+                    ore: st.ore + st.ore_r * dt - bp.geode_ore,
+                    clay: st.clay + st.clay_r * dt,
+                    obs: st.obs + st.obs_r * dt - bp.geode_obs,
+                    geode: st.geode + st.geode_r * dt,
+                }
+                search(bp, nxt, b0)
             } else {
-                g = search(bp, opt, acc)
-                if g > acc { g } else { acc }
+                b0
             }
-        })
+        } else {
+            b0
+        }
+
+        # 2. Try building an obsidian robot next
+        b2 = if st.clay_r > 0 and st.obs_r < bp.geode_obs {
+            w_ore = ceil_div(bp.obs_ore - st.ore, st.ore_r)
+            w_clay = ceil_div(bp.obs_clay - st.clay, st.clay_r)
+            dt = max_i64(w_ore, w_clay) + 1
+            if dt < st.t - 1 {
+                nxt = {
+                    t: st.t - dt,
+                    ore_r: st.ore_r,
+                    clay_r: st.clay_r,
+                    obs_r: st.obs_r + 1,
+                    geode_r: st.geode_r,
+                    ore: st.ore + st.ore_r * dt - bp.obs_ore,
+                    clay: st.clay + st.clay_r * dt - bp.obs_clay,
+                    obs: st.obs + st.obs_r * dt,
+                    geode: st.geode + st.geode_r * dt,
+                }
+                search(bp, nxt, b1)
+            } else {
+                b1
+            }
+        } else {
+            b1
+        }
+
+        # 3. Try building a clay robot next
+        b3 = if st.clay_r < bp.obs_clay {
+            dt = ceil_div(bp.clay_ore - st.ore, st.ore_r) + 1
+            if dt < st.t - 2 {
+                nxt = {
+                    t: st.t - dt,
+                    ore_r: st.ore_r,
+                    clay_r: st.clay_r + 1,
+                    obs_r: st.obs_r,
+                    geode_r: st.geode_r,
+                    ore: st.ore + st.ore_r * dt - bp.clay_ore,
+                    clay: st.clay + st.clay_r * dt,
+                    obs: st.obs + st.obs_r * dt,
+                    geode: st.geode + st.geode_r * dt,
+                }
+                search(bp, nxt, b2)
+            } else {
+                b2
+            }
+        } else {
+            b2
+        }
+
+        # 4. Try building an ore robot next
+        if st.ore_r < bp.max_ore {
+            dt = ceil_div(bp.ore_ore - st.ore, st.ore_r) + 1
+            if dt < st.t - 1 {
+                nxt = {
+                    t: st.t - dt,
+                    ore_r: st.ore_r + 1,
+                    clay_r: st.clay_r,
+                    obs_r: st.obs_r,
+                    geode_r: st.geode_r,
+                    ore: st.ore + st.ore_r * dt - bp.ore_ore,
+                    clay: st.clay + st.clay_r * dt,
+                    obs: st.obs + st.obs_r * dt,
+                    geode: st.geode + st.geode_r * dt,
+                }
+                search(bp, nxt, b3)
+            } else {
+                b3
+            }
+        } else {
+            b3
+        }
     }
 }
 

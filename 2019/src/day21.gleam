@@ -26,8 +26,9 @@ fn walk_springscript() -> String {
 }
 
 // RUN (part 2): same, but D must land somewhere safe (E or H ground).
+// NOT J T clears T to false whenever J is true (the only case where AND T J matters).
 fn run_springscript() -> String {
-  "NOT A J\nNOT B T\nOR T J\nNOT C T\nOR T J\nAND D J\nOR E T\nOR H T\nAND T J\nRUN\n"
+  "NOT A J\nNOT B T\nOR T J\nNOT C T\nOR T J\nAND D J\nNOT J T\nOR E T\nOR H T\nAND T J\nRUN\n"
 }
 
 fn run_part(path: String, script: String) -> intcode.RunResult {

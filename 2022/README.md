@@ -30,6 +30,10 @@ Days solved:
 - Day 17: Pyroclastic Flow (part 1 & 2, AoC accepted 2026-12-09, answers 3163 / 1560932944615)
 
 - Day 18: Boiling Boulders (part 1 & 2, AoC accepted 2026-12-09, answers 4340 / 2468)
+- Day 19: Not Enough Minerals (part 1 & 2, AoC accepted 2026-12-13, answers 1009 / 18816)
+- Day 20: Grove Positioning System (part 1 & 2, AoC accepted, site-verified 2026-12-13, answers 8028 / 8798438007673)
+- Day 21: Monkey Math (part 1 & 2, AoC accepted 2026-12-13, answers 62386792426088 / 3876027196185)
+- Day 22: Monkey Map (part 1 & 2, AoC accepted 2026-12-13, answers 66292 / 127012)
 
-Status: Days 19-22 implemented (unverified — examples have not been run; the roc toolchain is not available in this environment and day 22's input file is missing). Days 23-25 not started.
+Status: Days 1–22 complete (44★/50★, site-verified 2026-12-13). Days 23–25 not started.
 
