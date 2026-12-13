@@ -21,4 +21,4 @@ make clean              # remove build outputs and the downloaded toolchain
 
 Puzzle write-ups: https://adventofcode.com/2025
 
-Status: Days 1–3 complete (6★/24★, site-verified 2026-12-13; Day 3 answers 16993 / 168617068915447). Days 4–12 not started.
+Status: Days 1–4 complete (8★/24★, site-verified 2026-12-13; Day 3 answers 16993 / 168617068915447, Day 4 answers 1376 / 8587). Days 5–12 not started.
