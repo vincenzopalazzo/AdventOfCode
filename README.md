@@ -15,7 +15,7 @@ problem, and in addition to relax my self during the day :smile:
 
 ## Solutions
 
-Status wording: star counts below were verified directly against `https://adventofcode.com/events` on 2026-12-13 (total **530★ / 548★**).
+Status wording: star counts below were verified directly against `https://adventofcode.com/events` on 2026-12-14 (total **548★ / 548★**).
 
 - [Year 2015](2015): Complete (50★/50★, site-verified 2026-12-13). [Roc](https://github.com/roc-lang/roc).
 - [Year 2016](2016): Complete (50★/50★, site-verified 2026-12-13). Ruby.
@@ -27,7 +27,7 @@ Status wording: star counts below were verified directly against `https://advent
 - [Year 2022](2022): Complete (50★/50★, site-verified 2026-12-13). Roc.
 - [Year 2023](2023): Complete (50★/50★, site-verified 2026-12-13). Ruby.
 - [Year 2024](2024): Complete (50★/50★, site-verified 2026-12-13). Go.
-- [Year 2025](2025): In progress (6★/24★, site-verified 2026-12-13). Days 1–3 complete; Days 4–12 not started. Carbon (toolchain pinned in `Makefile`, nightly 2026.12.07, sha256-verified).
+- [Year 2025](2025): Complete (24★/24★, site-verified 2026-12-14). Days 1–12 complete. Carbon (toolchain pinned in `Makefile`, nightly 2026.12.07, sha256-verified).
 - Year 2026: Complete (24★/24★, site-verified 2026-12-13; `check.sh` green). Algol 68, lives in the separate [aoc-algol68](https://git.hedwig.sh/vincenzopalazzo/aoc-algol68) repo.
 
 
