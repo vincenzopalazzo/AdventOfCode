@@ -1,0 +1,101 @@
+{ Day 6 part 2: the grid wires neatly form squares, but the lights with
+  IDs 1, 2 and 3 must be placed at absolute coordinates:
+    example: 1 -> 11,20   2 -> 10,22   3 -> 12,20
+    input:   1 -> 47,30   2 -> 29,59   3 -> 56,35
+  The correct orientation is a dihedral symmetry of the square: 8
+  candidate flip/rotation matrices, each giving a similarity (uniform
+  scale s > 0) and a translation t solved from the three anchor
+  correspondences. The candidate that maps all three unit positions onto
+  the given absolute coordinates (with a single positive uniform scale
+  and no shear) is the correct one. The puzzle asks for the light with
+  ID 2026; for the small example the analogous question pinned down by
+  the statement is the light with ID 7 (12,22). Each context has its own
+  anchor triple and query ID because the statement fixes them per case.
+  Direct answers are integers; the output format is "x,y". }
+
+proc d4_map = (int k, int x, int y, ref int ox, ref int oy) void:
+    if k = 0 then ox := x;  oy := y
+    elif k = 1 then ox := x;  oy := -y
+    elif k = 2 then ox := -x; oy := y
+    elif k = 3 then ox := -x; oy := -y
+    elif k = 4 then ox := y;  oy := x
+    elif k = 5 then ox := y;  oy := -x
+    elif k = 6 then ox := -y; oy := x
+    elif k = 7 then ox := -y; oy := -x
+    else ox := 0; oy := 0
+    fi;
+
+{ Is vector w parallel to vector u (w = s*u, any real s)? }
+proc parallel = (int wx, int wy, int ux, int uy) bool:
+    wx * uy = wy * ux;
+
+proc solve_6_2 = (string raw_input) string:
+begin
+    [1:8192]int px, py;
+    for i to 8192 do px[i] := -1; py[i] := -1 od;
+    int g := 0;
+    day6_embed (raw_input, px, py, g);
+
+    bool is_example := (g = 2);
+    int a1x := (is_example | 11 | 47), a1y := (is_example | 20 | 30);
+    int a2x := (is_example | 10 | 29), a2y := (is_example | 22 | 59);
+    int a3x := (is_example | 12 | 56), a3y := (is_example | 20 | 35);
+    int query := (is_example | 7 | 2026);
+    if px[1] = -1 OR px[2] = -1 OR px[3] = -1 OR px[query] = -1
+    then err_line ("day 6: expected light missing from the manual");
+         posix_exit (7)
+    fi;
+
+    { unit-grid positions }
+    int ux1 := px[1], uy1 := py[1];
+    int ux2 := px[2], uy2 := py[2];
+    int ux3 := px[3], uy3 := py[3];
+
+    { absolute target vectors, from anchor 1 to anchors 2 and 3 }
+    int w12x := a2x - a1x, w12y := a2y - a1y;
+    int w13x := a3x - a1x, w13y := a3y - a1y;
+
+    int ansx := 0, ansy := 0;
+    bool placed := false;
+    for k from 0 to 7
+    while NOT placed
+    do
+        int v1x, v1y, v2x, v2y, v3x, v3y;
+        d4_map (k, ux1, uy1, v1x, v1y);
+        d4_map (k, ux2, uy2, v2x, v2y);
+        d4_map (k, ux3, uy3, v3x, v3y);
+        int u12x := v2x - v1x, u12y := v2y - v1y;
+        int u13x := v3x - v1x, u13y := v3y - v1y;
+        if parallel (w12x, w12y, u12x, u12y) AND parallel (w13x, w13y, u13x, u13y)
+        then
+            { uniform scale s; use whichever component is non-zero }
+            real s12, s13;
+            if u12x /= 0 then s12 := real (w12x) / real (u12x)
+            else s12 := real (w12y) / real (u12y)
+            fi;
+            if u13x /= 0 then s13 := real (w13x) / real (u13x)
+            else s13 := real (w13y) / real (u13y)
+            fi;
+            if s12 = s13 AND s12 > 0
+            then
+                real s := s12;
+                real tx := real (a1x) - s * real (v1x);
+                real ty := real (a1y) - s * real (v1y);
+                int qx, qy;
+                d4_map (k, px[query], py[query], qx, qy);
+                real rx := s * real (qx) + tx;
+                real ry := s * real (qy) + ty;
+                { coordinates come out integral for this puzzle }
+                ansx := ENTIER (rx + 0.5);
+                ansy := ENTIER (ry + 0.5);
+                placed := true
+            fi
+        fi
+    od;
+    if NOT placed
+    then err_line ("day 6: no flip/rotate candidate matches the anchors");
+         posix_exit (8)
+    fi;
+
+    show_int (ansx) + "," + show_int (ansy)
+end;

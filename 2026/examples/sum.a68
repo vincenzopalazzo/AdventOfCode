@@ -1,0 +1,15 @@
+{ Sum integers, one per line, from standard input. }
+begin
+    pr include "../lib/aoc.a68" pr
+    int total := 0, n := 0;
+    string line := gets (0);
+    while UPB line > 0 AND line /= "'n"
+    do total +:= parse_int (line);
+       n +:= 1;
+       line := gets (0)
+    od;
+    puts ("lines ");
+    put_int (n);
+    puts (" sum ");
+    puts_int_line (total)
+end

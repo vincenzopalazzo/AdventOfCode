@@ -1,0 +1,77 @@
+void __algol68_main ()
+{
+  const struct void% retval.0;
+  const struct void% retval.1;
+  const struct void% retval.2;
+  void * D.2330;
+  void * D.2331;
+  struct  D.2332;
+
+  STANDARD__prelude ();
+  POSIX__prelude ();
+  {
+    void stop;
+
+    {
+      unsigned char * stack_save%;
+      const struct void% outer_clause_result2318%;
+
+      try
+        {
+          stack_save% = __builtin_stack_save ();
+          try
+            {
+              {
+                struct  * kpos;
+
+                kpos = 0B;
+                D.2330 = __builtin_alloca_with_align (64, 64);
+                MEM <ssizetype> [(struct  *)D.2330] = 1;
+                _1 = D.2330 + 8;
+                MEM <ssizetype> [(struct  *)_1] = 250000;
+                _2 = D.2330 + 16;
+                MEM <sizetype> [(struct  *)_2] = 68;
+                _3 = D.2330 + 24;
+                MEM <ssizetype> [(struct  *)_3] = 1;
+                _4 = D.2330 + 32;
+                MEM <ssizetype> [(struct  *)_4] = 17;
+                _5 = D.2330 + 40;
+                MEM <sizetype> [(struct  *)_5] = 4;
+                D.2331 = __builtin_alloca_with_align (17000000, 32);
+                __builtin_memset (D.2331, 0, 17000000);
+                _6 = D.2330 + 48;
+                MEM <signed int *> [(struct  *)_6] = D.2331;
+                _7 = D.2330 + 56;
+                MEM <sizetype> [(struct  *)_7] = 17000000;
+                kpos = D.2330;
+                D.2332.triplets%[0].lb% = 1;
+                D.2332.triplets%[0].ub% = 4;
+                D.2332.triplets%[0].stride% = 4;
+                {
+                  unsigned int * new_elements%;
+
+                  new_elements% = _libga68_malloc_leaf (16);
+                  __builtin_memcpy (new_elements%, &"o\x00\x00\x00k\x00\x00\x00\\\x00\x00\x00n\x00\x00"[0], 16);
+                  D.2332.elements% = new_elements%;
+                }
+                D.2332.elements_size% = 16;
+                POSIX_puts (D.2332);
+              }
+            }
+          finally
+            {
+              __builtin_stack_restore (stack_save%);
+            }
+        }
+      finally
+        {
+          outer_clause_result2318% = {CLOBBER(eos)};
+        }
+    }
+    stop:
+  }
+  POSIX__postlude ();
+  STANDARD__postlude ();
+}
+
+

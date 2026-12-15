@@ -1,0 +1,66 @@
+{ Runnable companion to guide/101.md. Every construct below is accepted by ga68. }
+begin
+    pr include "aoc.a68" pr
+
+    { An identity is a constant name. A variable is a name you can assign to. }
+    int days = 25;
+    int solved := 0;
+    solved +:= 1;
+
+    { A serial clause yields its last unit. This one yields an int. }
+    int doubled = begin int n = days; n * 2 end;
+
+    { if / elif / else / fi, and the brief form (cond | then | else). }
+    string kind =
+        if solved = 0
+        then "none"
+        elif solved = 1
+        then "one"
+        else "more"
+        fi;
+    string brief = (solved = 1 | "one" | "other");
+
+    { for is 1-based by default: from 1 by 1 to n. }
+    int triangle := 0;
+    for i to 4
+    do triangle +:= i od;
+
+    { case is also 1-based. out is the default. }
+    string word =
+        case solved
+        in "zero", "one"
+        out "many"
+        esac;
+
+    { string is a 1-based row of char. A slice is a new string. }
+    string raw = "11'n";
+    int last = UPB raw;
+    string trimmed = raw[:last - 1];
+
+    { andth does not elaborate the right side when the left is false.
+      and would, and s[2] would be a bounds error. }
+    string s = "1";
+    int i := 2;
+    bool in_range = i <= UPB s andth s[i] = "0";
+
+    proc double = (int n) int: n * 2;
+
+    mode Point = struct (int x, y);
+    Point origin = (0, 0);
+    int ox = x of origin;
+
+    flex[3]int list := (1, 2, 3);
+    list[2] := 20;
+
+    puts (kind); puts (" ");
+    puts (brief); puts (" ");
+    puts (show_int (doubled)); puts (" ");
+    puts (show_int (triangle)); puts (" ");
+    puts (word); puts (" ");
+    puts (trimmed); puts (" ");
+    puts ((in_range | "in" | "out")); puts (" ");
+    puts (show_int (double (21))); puts (" ");
+    puts (show_int (ox)); puts (" ");
+    puts (show_int (list[2]));
+    puts ("'n")
+end

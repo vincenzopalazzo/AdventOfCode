@@ -1,0 +1,9 @@
+hello
+examples/args
+examples/count-lines
+examples/sum
+build/
+aoc
+guide/tour
+*.result
+*.o

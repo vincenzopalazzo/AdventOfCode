@@ -1,0 +1,252 @@
+{ Day 11: Sprawling Warehouse — an assembly interpreter with only two
+  instructions. Locate item 2026 by running the program.
+
+  Instructions (one per line):
+
+      acc = acc + X        add X to the accumulator
+      acc = X - acc        replace the accumulator with X - acc
+
+  Optionally modified by a conditional expression:
+
+      ... if acc < Y       run only when acc < Y
+      ... if acc > Y       run only when acc > Y
+
+  Initialize the accumulator to the item number and execute the
+  instructions from top to bottom. The accumulator holds the ID of the
+  location where that item is stored. }
+
+proc day11_swap = (ref []long int a, ref []long int b, int i, int j) void:
+begin
+    long int t := a[i]; a[i] := a[j]; a[j] := t;
+    t := b[i]; b[i] := b[j]; b[j] := t
+end;
+
+proc day11_qsort = (ref []long int a, ref []long int b, int qlo, int qhi) void:
+begin
+    if qlo < qhi
+    then
+        int i := qlo, j := qhi;
+        long int pivot := a[(qlo OVER 2) + (qhi OVER 2)];
+        while i <= j
+        do
+            while a[i] < pivot do i +:= 1 od;
+            while a[j] > pivot do j -:= 1 od;
+            if i <= j
+            then day11_swap (a, b, i, j); i +:= 1; j -:= 1
+            fi
+        od;
+        if qlo < j then day11_qsort (a, b, qlo, j) fi;
+        if i < qhi then day11_qsort (a, b, i, qhi) fi
+    fi
+end;
+
+proc day11_p2 = (string raw_input) string:
+begin
+    string nl := "'n";
+    int n := UPB raw_input;
+
+    { forward pass: parse every instruction once into heap op arrays }
+    heap [1:512]int okind, ocond, ocmp;
+    heap [1:512]long int ox, oy;
+    int nins := 0;
+
+    int i := LWB raw_input;
+    while i <= n
+    do
+        int j := i;
+        while j <= n andth raw_input[j] /= nl[1] do j +:= 1 od;
+        string line := (j > i | raw_input[i:j - 1] | "");
+        string t := trim_end (line);
+        if UPB t >= LWB t
+        then
+            [1:12]string tw;
+            int nt := 0;
+            int k := LWB t;
+            while k <= UPB t
+            do
+                while k <= UPB t andth t[k] = " " do k +:= 1 od;
+                if k <= UPB t
+                then
+                    int s := k;
+                    while k <= UPB t andth t[k] /= " " do k +:= 1 od;
+                    nt +:= 1;
+                    tw[nt] := t[s:k - 1]
+                fi
+            od;
+            if nt >= 5
+            then
+                nins +:= 1;
+                if nins > 512
+                then err_line ("day 11 part 2: too many instructions"); posix_exit (1) fi;
+                okind[nins] := (tw[3] = "acc" | 0 | 1);   { 0: plus, 1: X - acc }
+                if okind[nins] = 0
+                then ox[nins] := parse_long (tw[5])
+                else ox[nins] := parse_long (tw[3])
+                fi;
+                if nt >= 9 andth tw[6] = "if"
+                then
+                    ocond[nins] := 1;
+                    oy[nins] := parse_long (tw[9]);
+                    ocmp[nins] := (tw[8] = "<" | 1 | 2)   { 1: <, 2: > }
+                else
+                    ocond[nins] := 0;
+                    oy[nins] := long 0;
+                    ocmp[nins] := 0
+                fi
+            fi
+        fi;
+        i := j + 1
+    od;
+
+    { backward pass over union of intervals }
+    heap [1:262144]long int lo, hi;
+    heap [1:524288]long int wlo, whi;
+    lo[1] := long 2026; hi[1] := long 2026;
+    int cnt := 1;
+
+    for kk to nins
+    do
+        int k := nins - kk + 1;
+        long int x := ox[k];
+        int m := 0;
+        for q to cnt
+        do
+            { branch A: instruction ran (gate P) }
+            long int clo := (okind[k] = 0 | lo[q] - x | x - hi[q]);
+            long int chi := (okind[k] = 0 | hi[q] - x | x - lo[q]);
+            if ocond[k] = 1
+            then
+                if ocmp[k] = 1
+                then
+                    long int ub := oy[k] - long 1;
+                    if chi > ub then chi := ub fi
+                else
+                    long int lb := oy[k] + long 1;
+                    if clo < lb then clo := lb fi
+                fi
+            fi;
+            if clo <= chi
+            then m +:= 1; wlo[m] := clo; whi[m] := chi fi;
+            { branch B: instruction did not run (gate not P) }
+            if ocond[k] = 1
+            then
+                long int clo2 := lo[q], chi2 := hi[q];
+                if ocmp[k] = 1
+                then
+                    long int lb := oy[k];
+                    if chi2 >= lb
+                    then
+                        if clo2 < lb then clo2 := lb fi; m +:= 1; wlo[m] := clo2; whi[m] := chi2
+                    fi
+                else
+                    long int ub := oy[k];
+                    if clo2 <= ub
+                    then
+                        if chi2 > ub then chi2 := ub fi; m +:= 1; wlo[m] := clo2; whi[m] := chi2
+                    fi
+                fi
+            fi
+        od;
+        if m = 0
+        then err_line ("day 11 part 2: empty preimage set"); posix_exit (1) fi;
+        if m > 524288
+        then err_line ("day 11 part 2: interval pool overflow"); posix_exit (1) fi;
+
+        day11_qsort (wlo, whi, 1, m);
+
+        { merge overlapping or touching intervals }
+        int mo := 1;
+        lo[1] := wlo[1]; hi[1] := whi[1];
+        for q to m - 1
+        do
+            if wlo[q + 1] <= hi[mo] + long 1
+            then
+                if whi[q + 1] > hi[mo] then hi[mo] := whi[q + 1] fi
+            else
+                mo +:= 1;
+                if mo > 262144
+                then err_line ("day 11 part 2: interval pool overflow (merge)"); posix_exit (1) fi;
+                lo[mo] := wlo[q + 1]; hi[mo] := whi[q + 1]
+            fi
+        od;
+        cnt := mo
+    od;
+
+    long int total := long 0;
+    for q to cnt
+    do total +:= hi[q] - lo[q] + long 1 od;
+
+    show_long (total)
+end;
+
+proc solve_11_2 = (string raw_input) string:
+begin
+    day11_p2 (raw_input)
+end;
+
+proc day11_run = (ref long int acc, string t) void:
+begin
+    { tokenize into words on single spaces }
+    [1:12]string tw;
+    int nt := 0;
+    int k := LWB t;
+    while k <= UPB t
+    do
+        while k <= UPB t andth t[k] = " " do k +:= 1 od;
+        if k <= UPB t
+        then
+            int s := k;
+            while k <= UPB t andth t[k] /= " " do k +:= 1 od;
+            nt +:= 1;
+            tw[nt] := t[s:k - 1]
+        fi
+    od;
+    if nt >= 5
+    then
+        bool is_plus := (tw[3] = "acc");
+        long int x;
+        if is_plus
+        then x := parse_long (tw[5])
+        else x := parse_long (tw[3])
+        fi;
+        bool run := true;
+        if nt >= 9 andth tw[6] = "if"
+        then
+            long int y := parse_long (tw[9]);
+            if tw[8] = "<"
+            then run := (acc < y)
+            else run := (acc > y)
+            fi
+        fi;
+        if run
+        then
+            if is_plus
+            then acc := acc + x
+            else acc := x - acc
+            fi
+        fi
+    fi
+end;
+
+proc solve_11_1 = (string raw_input) string:
+begin
+    string nl := "'n";
+    int n := UPB raw_input;
+
+    long int acc := long 2026;
+
+    int i := LWB raw_input;
+    while i <= n
+    do
+        int j := i;
+        while j <= n andth raw_input[j] /= nl[1] do j +:= 1 od;
+        string line := (j > i | raw_input[i:j - 1] | "");
+        string t := trim_end (line);
+        if UPB t >= LWB t
+        then day11_run (acc, t)
+        fi;
+        i := j + 1
+    od;
+
+    show_long (acc)
+end;

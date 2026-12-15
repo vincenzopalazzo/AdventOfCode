@@ -1,0 +1,310 @@
+{ Day 9: Peaceful Parlor — deduce the damaged traces one shape at a time.
+  Every tile that is not an obstruction is a trace, and traces connect in
+  exactly two directions. A damaged trace can only be a single shape when,
+  under those rules, every other candidate is impossible. Removing broken
+  candidates until nothing else can be removed reproduces exactly the
+  traces the Elves could deduce. Print time is the base time of each trace
+  that can be pinned to one shape, multiplied by 1 + r + 1000*c for that
+  tile, and added up over undamaged and deduced traces.
+
+  Part 2 adds one more deduction: every trace on the board belongs to a
+  single connected loop, so a cell that touches one end of a chain of
+  decided traces must not connect to the other end of that chain itself. }
+
+{ Direction index: 1=U 2=D 3=L 4=R. Shape index: | - F 7 L J = 1..6. }
+proc day9_dr = (int d) int:
+begin
+    int r := 0;
+    if d = 1 then r := -1 elif d = 2 then r := 1 fi;
+    r
+end;
+
+proc day9_dc = (int d) int:
+begin
+    int c := 0;
+    if d = 3 then c := -1 elif d = 4 then c := 1 fi;
+    c
+end;
+
+proc day9_rev = (int d) int:
+begin
+    if d = 1 then 2 elif d = 2 then 1 elif d = 3 then 4 else 3 fi
+end;
+
+proc day9_shape_base = (int s) int:
+begin
+    int b := 0;
+    if s = 1 then b := 2
+    elif s = 2 then b := 3
+    elif s = 3 then b := 5
+    elif s = 4 then b := 7
+    elif s = 5 then b := 11
+    elif s = 6 then b := 13
+    fi;
+    b
+end;
+
+{ In set, shape s connects in direction d. }
+proc day9_dirset = (int s, int d) bool:
+begin
+    bool ins := false;
+    if s = 1 AND (d = 1 OR d = 2) then ins := true
+    elif s = 2 AND (d = 3 OR d = 4) then ins := true
+    elif s = 3 AND (d = 2 OR d = 4) then ins := true
+    elif s = 4 AND (d = 2 OR d = 3) then ins := true
+    elif s = 5 AND (d = 1 OR d = 4) then ins := true
+    elif s = 6 AND (d = 1 OR d = 3) then ins := true
+    fi;
+    ins
+end;
+
+{ A tile is an obstruction (or a cell whose candidate set has emptied out)
+  when no candidate survives. }
+proc g_is_obstruction = (ref [,,]bool cand, int r, int c) bool:
+begin
+    bool allfalse := true;
+    for t to 6
+    do if cand[r, c, t] then allfalse := false fi
+    od;
+    allfalse
+end;
+
+{ Walk a chain of decided traces starting at a cell whose only candidate is
+  known, following the direction that is not 'back'. Sets er/ec to the first
+  undecided trace found, and yields true in that case. Yields false at a
+  board edge, an obstruction, a malformed cell, or a full cycle. }
+proc day9_chain_end = (ref [,,]bool cand,
+                       int sr, int sc, int backdir, int rows, int cols,
+                       ref int er, ref int ec) bool:
+begin
+    int r := sr, c := sc, back := backdir, steps := 0;
+    bool found := false, done := false;
+    while NOT done
+    do
+        int live := 0, only := 0;
+        for t to 6
+        do if cand[r, c, t] then live +:= 1; only := t fi od;
+        if live /= 1
+        then
+            if live >= 2
+            then er := r; ec := c; found := true
+            fi;
+            done := true
+        else
+            int d := 0;
+            if day9_dirset (only, back)
+            then for t to 4
+                 do if day9_dirset (only, t) AND t /= back then d := t fi od
+            fi;
+            if d = 0
+            then done := true
+            else
+                int rr := r + day9_dr (d), cc := c + day9_dc (d);
+                steps +:= 1;
+                if rr < 1 OR rr > rows OR cc < 1 OR cc > cols
+                then done := true
+                else
+                    int nll := 0;
+                    if rr >= 1 AND rr <= rows AND cc >= 1 AND cc <= cols
+                    then for t to 6 do if cand[rr, cc, t] then nll +:= 1 fi od
+                    fi;
+                    if nll = 0 then done := true
+                    else
+                        r := rr; c := cc; back := day9_rev (d);
+                        if steps >= rows * cols then done := true fi
+                    fi
+                fi
+            fi
+        fi
+    od;
+    found
+end;
+
+{ Propagate candidate elimination to a fixed point. Part 2 adds the rule that
+  a cell may not connect in a direction that lands on the far end of a decided
+  chain attached to it, since that would close a loop early and leave part of
+  the board disconnected from the rest. }
+proc day9_infer = (ref [,,]bool cand,
+                   int rows, int cols, bool subloop) void:
+begin
+    bool changed := true;
+    while changed
+    do
+        changed := false;
+        for rj to rows
+        do for ck to cols
+           do
+              int anyc := 0;
+              for t to 6 do if cand[rj, ck, t] then anyc +:= 1 fi od;
+              if anyc > 0
+              then
+                  { Forbidden directions for this cell: a direction that
+                    lands on the far end of an attached decided chain. }
+                  [1:4]bool forb;
+                  for t to 4 do forb[t] := false od;
+                  if subloop
+                  then
+                      for o4 to 4
+                      do int nr := rj + day9_dr (o4), nc := ck + day9_dc (o4);
+                         if nr >= 1 AND nr <= rows AND nc >= 1 AND nc <= cols
+                         then int live := 0, only := 0;
+                              for t to 6
+                              do if cand[nr, nc, t] then live +:= 1; only := t fi od;
+                              if live = 1 AND day9_dirset (only, day9_rev (o4))
+                              then int er := 0, ec := 0;
+                                   if day9_chain_end (cand, nr, nc, day9_rev (o4),
+                                                       rows, cols, er, ec)
+                                   then for d to 4
+                                        do if rj + day9_dr (d) = er AND ck + day9_dc (d) = ec
+                                           then forb[d] := true
+                                           fi
+                                        od
+                                   fi
+                              fi
+                         fi
+                      od
+                  fi;
+                  for s to 6
+                  do if cand[rj, ck, s]
+                     then bool ok := true;
+                          { Rule 1: every direction of this trace must land on a
+                            non-obstruction that has a candidate shape facing back. }
+                          for d to 4
+                          do if day9_dirset (s, d)
+                             then int rr := rj + day9_dr (d);
+                                  int cc := ck + day9_dc (d);
+                                  if rr < 1 OR rr > rows OR cc < 1 OR cc > cols
+                                  then ok := false
+                                  elif g_is_obstruction (cand, rr, cc)
+                                  then ok := false
+                                  else bool supported := false;
+                                       int rd := day9_rev (d);
+                                       for t to 6
+                                       do if cand[rr, cc, t] AND day9_dirset (t, rd)
+                                          then supported := true
+                                          fi
+                                       od;
+                                       if NOT supported then ok := false fi
+                                  fi
+                             fi
+                          od;
+                          { Rule 2: if the neighbour must face this tile (every
+                            surviving candidate of the neighbour points back),
+                            this tile must face the neighbour. }
+                          for adir to 4
+                          do int rr := rj + day9_dr (adir);
+                             int cc := ck + day9_dc (adir);
+                             if rr >= 1 AND rr <= rows AND cc >= 1 AND cc <= cols
+                             then if NOT g_is_obstruction (cand, rr, cc)
+                                  then int rd := day9_rev (adir);
+                                       bool any := false;
+                                       bool allf := true;
+                                       for t to 6
+                                       do if cand[rr, cc, t]
+                                          then any := true;
+                                               if NOT day9_dirset (t, rd) then allf := false fi
+                                          fi
+                                       od;
+                                       if any AND allf AND NOT day9_dirset (s, adir)
+                                       then ok := false
+                                       fi
+                                  fi
+                             fi
+                          od;
+                          { Rule 3 (part 2): a cell attached to one end of a chain
+                            must not connect to the other end of that chain. }
+                          for d to 4
+                          do if day9_dirset (s, d) AND forb[d] then ok := false fi od;
+                          if NOT ok
+                          then cand[rj, ck, s] := false;
+                               changed := true
+                          fi
+                     fi
+                  od
+              fi
+           od
+        od
+    od
+end;
+
+{ Shared body for both parts. subloop enables the part 2 deduction rule. }
+proc day9_solve = (string raw_input, bool subloop) string:
+begin
+    int maxspin = 512;
+    [1:maxspin, 1:maxspin]char g;
+    int rows := 0, cols := 0;
+    int i := LWB raw_input, m := UPB raw_input;
+    int rpos := 1, cpos := 1;
+    while i <= m
+    do
+        char ch := raw_input[i];
+        if ch = "'n"
+        then
+            if cpos > 1
+            then rows := rpos;
+                 if cpos - 1 > cols then cols := cpos - 1 fi
+            fi;
+            rpos +:= 1; cpos := 1
+        elif ch /= " " AND ch /= "'t" AND ch /= "'r"
+        then
+            if rpos <= maxspin AND cpos <= maxspin
+            then g[rpos, cpos] := ch
+            fi;
+            cpos +:= 1
+        fi;
+        i +:= 1
+    od;
+    if cpos > 1
+    then if rpos > rows then rows := rpos fi;
+         if cpos - 1 > cols then cols := cpos - 1 fi
+    fi;
+    if rows < 1 OR cols < 1
+    then err_line ("day 9: no board parsed"); posix_exit (2); ""
+    else
+        [1:maxspin, 1:maxspin, 1:6]bool cand;
+        for j to rows
+        do for k to cols
+           do if g[j, k] = "#"
+              then for t to 6 do cand[j, k, t] := false od
+              elif g[j, k] = "."
+              then for t to 6 do cand[j, k, t] := true od
+              else
+                  int live := 0;
+                  if g[j, k] = "|" then live := 1
+                  elif g[j, k] = "-" then live := 2
+                  elif g[j, k] = "F" then live := 3
+                  elif g[j, k] = "7" then live := 4
+                  elif g[j, k] = "L" then live := 5
+                  elif g[j, k] = "J" then live := 6
+                  else err_line ("day 9: bad tile"); posix_exit (3); "" fi;
+                  for t to 6 do cand[j, k, t] := (t = live) od
+              fi
+           od
+        od;
+
+        day9_infer (cand, rows, cols, subloop);
+
+        long int total := long 0;
+        for rj to rows
+        do for ck to cols
+           do if NOT g_is_obstruction (cand, rj, ck)
+              then int live := 0, ks := 0;
+                   for t to 6
+                   do if cand[rj, ck, t] then live +:= 1; ks := t fi od;
+                   if live = 1
+                   then int pf := 1 + rj - 1 + 1000 * (ck - 1);
+                        total +:= parse_long (show_int (day9_shape_base (ks))) *
+                                  parse_long (show_int (pf))
+                   fi
+              fi
+           od
+        od;
+        show_long (total)
+    fi
+end;
+
+proc solve_9_1 = (string raw_input) string:
+    day9_solve (raw_input, false);
+
+proc solve_9_2 = (string raw_input) string:
+    day9_solve (raw_input, true);

@@ -1,0 +1,80 @@
+{ Day 3 part 2: count squares at any rotation whose four corners are trees.
+  A square built on an ordered pair (A, B) as one side has the other two
+  corners at R90(B-A) added to A and B; every square is generated four
+  times (once per side in the orientation whose interior is on the left). }
+proc solve_3_2 = (string raw_input) string:
+begin
+    string nl := "'n";
+    int n := UPB raw_input;
+
+    int rows := 0, cols := 0;
+    int i := LWB raw_input;
+    while i <= n
+    do
+        int j := i;
+        while j <= n andth raw_input[j] /= nl[1]
+        do j +:= 1 od;
+        int len := j - i;
+        if len > cols then cols := len fi;
+        if len > 0 then rows +:= 1 fi;
+        i := j + 1
+    od;
+
+    [rows]string grid;
+    for k to rows do grid[k] := "" od;
+    int r := 0;
+    i := LWB raw_input;
+    while i <= n
+    do
+        int j := i;
+        while j <= n andth raw_input[j] /= nl[1]
+        do j +:= 1 od;
+        if j > i then
+            r +:= 1;
+            grid[r] := raw_input[i:j - 1]
+        fi;
+        i := j + 1
+    od;
+
+    { index the tree coordinates }
+    int trees := 0;
+    for a to rows
+    do for b to cols
+       do if grid[a][b] = "#" then trees +:= 1 fi od
+    od;
+    [trees]int tree_r, tree_c;
+    int t := 0;
+    for a to rows
+    do for b to cols
+       do if grid[a][b] = "#"
+          then t +:= 1; tree_r[t] := a; tree_c[t] := b
+          fi
+       od
+    od;
+
+    int count := 0;
+    for ta to trees
+    do for tb to trees
+       do if ta /= tb
+          then
+              int ar := tree_r[ta], ac := tree_c[ta];
+              int br := tree_r[tb], bc := tree_c[tb];
+              int vr := br - ar, vc := bc - ac;
+              int wr := -vc, wc := vr;
+              int p1r := ar + wr, p1c := ac + wc;
+              int p2r := br + wr, p2c := bc + wc;
+              bool in_bounds := p1r >= 1 AND p1r <= rows
+                 AND p1c >= 1 AND p1c <= cols
+                 AND p2r >= 1 AND p2r <= rows
+                 AND p2c >= 1 AND p2c <= cols;
+              if in_bounds
+              then
+                  if grid[p1r][p1c] = "#" AND grid[p2r][p2c] = "#"
+                  then count +:= 1
+                  fi
+              fi
+          fi
+       od
+    od;
+    show_int (ENTIER (count / 4))
+end;

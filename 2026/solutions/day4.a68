@@ -1,0 +1,61 @@
+{ Day 4: shortest instruction sequence for a damaged barcode.
+  Barcode position i takes instruction[i MOD k]; positions in the same
+  residue class mod k must agree wherever legible ('?' = illegible, any
+  color allowed). Helper shared by part 1 and part 2. }
+proc min_instructions = (string bc) int:
+begin
+    int len := UPB bc;
+    int best := len;
+    bool found := false;
+    for k to len
+    do
+        if NOT found
+        then
+            bool ok := true;
+            for a to k
+            do
+                string seen := "";
+                int p := a;
+                while p <= len AND ok
+                do
+                    string c := bc[p];
+                    if c /= "?"
+                    then
+                        if UPB seen = 0
+                        then seen := c
+                        elif seen /= c
+                        then ok := false
+                        fi
+                    fi;
+                    p +:= k
+                od
+            od;
+            if ok then best := k; found := true fi
+        fi
+    od;
+    best
+end;
+
+{ Day 4 part 1: each line is a barcode; sum the minima. }
+proc solve_4_1 = (string raw_input) string:
+begin
+    string nl := "'n";
+    int n := UPB raw_input;
+
+    int total := 0;
+
+    int i := LWB raw_input;
+    while i <= n
+    do
+        int j := i;
+        while j <= n andth raw_input[j] /= nl[1]
+        do j +:= 1 od;
+        int len := j - i;
+        if len > 0
+        then
+            total +:= min_instructions (raw_input[i:j - 1])
+        fi;
+        i := j + 1
+    od;
+    show_int (total)
+end;

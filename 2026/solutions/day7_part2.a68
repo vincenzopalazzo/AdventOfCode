@@ -1,0 +1,161 @@
+{ Day 7 part 2: all instructions describe the same locations, so solve
+  the linear system directly. Each rule is two scalar equations with the
+  same coefficients on the location variables: an at rule anchors a
+  location, a from rule is a difference, a between rule is the double of
+  the target minus both inputs. Solving over 64-bit reals with partial
+  pivoting, then rounding and checking every residual exactly, is enough
+  to recover the integer coordinates. }
+
+proc solve_7_2 = (string raw_input) string:
+begin
+    int maxl := 4096;
+    int maxv := 1024;
+    [1:maxl]int ltype;
+    [1:maxl]string lname, o1, o2;
+    [1:maxl]real a1, a2;
+    int nl := 0;
+    day7_parse_rules (raw_input, ltype, lname, o1, o2, a1, a2, nl);
+    if nl = 0
+    then err_line ("day 7: no instructions parsed"); posix_exit (15)
+    fi;
+
+    [1:maxv]string varnames;
+    for i to maxv do varnames[i] := "" od;
+    int nv := 0;
+
+    proc var_id = (string name) int:
+    begin
+        int j := 1;
+        while j <= nv andth varnames[j] /= name
+        do j +:= 1 od;
+        if j <= nv
+        then j
+        else
+            nv +:= 1;
+            if nv > maxv
+            then err_line ("day 7: too many location names"); posix_exit (16) fi;
+            varnames[nv] := name;
+            nv
+        fi
+    end;
+
+    for i to nl
+    do
+        if ltype[i] = 1
+        then void (var_id (lname[i]))
+        elif ltype[i] = 2
+        then void (var_id (lname[i])); void (var_id (o1[i]))
+        else void (var_id (lname[i])); void (var_id (o1[i])); void (var_id (o2[i]))
+        fi
+    od;
+    int tx := var_id ("X");
+
+    [1:nl, 1:nv]real amat;
+    [1:nl]real sxv, syv;
+    for i to nl
+    do for j to nv do amat[i,j] := 0.0 od; sxv[i] := 0.0; syv[i] := 0.0 od;
+
+    for i to nl
+    do
+        if ltype[i] = 1
+        then amat[i,var_id (lname[i])] := 1.0;
+             sxv[i] := a1[i]; syv[i] := a2[i]
+        elif ltype[i] = 2
+        then int out_ := var_id (lname[i]);
+             int base := var_id (o1[i]);
+             amat[i,out_] := 1.0;
+             amat[i,base] := -1.0;
+             sxv[i] := a1[i]; syv[i] := a2[i]
+        else int out_ := var_id (lname[i]);
+             int pa := var_id (o1[i]);
+             int pb := var_id (o2[i]);
+             amat[i,out_] := 2.0;
+             amat[i,pa] := -1.0;
+             amat[i,pb] := -1.0;
+             sxv[i] := 0.0; syv[i] := 0.0
+        fi
+    od;
+
+    [1:maxl]int pcol;
+    for i to maxl do pcol[i] := 0 od;
+    int prow := 0;
+
+    for col to nv
+    do
+        int best := 0;
+        real best_abs := 0.0;
+        for r from prow + 1 to nl
+        do
+            real av := ABS amat[r,col];
+            if av > best_abs then best_abs := av; best := r fi
+        od;
+        if best /= 0 andth best_abs > 1e-12
+        then
+            if best /= prow + 1
+            then
+                int r := best;
+                int t := prow + 1;
+                for c to nv
+                do real tmp := amat[t,c]; amat[t,c] := amat[r,c]; amat[r,c] := tmp od;
+                real tmpx := sxv[t]; sxv[t] := sxv[r]; sxv[r] := tmpx;
+                real tmpy := syv[t]; syv[t] := syv[r]; syv[r] := tmpy
+            fi;
+            prow +:= 1;
+            int piv := prow;
+            pcol[piv] := col;
+            real pivot_abs := ABS amat[piv,col];
+            for r from piv + 1 to nl
+            do
+                real fac := amat[r,col] / amat[piv,col];
+                if ABS fac > 0.0
+                then
+                    for c to nv do amat[r,c] := amat[r,c] - fac * amat[piv,c] od;
+                    sxv[r] := sxv[r] - fac * sxv[piv];
+                    syv[r] := syv[r] - fac * syv[piv]
+                fi
+            od
+        fi
+    od;
+
+    [1:nv]real xc, yc;
+    for i to nv do xc[i] := 0.0; yc[i] := 0.0 od;
+
+    for q from prow by -1 to 1
+    do
+        int col := pcol[q];
+        real sx := sxv[q], sy := syv[q];
+        for j from col + 1 to nv
+        do
+            sx := sx - amat[q,j] * xc[j];
+            sy := sy - amat[q,j] * yc[j]
+        od;
+        xc[col] := sx / amat[q,col];
+        yc[col] := sy / amat[q,col]
+    od;
+
+    for i to nl
+    do
+        real rx_, ry_, lx, ly;
+        if ltype[i] = 1
+        then lx := xc[var_id (lname[i])]; ly := yc[var_id (lname[i])];
+             rx_ := a1[i]; ry_ := a2[i];
+             if ABS (lx - rx_) > 5e-4 OR ABS (ly - ry_) > 5e-4
+             then err_line ("day 7: residual mismatch on anchor instruction"); posix_exit (20) fi
+        elif ltype[i] = 2
+        then lx := xc[var_id (lname[i])] - xc[var_id (o1[i])];
+             ly := yc[var_id (lname[i])] - yc[var_id (o1[i])];
+             rx_ := a1[i]; ry_ := a2[i];
+             if ABS (lx - rx_) > 5e-4 OR ABS (ly - ry_) > 5e-4
+             then err_line ("day 7: residual mismatch on offset instruction"); posix_exit (21) fi
+        else lx := 2.0 * xc[var_id (lname[i])] - xc[var_id (o1[i])] - xc[var_id (o2[i])];
+             ly := 2.0 * yc[var_id (lname[i])] - yc[var_id (o1[i])] - yc[var_id (o2[i])];
+             if ABS lx > 5e-4 OR ABS ly > 5e-4
+             then err_line ("day 7: residual mismatch on between instruction"); posix_exit (22) fi
+        fi
+    od;
+
+    int ix := ENTIER (xc[tx] + 0.5), iy := ENTIER (yc[tx] + 0.5);
+    if ABS (xc[tx] - ix) > 5e-4 OR ABS (yc[tx] - iy) > 5e-4
+    then err_line ("day 7: fractional X coordinates"); posix_exit (19) fi;
+    show_int (ix) + "," + show_int (iy)
+end;

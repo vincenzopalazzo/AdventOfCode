@@ -1,0 +1,11 @@
+proc t = int:
+begin
+    int R := 5;
+    int nins := 3;
+    int n2 := 3;
+    int m := 3;
+    int x := 0;
+    for k to m
+    do x +:= k od;
+    x
+end;

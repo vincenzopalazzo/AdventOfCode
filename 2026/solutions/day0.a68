@@ -1,0 +1,18 @@
+{ Harness check, not a puzzle. Sum one integer per line. }
+proc solve_0_1 = (string raw_input) string:
+begin
+    int total := 0, i := LWB raw_input;
+    int n = UPB raw_input;
+    while i <= n
+    do
+        int j := i;
+        while j <= n andth raw_input[j] /= "'n"
+        do j +:= 1 od;
+        string line = (j > i | raw_input[i:j - 1] | "");
+        if UPB line > 0
+        then total +:= parse_int (line)
+        fi;
+        i := j + 1
+    od;
+    show_int (total)
+end;

@@ -1,0 +1,215 @@
+{ Day 6 parts 1 and 2: the instruction manual wires between lights; the
+  manual describes the connectivity graph of a square grid of lights.
+  The connectivity graph is the N x N grid graph itself (in the example
+  N = 3, in the puzzle input N = 41): the interior nodes all have
+  degree 4, the non-corner edge nodes degree 3, the four corners degree
+  2.
+
+  Shared by both parts: parse the manual, embed the graph into the unit
+  grid, and fill px/py with the absolute unit position of each light ID
+  (unassigned IDs keep -1). Embedding re-derives what the connectivity
+  says; the placement is then pinned down by the anchors given in the
+  puzzle text (see day6_part2.a68). }
+
+proc parse_at = (string s, ref int pos) int:
+begin
+    int v := 0;
+    bool more := true;
+    while more
+    do if pos <= UPB s
+       then if ABS s[pos] >= ABS "0" AND ABS s[pos] <= ABS "9"
+            then v := v * 10 + ABS s[pos] - ABS "0";
+                 pos +:= 1
+            else more := false
+            fi
+       else more := false
+       fi
+    od;
+    v
+end;
+
+proc isqrt = (int m) int:
+begin
+    int r := 0;
+    while (r + 1) * (r + 1) <= m
+    do r +:= 1 od;
+    r
+end;
+
+{ Embed the manual's graph into the unit grid; out arrays are indexed by
+  light ID and must be zeroed (-1) by the caller. g is the grid side used
+  (N - 1). Lights that never appear in the manual keep -1. }
+proc day6_embed = (string raw_input, ref []int out_x, ref []int out_y, ref int out_g) void:
+begin
+    int n := UPB raw_input;
+    int lim := 8192; { safety bound; the puzzle ids stay below this }
+
+    { ---- pass 1: max id, present ids, connected-node count ---- }
+    [1:lim]bool present;
+    for i to lim do present[i] := false od;
+    int maxid := 0, count := 0;
+    int pos := LWB raw_input;
+    while pos <= n
+    do
+        if raw_input[pos] = "'n" OR raw_input[pos] = " " OR raw_input[pos] = "'r"
+             OR raw_input[pos] = "'t"
+        then pos +:= 1
+        else
+            int u := parse_at (raw_input, pos);
+            if u > 0 then
+                if NOT present[u] then count +:= 1; present[u] := true fi;
+                if u > maxid then maxid := u fi
+            fi;
+            if pos <= n AND raw_input[pos] = "-" then pos +:= 1 fi;
+            while pos <= n AND raw_input[pos] /= "'n"
+            do int v := parse_at (raw_input, pos);
+               if v > 0 then
+                   if NOT present[v] then count +:= 1; present[v] := true fi;
+                   if v > maxid then maxid := v fi
+               fi;
+               if pos <= n AND raw_input[pos] = ","
+               then pos +:= 1
+               else
+                   while pos <= n AND raw_input[pos] /= "'n" do pos +:= 1 od
+               fi
+            od
+        fi
+    od;
+
+    int gridn := isqrt (count);
+    if gridn * gridn /= count
+    then err_line ("day 6: node count " + show_int (count) + " is not a square");
+         posix_exit (3)
+    fi;
+    int g := gridn - 1;
+
+    { ---- pass 2: adjacency matrix and degrees ---- }
+    [1:maxid, 1:maxid]bool adj;
+    [1:maxid]int deg;
+    for i to maxid
+    do deg[i] := 0;
+       for j to maxid do adj[i,j] := false od
+    od;
+    pos := LWB raw_input;
+    while pos <= n
+    do
+        if raw_input[pos] = "'n" OR raw_input[pos] = " " OR raw_input[pos] = "'r"
+             OR raw_input[pos] = "'t"
+        then pos +:= 1
+        else
+            int u := parse_at (raw_input, pos);
+            if pos <= n AND raw_input[pos] = "-" then pos +:= 1 fi;
+            while pos <= n AND raw_input[pos] /= "'n"
+            do int v := parse_at (raw_input, pos);
+               if v > 0 then
+                   adj[u,v] := true;
+                   adj[v,u] := true;
+                   deg[u] +:= 1;
+                   deg[v] +:= 1
+               fi;
+               if pos <= n AND raw_input[pos] = ","
+               then pos +:= 1
+               else
+                   while pos <= n AND raw_input[pos] /= "'n" do pos +:= 1 od
+               fi
+            od
+        fi
+    od;
+
+    { ---- BFS distances from one corner ---- }
+    int corner := 0;
+    for i to maxid
+    do if present[i] AND deg[i] = 2 AND corner = 0 then corner := i fi od;
+    if corner = 0
+    then err_line ("day 6: no corner found");
+         posix_exit (4)
+    fi;
+
+    int bne := 0, cne := 0;
+    for j to maxid
+    do if adj[corner,j]
+       then if bne = 0 then bne := j else cne := j fi
+       fi
+    od;
+
+    [1:maxid]int dist;
+    [1:maxid]int queue;
+    for i to maxid do dist[i] := -1 od;
+    int head := 1, tail := 0;
+    dist[corner] := 0;
+    tail +:= 1; queue[tail] := corner;
+    while head <= tail
+    do int u := queue[head]; head +:= 1;
+       for v to maxid
+       do if adj[u,v] AND dist[v] = -1
+          then dist[v] := dist[u] + 1;
+               tail +:= 1; queue[tail] := v
+          fi
+       od
+    od;
+
+    { ---- embed: anchor the corner at (0,0), neighbours at (1,0)/(0,1) ---- }
+    [1:maxid]int cx, cy;
+    for i to maxid do cx[i] := -1; cy[i] := -1 od;
+    [0:g, 0:g]bool cellused;
+    for i from 0 to g
+    do for j from 0 to g do cellused[i,j] := false od od;
+
+    cx[corner] := 0; cy[corner] := 0; cellused[0,0] := true;
+    cx[bne] := 1;     cy[bne] := 0;     cellused[1,0] := true;
+    cx[cne] := 0;     cy[cne] := 1;     cellused[0,1] := true;
+
+    { fixpoint: assign every node whose candidate cells are a singleton }
+    bool progress := true;
+    while progress
+    do progress := false;
+       for u to maxid
+       do if present[u] AND cx[u] = -1
+          then
+              int bestx := -1, besty := -1, ccount := 0;
+              for xcell from 0 to g
+              do int ycell := dist[u] - xcell;
+                 if ycell >= 0 AND ycell <= g
+                 then
+                     if NOT cellused[xcell,ycell]
+                     then
+                         bool ok := true;
+                         for v to maxid
+                         do if adj[u,v] AND cx[v] /= -1
+                            then
+                                if ABS (cx[v] - xcell) + ABS (cy[v] - ycell) /= 1
+                                then ok := false fi
+                            fi
+                         od;
+                         if ok then
+                             ccount +:= 1;
+                             bestx := xcell;
+                             besty := ycell
+                         fi
+                     fi
+                 fi
+              od;
+              if ccount = 1
+              then cx[u] := bestx; cy[u] := besty;
+                   cellused[bestx,besty] := true;
+                   progress := true
+              fi
+          fi
+       od
+    od;
+
+    int left := 0;
+    for i to maxid do if present[i] AND cx[i] = -1 then left +:= 1 fi od;
+    if left > 0
+    then err_line ("day 6: embedding failed for " + show_int (left) + " nodes");
+         posix_exit (5)
+    fi;
+
+    for i to maxid
+    do if present[i]
+       then out_x[i] := cx[i]; out_y[i] := cy[i]
+       else out_x[i] := -1; out_y[i] := -1
+       fi
+    od;
+    out_g := g
+end;

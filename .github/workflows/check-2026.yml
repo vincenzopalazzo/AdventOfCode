@@ -1,0 +1,42 @@
+name: AoC 2026 (Algol 68)
+
+on:
+  push:
+    branches: [master]
+    paths: ['2026/**', '.github/workflows/check-2026.yml']
+  pull_request:
+    paths: ['2026/**', '.github/workflows/check-2026.yml']
+
+jobs:
+  ga68:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install ga68
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          if apt-cache show ga68 >/dev/null 2>&1; then
+            sudo apt-get install -y ga68
+          else
+            sudo apt-get install -y ca-certificates curl gnupg
+            sudo apt-get install -y debian-archive-keyring || true
+            sudo mkdir -p /etc/apt/keyrings
+            if [ -f /usr/share/keyrings/debian-archive-keyring.gpg ]; then
+              key=/usr/share/keyrings/debian-archive-keyring.gpg
+            else
+              key=/etc/apt/keyrings/debian-archive.gpg
+              curl -fsSL https://ftp-master.debian.org/keys/archive-key-13.asc \
+                | sudo gpg --dearmor -o "$key"
+            fi
+            echo "deb [signed-by=${key}] http://deb.debian.org/debian sid main" \
+              | sudo tee /etc/apt/sources.list.d/debian-sid.list
+            sudo cp 2026/ci/debian-sid.pref /etc/apt/preferences.d/debian-sid
+            sudo apt-get update
+            sudo apt-get install -y -t sid ga68
+          fi
+          ga68 --version
+
+      - name: Run
+        run: cd 2026 && ./check.sh
