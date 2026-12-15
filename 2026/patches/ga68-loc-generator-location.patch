@@ -1,0 +1,85 @@
+ga68: give loc generators a source location, and warn when one is huge
+
+A local row is a loc generator.  ga68 lowers it to
+__builtin_alloca_with_align, which is the right mapping.  The call is
+built at UNKNOWN_LOCATION, so a constant multi-megabyte alloca is
+invisible to -Walloca-larger-than and -Wframe-larger-than.  The program
+then dies with SIGSEGV when the C stack is smaller than the generator.
+Docker's default stack is 8192 KB; a [1:250000, 1:17]int is 17000000
+bytes and is already an INTEGER_CST in the gimple dump.
+
+Give the builtin the declarer's location, and warn from the front end
+when a loc generator's size folds to a constant above
+-Wloc-larger-than= (8 MiB by default, the usual thread stack).  A heap
+generator is the escape hatch and is named in the message.
+
+Not compiled here.  Applies to gcc/algol68 as of GCC trunk, 2026-12.
+
+diff --git a/gcc/algol68/lang.opt b/gcc/algol68/lang.opt
+--- a/gcc/algol68/lang.opt
++++ b/gcc/algol68/lang.opt
+@@ -36,6 +36,14 @@ Wextensions
+ Algol68 Warning Var(warn_algol68_extensions) LangEnabledBy(Algol68, Wextra)
+ Warn for usage of non-portable extensions of Algol 68.
+ 
++Wloc-larger-than=
++Algol68 Warning Joined RejectNegative UInteger Var(warn_loc_larger_than) Init(8388608) LangEnabledBy(Algol68, Wall)
++-Wloc-larger-than=<bytes> Warn if a loc generator allocates more than <bytes> on the stack.
++
++Wno-loc-larger-than
++Algol68 RejectNegative Alias(Wloc-larger-than=,18446744073709551615) Warning
++Disable -Wloc-larger-than=.
++
+ Wvoiding
+ Algol68 Warning Var(warn_algol68_voiding) LangEnabledBy(Algol68, Wextra)
+ Warn when voiding occurs.
+diff --git a/gcc/algol68/a68-low.cc b/gcc/algol68/a68-low.cc
+--- a/gcc/algol68/a68-low.cc
++++ b/gcc/algol68/a68-low.cc
+@@ -1088,12 +1088,32 @@ a68_lower_memcpy (tree dst, tree src, tree size)
+    pointer to it.  */
+ 
+ tree
+ a68_lower_alloca (MOID_T *m, tree size)
+ {
+   tree type = CTYPE (m);
++  size = fold (size);
++  /* The call below used to be built at UNKNOWN_LOCATION, so a constant
++     multi-megabyte loc generator produced no -Walloca-larger-than and
++     no -Wframe-larger-than diagnostic.  input_location is set to the
++     declarer by a68_low_generator for the duration of this call.  */
++  if (TREE_CODE (size) == INTEGER_CST
++      && tree_fits_uhwi_p (size)
++      && compare_tree_int (size, warn_loc_larger_than) > 0)
++    warning_at (input_location, OPT_Wloc_larger_than_,
++		"loc generator allocates %wu bytes on the stack;"
++		" use a heap generator for a large row",
++		tree_to_uhwi (size));
+   tree call = builtin_decl_explicit (BUILT_IN_ALLOCA_WITH_ALIGN);
+-  call = build_call_expr_loc (UNKNOWN_LOCATION, call, 2,
++  call = build_call_expr_loc (input_location, call, 2,
+ 			      size,
+ 			      size_int (TYPE_ALIGN (type)));
+   call = fold_convert (build_pointer_type (type), call);
+   return call;
+ }
+diff --git a/gcc/algol68/a68-low-generator.cc b/gcc/algol68/a68-low-generator.cc
+--- a/gcc/algol68/a68-low-generator.cc
++++ b/gcc/algol68/a68-low-generator.cc
+@@ -547,9 +547,16 @@ a68_low_generator (NODE_T *declarer,
+       /* Allocate and initialize a memory buffer for a value of mode MODE with
+ 	 bounds in BOUNDS.  */
+       tree_stmt_iterator bounds_iter = tsi_start (bounds);
++      /* a68_lower_alloca reads input_location.  Without this, the builtin
++	 is built at UNKNOWN_LOCATION and the stack-size warnings are dropped.  */
++      location_t saved_location = input_location;
++      if (!heap)
++	input_location = a68_get_node_location (declarer);
+       tree gen = gen_mode (mode, &bounds_iter,
+ 			   heap ? a68_lower_malloc : a68_lower_alloca);
++      input_location = saved_location;
+       /* XXX ugly hack to avoid the resulting stmt_list to be coalesced
+ 	 on the current stmt_list in a68_lower_unit_list.  */
+       gen = build1 (NOP_EXPR, TREE_TYPE (gen), gen);
+       return gen;
+     }

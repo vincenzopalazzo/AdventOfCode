@@ -1,0 +1,34 @@
+#!/bin/sh
+# Run a command inside the ga68 image, with this repo mounted at /work.
+#   ./a68 ga68 --version
+#   ./a68 ga68 -O2 -o hello hello.a68
+#   ./a68 ./hello
+# Invoked from a subdirectory, the container cwd follows:
+#   cd 2026 && ../a68 ./aoc --day 0 --problem 1 --example
+set -eu
+root=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+caller=$(pwd)
+IMAGE="${A68_IMAGE:-aoc-ga68}"
+
+cd "$root"
+if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
+  echo "building $IMAGE (first run pulls debian:sid and installs ga68)..." >&2
+  docker build -t "$IMAGE" "$root"
+fi
+
+workdir=/work
+case "$caller" in
+  "$root") ;;
+  "$root"/*) workdir=/work/${caller#"$root"/} ;;
+esac
+
+# -i so a pipe reaches the program. -t only on a real terminal.
+run_flags=-i
+if [ -t 0 ] && [ -t 1 ]; then
+  run_flags=-it
+fi
+
+exec docker run --rm $run_flags \
+  --ulimit stack=-1 \
+  -v "$root":/work -w "$workdir" \
+  "$IMAGE" "$@"

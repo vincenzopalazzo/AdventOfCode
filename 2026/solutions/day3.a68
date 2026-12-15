@@ -1,0 +1,58 @@
+{ Day 3 part 1: count grid-aligned squares whose four corners are trees. }
+proc solve_3_1 = (string raw_input) string:
+begin
+    string nl := "'n";
+    int n := UPB raw_input;
+
+    { pass 1: how many rows and how wide }
+    int rows := 0, cols := 0;
+    int i := LWB raw_input;
+    while i <= n
+    do
+        int j := i;
+        while j <= n andth raw_input[j] /= nl[1]
+        do j +:= 1 od;
+        int len := j - i;
+        if len > cols then cols := len fi;
+        if len > 0 then rows +:= 1 fi;
+        i := j + 1
+    od;
+
+    { pass 2: load the grid }
+    [rows]string grid;
+    for k to rows do grid[k] := "" od;
+    int r := 0;
+    i := LWB raw_input;
+    while i <= n
+    do
+        int j := i;
+        while j <= n andth raw_input[j] /= nl[1]
+        do j +:= 1 od;
+        if j > i then
+            r +:= 1;
+            grid[r] := raw_input[i:j - 1]
+        fi;
+        i := j + 1
+    od;
+
+    { count squares: side runs 1 .. min(rows, cols) - 1 }
+    int count := 0;
+    int maxside := (rows < cols | rows | cols) - 1;
+    for side to maxside
+    do
+        for x to rows - side
+        do
+            int y2 := x + side;
+            string top := grid[x], bot := grid[y2];
+            for y to cols - side
+            do
+                int x2 := y + side;
+                if top[y] = "#" AND top[x2] = "#"
+                     AND bot[y] = "#" AND bot[x2] = "#"
+                then count +:= 1
+                fi
+            od
+        od
+    od;
+    show_int (count)
+end;

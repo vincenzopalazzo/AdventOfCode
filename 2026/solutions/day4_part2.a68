@@ -1,0 +1,19 @@
+{ Day 4 part 2: the whole document is one barcode with the newlines
+  stripped. Find the shortest instruction sequence producing it. }
+proc solve_4_2 = (string raw_input) string:
+begin
+    string nl := "'n";
+    int n := UPB raw_input;
+
+    string bc := "";
+    int i := LWB raw_input;
+    while i <= n
+    do
+        string c := raw_input[i];
+        if c /= nl[1]
+        then bc := bc + c
+        fi;
+        i +:= 1
+    od;
+    show_int (min_instructions (bc))
+end;

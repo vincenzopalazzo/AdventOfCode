@@ -1,0 +1,333 @@
+{ Day 12: Unfathomable Workshop — rooms deployed recursively.
+
+  Every room type is described twice: once with a square grid of room names
+  (recursive mode) and once with a mundane layout of walls (#) and floor
+  (.). Each mundane tile carries one opening in each of its four outer
+  walls. Start with room T deployed recursively, expand eight times, then
+  deploy everything mundane. Count the fewest orthogonal steps from any
+  empty cell in the leftmost column to any empty cell in the rightmost
+  column.
+
+  The fully expanded map is 19^9 pixels per side, so it never exists in
+  memory. The path length is computed with a macro-cost DP: instead of
+  walking pixels, we lift door-to-door costs through the recursion tree,
+  exactly like evaluating a context-free grammar with min-plus algebra.
+
+  Cost of a tile at depth 0 = shortest mundane walk between its outer
+  doors. Cost at depth d>0 = cheapest crossing of the d-expanded rooms
+  grid, which is a small Dijkstra over (cell, port) states where moving
+  between adjacent cells costs 1 and crossing a cell costs the macro-cost
+  of the room deployed there at depth d-1. }
+
+proc day12_digit_long = (char c) long int:
+    if c = "0" then long 0 elif c = "1" then long 1 elif c = "2" then long 2
+    elif c = "3" then long 3 elif c = "4" then long 4 elif c = "5" then long 5
+    elif c = "6" then long 6 elif c = "7" then long 7 elif c = "8" then long 8
+    elif c = "9" then long 9 else long 0 fi;
+
+proc day12_digit_char_long = (long int d) char:
+    if d = (long 0) then "0" elif d = (long 1) then "1" elif d = (long 2) then "2"
+    elif d = (long 3) then "3" elif d = (long 4) then "4" elif d = (long 5) then "5"
+    elif d = (long 6) then "6" elif d = (long 7) then "7" elif d = (long 8) then "8"
+    elif d = (long 9) then "9" else "?" fi;
+
+proc day12_show_long = (long int v) string:
+begin
+    if v = (long 0) then "0"
+    else
+        long int t := (v < (long 0) | -v | v);
+        string s := "";
+        while t /= (long 0)
+        do
+            long int d := t %* (long 10);
+            s := day12_digit_char_long (d) + s;
+            t %:= (long 10)
+        od;
+        (v < (long 0) | "-" + s | s)
+    fi
+end;
+
+{ state passed through the DP; file scope so the heap procs can read it }
+heap [1:256]string day12_rec_v, day12_mund_v;
+heap [1:256]int day12_rn_v, day12_gn_v;
+heap [0:127]int day12_rid_v;
+heap [1:256, 1:4, 1:4]long int day12_base_v;
+heap [1:256, 1:16, 1:4, 1:4]long int day12_memo_v;
+int day12_nr := 0;
+
+{ split raw input into room blocks; skips blank lines entirely }
+proc day12_parse = (string raw_input) int:
+begin
+    int m := UPB raw_input, i := LWB raw_input;
+    string nl := "'n";
+    int cur := 0, block := 0;
+    string cur_rec := "", cur_mund := "";
+    int rec_rows := 0, mund_rows := 0;
+    for c to 128 do day12_rid_v[c] := 0 od;
+    while i <= m
+    do
+        int j := i;
+        while j <= m andth raw_input[j] /= nl[1] do j +:= 1 od;
+        string line := trim_end (raw_input[i:j - 1]);
+        if UPB line >= LWB line
+        then
+            if line[LWB line] = "R"   { "Room " header }
+            then
+                if cur > 0
+                then day12_rec_v[cur] := cur_rec; day12_mund_v[cur] := cur_mund;
+                     day12_rn_v[cur] := rec_rows; day12_gn_v[cur] := mund_rows fi;
+                cur +:= 1;
+                day12_nr := cur;
+                cur_rec := ""; cur_mund := ""; rec_rows := 0; mund_rows := 0; block := 1;
+                char nm := line[LWB line + 6];
+                day12_rid_v[ABS nm] := cur
+            elif line[LWB line] = "#" OR line[LWB line] = "."
+            then
+                if block = 1
+                then cur_rec +:= line; rec_rows +:= 1
+                else cur_mund +:= line; mund_rows +:= 1 fi
+            fi
+        else
+            if block = 1 then block := 2 fi
+        fi;
+        i := j + 1
+    od;
+    if cur > 0
+    then day12_rec_v[cur] := cur_rec; day12_mund_v[cur] := cur_mund;
+         day12_rn_v[cur] := rec_rows; day12_gn_v[cur] := mund_rows fi;
+    day12_nr
+end;
+
+{ one BFS over the mundane grid from door port p; fills bd[1:G*G] with long ints,
+  unreachable cells stay at long -1 }
+proc day12_bfs = (int rr, int port, ref [1:4096]long int bd) void:
+begin
+    int G := day12_gn_v[rr];
+    int h := G OVER 2 + 1;
+    string mund := day12_mund_v[rr];
+    heap [1:4096]int q;
+    int total := G * G;
+    for k to total do bd[k] := long 0 - long 1 od;
+    int src := day12_door (G, port);
+    bd[src] := long 0;
+    q[1] := src;
+    int qh := 1, qt := 1;
+    while qh <= qt
+    do
+        int c := q[qh]; qh +:= 1;
+        long int nd := bd[c] + long 1;
+        int row := (c - 1) OVER G + 1, col := (c - 1) %* G + 1;
+        for dir to 4
+        do
+            int nr := row, nc := col;
+            if dir = 1 then nr -:= 1
+            elif dir = 2 then nr +:= 1
+            elif dir = 3 then nc -:= 1
+            else nc +:= 1 fi;
+            if nr >= 1 AND nr <= G AND nc >= 1 AND nc <= G
+            then
+                int nidx := (nr - 1) * G + nc;
+                if mund[nidx] = "." AND bd[nidx] < (long 0)
+                then bd[nidx] := nd; qt +:= 1; q[qt] := nidx fi
+            fi
+        od
+    od
+end;
+
+{ k-th cell on side 0..3 (L,R,T,B) of an R x R grid; 1-based result }
+proc day12_side_cell = (int R, int side, int k) int:
+begin
+    int idx;
+    if side = 0 then idx := (k - 1) * R + 1
+    elif side = 1 then idx := (k - 1) * R + R
+    elif side = 2 then idx := k
+    else idx := (R - 1) * R + k fi;
+    idx
+end;
+
+{ door cells for port order L,R,T,B (0-based) }
+proc day12_door = (int G, int port) int:
+begin
+    int h := G OVER 2 + 1;
+    int idx;
+    if port = 0 then idx := (h - 1) * G + 1
+    elif port = 1 then idx := (h - 1) * G + G
+    elif port = 2 then idx := h
+    else idx := (G - 1) * G + h fi;
+    idx
+end;
+
+{ fill day12_base_v for room rr: one BFS per source door, read off the
+  distances to the four doors }
+proc day12_base = (int rr) void:
+begin
+    heap [1:4096]long int bd;
+    for sk to 4
+    do
+        int src := sk - 1;
+        day12_bfs (rr, src, bd);
+        for tk to 4
+        do
+            int dst := tk - 1;
+            day12_base_v[rr, src + 1, dst + 1] := bd[day12_door (day12_gn_v[rr], dst)]
+        od
+    od
+end;
+
+proc day12_pq_push = (ref [1:32768]long int hd, ref [1:32768]int hs, ref int hn,
+                      long int d, int s) void:
+begin
+    hn +:= 1;
+    int i := hn;
+    hd[i] := d; hs[i] := s;
+    bool cont := (i > 1);
+    while cont
+    do
+        int p := i OVER 2;
+        if p >= 1 andth hd[p] > hd[i]
+        then
+            long int td := hd[p]; hd[p] := hd[i]; hd[i] := td;
+            int ts := hs[p]; hs[p] := hs[i]; hs[i] := ts;
+            i := p
+        else cont := false fi
+    od
+end;
+
+proc day12_pq_pop = (ref [1:32768]long int hd, ref [1:32768]int hs, ref int hn,
+                     ref long int out_d, ref int out_s) bool:
+begin
+    bool ok := hn >= 1;
+    if ok
+    then
+        out_d := hd[1]; out_s := hs[1];
+        int i := 1;
+        hn -:= 1;
+        if hn >= 1
+        then
+            hd[1] := hd[hn + 1]; hs[1] := hs[hn + 1];
+            bool cont := true;
+            while cont
+            do
+                int l := 2 * i, r := 2 * i + 1, small := i;
+                if l <= hn andth hd[l] < hd[small] then small := l fi;
+                if r <= hn andth hd[r] < hd[small] then small := r fi;
+                if small = i
+                then cont := false
+                else
+                    long int td := hd[i]; hd[i] := hd[small]; hd[small] := td;
+                    int ts := hs[i]; hs[i] := hs[small]; hs[small] := ts;
+                    i := small
+                fi
+            od
+        fi
+    fi;
+    ok
+end;
+
+{ min-plus DP: fill day12_memo_v[rr, dd + 1, *, *] for one depth.
+  One Dijkstra per source side p; dist over (cell, port) states. }
+proc day12_dp_room = (int rr, int dd) void:
+begin
+    int R := day12_rn_v[rr];
+    int nstates := R * R * 4;
+    heap [1:16384]long int ds;
+    heap [1:32768]long int hd;
+    heap [1:32768]int hs;
+    int hn := 0;
+    long int neg := long 0 - long 1;
+    string rec := day12_rec_v[rr];
+    for pk to 4
+    do
+        int p := pk - 1;
+        hn := 0;
+        for k to nstates do ds[k] := neg od;
+        { multi-source: every cell on side p, port p }
+        for k to R
+        do
+            int cellside := day12_side_cell (R, p, k);
+            int st := (cellside - 1) * 4 + p + 1;
+            ds[st] := long 0;
+            day12_pq_push (hd, hs, hn, long 0, st)
+        od;
+        { relax }
+        long int pval; int pst;
+        while day12_pq_pop (hd, hs, hn, pval, pst)
+        do
+            if pval <= ds[pst]
+            then
+                int cell := (pst - 1) OVER 4 + 1, port := (pst - 1) %* 4;
+                int cr := (cell - 1) OVER R + 1, cc := (cell - 1) %* R + 1;
+                char rc := rec[cell];
+                int room := day12_rid_v[ABS rc];
+                { intra-cell edges }
+                for qk to 4
+                do
+                    int qi := qk - 1;
+                    if qi /= port
+                    then
+                        long int w := (dd = 0
+                                       | day12_base_v[room, port + 1, qi + 1]
+                                       | day12_memo_v[room, dd, port + 1, qi + 1]);
+                        if w >= (long 0)
+                        then
+                            long int nd := pval + w;
+                            int vs := (cell - 1) * 4 + qi + 1;
+                            if ds[vs] < (long 0) OR nd < ds[vs]
+                            then ds[vs] := nd; day12_pq_push (hd, hs, hn, nd, vs) fi
+                        fi
+                    fi
+                od;
+                { inter-cell edge into the neighbour through this port }
+                int nr := cr, nc := cc, oport := 0;
+                if port = 0 then nc -:= 1; oport := 1
+                elif port = 1 then nc +:= 1; oport := 0
+                elif port = 2 then nr -:= 1; oport := 3
+                else nr +:= 1; oport := 2 fi;
+                if nr >= 1 AND nr <= R AND nc >= 1 AND nc <= R
+                then
+                    int tcell := (nr - 1) * R + nc;
+                    int ts := (tcell - 1) * 4 + oport + 1;
+                    long int nd := pval + long 1;
+                    if ds[ts] < (long 0) OR nd < ds[ts]
+                    then ds[ts] := nd; day12_pq_push (hd, hs, hn, nd, ts) fi
+                fi
+            fi
+        od;
+        { read off the four sink sets; p == q -> 0 }
+        for qk to 4
+        do
+            int q := qk - 1;
+            long int best := neg;
+            if p = q
+            then best := long 0
+            else
+                begin
+                    for k to R
+                    do
+                        int cellside := day12_side_cell (R, q, k);
+                        int st := (cellside - 1) * 4 + q + 1;
+                        if ds[st] >= (long 0) AND (best < (long 0) OR ds[st] < best)
+                        then best := ds[st] fi
+                    od
+                end
+            fi;
+            day12_memo_v[rr, dd + 1, p + 1, q + 1] := best
+        od
+    od
+end;
+
+proc day12_run = (string raw_input, int target_depth) string:
+begin
+    day12_nr := day12_parse (raw_input);
+    for rr to day12_nr do day12_base (rr) od;
+    for kk to target_depth + 1
+    do
+        int dd := kk - 1;
+        for rr to day12_nr do day12_dp_room (rr, dd) od
+    od;
+    int tid := day12_rid_v[ABS "T"];
+    day12_show_long (day12_memo_v[tid, target_depth + 1, 1, 2])
+end;
+
+proc solve_12_1 = (string raw_input) string:
+    day12_run (raw_input, 8);

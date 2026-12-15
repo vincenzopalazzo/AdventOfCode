@@ -1,0 +1,33 @@
+{ Day 2: Fulminating Farmland — follow the roygbv waypoint cycle,
+  jumping to the very next waypoint of the indicated colour each step. }
+proc solve_2_1 = (string raw_input) string:
+begin
+    string cycle := "roygbv";
+    int n := UPB raw_input;
+    int total := 0, p := 0;
+    int i := LWB raw_input;
+    while i <= n
+    do
+        string ch := raw_input[i];
+        if ch >= "a" AND ch <= "z"
+        then
+            int ci := -1;
+            for k to 6
+            do
+                if cycle[k] = ch
+                then ci := k - 1
+                fi
+            od;
+            if ci >= 0
+            then
+                int rem := p MOD 6;
+                int d := ((ci - rem) + 6) MOD 6;
+                if d = 0 then d := 6 fi;
+                total +:= d;
+                p +:= d
+            fi
+        fi;
+        i +:= 1
+    od;
+    show_int (total)
+end;

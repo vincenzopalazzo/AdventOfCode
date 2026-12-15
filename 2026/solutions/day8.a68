@@ -1,0 +1,178 @@
+{ Day 8: Word Pass — extend the seed string step by step until it is long
+  enough to contain the password, then read the password letters. }
+
+
+proc digit_long = (char c) long int:
+    if c = "0" then long 0 elif c = "1" then long 1 elif c = "2" then long 2
+    elif c = "3" then long 3 elif c = "4" then long 4 elif c = "5" then long 5
+    elif c = "6" then long 6 elif c = "7" then long 7 elif c = "8" then long 8
+    elif c = "9" then long 9 else long 0 fi;
+
+proc digit_char_long = (long int d) char:
+    if d = (long 0) then "0" elif d = (long 1) then "1" elif d = (long 2) then "2"
+    elif d = (long 3) then "3" elif d = (long 4) then "4" elif d = (long 5) then "5"
+    elif d = (long 6) then "6" elif d = (long 7) then "7" elif d = (long 8) then "8"
+    elif d = (long 9) then "9" else "?" fi;
+
+{ Sign-aware 64-bit integer reader for the Password start/length fields. }
+proc parse_long = (string s) long int:
+begin
+    int i := LWB s, m := UPB s;
+    while i <= m andth (s[i] = " " OR s[i] = "'n" OR s[i] = "'t" OR s[i] = "'r")
+    do i +:= 1 od;
+    int sign := 1;
+    if i <= m andth s[i] = "-"
+    then sign := -1; i +:= 1
+    elif i <= m andth s[i] = "+"
+    then i +:= 1
+    fi;
+    long int n := long 0;
+    while i <= m andth (s[i] >= "0" AND s[i] <= "9")
+    do n := n * (long 10) + digit_long (s[i]); i +:= 1 od;
+    (sign = -1 | -n | n)
+end;
+
+proc show_long = (long int v) string:
+begin
+    if v = (long 0) then "0"
+    else
+        long int t := (v < (long 0) | -v | v);
+        string s := "";
+        while t /= (long 0)
+        do
+            long int d := t %* (long 10);
+            s := digit_char_long (d) + s;
+            t %:= (long 10)
+        od;
+        (v < (long 0) | "-" + s | s)
+    fi
+end;
+
+{ Tokenise the raw input on spaces/newlines. Format:
+    Seed: <letters> Password start: <n> Password length: <n> }
+proc day8_parse = (string raw, ref string seed, ref long int pstart, ref long int plen) bool:
+begin
+    int i := LWB raw, m := UPB raw;
+    bool got_seed := false, got_start := false, got_length := false;
+    while i <= m
+    do
+        while i <= m andth (raw[i] = " " OR raw[i] = "'n" OR raw[i] = "'t" OR raw[i] = "'r")
+        do i +:= 1 od;
+        if i <= m
+        then int t0 := i;
+             while i <= m andth NOT (raw[i] = " " OR raw[i] = "'n" OR raw[i] = "'t" OR raw[i] = "'r")
+             do i +:= 1 od;
+             string tok := raw[t0:i - 1];
+             if tok = "Seed:"
+             then int s1 := i;
+                  while s1 <= m andth (raw[s1] = " " OR raw[s1] = "'n" OR raw[s1] = "'t" OR raw[s1] = "'r")
+                  do s1 +:= 1 od;
+                  int s0 := s1;
+                  while s1 <= m andth NOT (raw[s1] = " " OR raw[s1] = "'n" OR raw[s1] = "'t" OR raw[s1] = "'r")
+                  do s1 +:= 1 od;
+                  seed := raw[s0:s1 - 1];
+                  got_seed := true;
+                  i := s1
+             elif tok = "start:"
+             then int q := i;
+                  while q <= m andth (raw[q] = " " OR raw[q] = "'n")
+                  do q +:= 1 od;
+                  pstart := parse_long (raw[q:]);
+                  got_start := true
+             elif tok = "length:"
+             then int q := i;
+                  while q <= m andth (raw[q] = " " OR raw[q] = "'n")
+                  do q +:= 1 od;
+                  plen := parse_long (raw[q:]);
+                  got_length := true
+             fi
+        fi
+    od;
+    got_seed AND got_start AND got_length
+end;
+
+{ Extend the seed until it has at least pstart + plen letters.
+  Step N appends the N letters starting at the Nth letter, reversed. }
+proc day8_extend = (string seed, int pstart, int plen) string:
+begin
+    string s := seed;
+    int need := pstart + plen;
+    int n := 1;
+    while UPB s - LWB s + 1 < need
+    do
+        int lo := LWB s + n - 1, hi := LWB s + n + n - 2;
+        string rev := "";
+        if hi > UPB s
+        then hi := UPB s fi;
+        string piece := s[lo:hi];
+        int q := UPB piece;
+        while q >= LWB piece
+        do rev +:= piece[q:q]; q -:= 1 od;
+        s +:= rev;
+        n +:= 1
+    od;
+    s
+end;
+
+proc solve_8_1 = (string raw_input) string:
+begin
+    string seed := "";
+    long int pstart_l := long 0, plen_l := long 0;
+    if NOT day8_parse (raw_input, seed, pstart_l, plen_l)
+    then err_line ("day8: could not parse input"); posix_exit (2); ""
+    else
+        int pstart := parse_int (show_long (pstart_l));
+        int plen := parse_int (show_long (plen_l));
+        string s := day8_extend (seed, pstart, plen);
+        int lo := LWB s + pstart - 1;
+        s[lo:lo + plen - 1]
+    fi
+end;
+
+{ Part 2: the seed is extended far beyond memory, so locate each password
+  letter with a recursive lookup instead of materialising the string.
+  Letters at absolute 1-based position q in the extension are traced back
+  through the steps that copied them. }
+
+proc day8_letter = (string seed, long int pos) char:
+begin
+    long int p := pos;
+    long int sl := parse_long (show_int (UPB seed));
+    { strings are 1-based; LWB seed = 1 }
+    while p > sl
+    do
+        { minimal j with sl + j(j+1)/2 >= p }
+        long int lo := long 1, hi := long 16000000;
+        while lo < hi
+        do
+            long int mid := (lo + hi) % (long 2);
+            long int total := sl + ((mid * (mid + (long 1))) % (long 2));
+            if total >= p
+            then hi := mid
+            else lo := mid + (long 1)
+            fi
+        od;
+        long int j := lo;
+        long int prev_end := sl + (((j - (long 1)) * j) % (long 2));
+        long int r := p - prev_end - (long 1);
+        p := (j * (long 2)) - (long 1) - r
+    od;
+    int idx := parse_int (show_long (p));
+    seed[LWB seed + idx - 1]
+end;
+
+proc solve_8_2 = (string raw_input) string:
+begin
+    string seed := "";
+    long int pstart := long 0, plen := long 0;
+    if NOT day8_parse (raw_input, seed, pstart, plen)
+    then err_line ("day8: could not parse input"); posix_exit (2); ""
+    else
+        long int base := pstart + (long 100000000000000);
+        int lp := parse_int (show_long (plen));
+        string password := "";
+        for k to lp
+        do password +:= day8_letter (seed, base + parse_long (show_int (k - 1))) od;
+        password
+    fi
+end;

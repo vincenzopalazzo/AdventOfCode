@@ -1,0 +1,122 @@
+{ Day 1: Dusty Shed — multiply the three most frequent IDs in the list. }
+proc solve_1_1 = (string raw_input) string:
+begin
+    string nl := "'n";
+    int n := UPB raw_input;
+
+    { pass 1: largest ID, so the counts row can be sized exactly }
+    int hi := 0;
+    int i := LWB raw_input;
+    while i <= n
+    do
+        int j := i;
+        while j <= n andth raw_input[j] /= nl[1]
+        do j +:= 1 od;
+        string line = (j > i | raw_input[i:j - 1] | "");
+        int v = parse_int (line);
+        if v > hi
+        then hi := v
+        fi;
+        i := j + 1
+    od;
+
+    { pass 2: count occurrences; IDs are stored one past their index so ID 0 works }
+    [hi + 1]int counts;
+    for k to hi + 1
+    do counts[k] := 0 od;
+    i := LWB raw_input;
+    while i <= n
+    do
+        int j := i;
+        while j <= n andth raw_input[j] /= nl[1]
+        do j +:= 1 od;
+        string line = (j > i | raw_input[i:j - 1] | "");
+        if UPB line > 0
+        then int v = parse_int (line);
+             counts[v + 1] +:= 1
+        fi;
+        i := j + 1
+    od;
+
+    { keep the three IDs with the largest counts }
+    int top1 := 0, top2 := 0, top3 := 0;
+    int cnt1 := 0, cnt2 := 0, cnt3 := 0;
+    for k to hi + 1
+    do
+        int id := k - 1;
+        int c := counts[k];
+        if c > cnt1
+        then cnt3 := cnt2; top3 := top2;
+             cnt2 := cnt1; top2 := top1;
+             cnt1 := c;    top1 := id
+        elif c > cnt2
+        then cnt3 := cnt2; top3 := top2;
+             cnt2 := c;    top2 := id
+        elif c > cnt3
+        then cnt3 := c;    top3 := id
+        fi
+    od;
+    show_int (top1 * top2 * top3)
+end;
+
+{ Day 1 part 2: multiply the three IDs with the lowest non-zero counts. }
+proc solve_1_2 = (string raw_input) string:
+begin
+    string nl := "'n";
+    int n := UPB raw_input;
+
+    int hi := 0;
+    int i := LWB raw_input;
+    while i <= n
+    do
+        int j := i;
+        while j <= n andth raw_input[j] /= nl[1]
+        do j +:= 1 od;
+        string line = (j > i | raw_input[i:j - 1] | "");
+        int v = parse_int (line);
+        if v > hi
+        then hi := v
+        fi;
+        i := j + 1
+    od;
+
+    [hi + 1]int counts;
+    for k to hi + 1
+    do counts[k] := 0 od;
+    i := LWB raw_input;
+    while i <= n
+    do
+        int j := i;
+        while j <= n andth raw_input[j] /= nl[1]
+        do j +:= 1 od;
+        string line = (j > i | raw_input[i:j - 1] | "");
+        if UPB line > 0
+        then int v = parse_int (line);
+             counts[v + 1] +:= 1
+        fi;
+        i := j + 1
+    od;
+
+    int big := UPB raw_input + 1;
+    int top1 := 0, top2 := 0, top3 := 0;
+    int cnt1 := big, cnt2 := big, cnt3 := big;
+    for k to hi + 1
+    do
+        int id := k - 1;
+        int c := counts[k];
+        if c > 0
+        then
+            if c < cnt1
+            then cnt3 := cnt2; top3 := top2;
+                 cnt2 := cnt1; top2 := top1;
+                 cnt1 := c;    top1 := id
+            elif c < cnt2
+            then cnt3 := cnt2; top3 := top2;
+                 cnt2 := c;    top2 := id
+            elif c < cnt3
+            then cnt3 := c;    top3 := id
+            fi
+        fi
+    od;
+    show_int (top1 * top2 * top3)
+end;

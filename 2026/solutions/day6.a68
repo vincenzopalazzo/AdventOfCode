@@ -1,0 +1,22 @@
+{ Day 6 part 1: the instruction manual describes the connectivity graph
+  of the square grid. Report the ID of the light exactly in the middle
+  cell of the grid. The grid automorphisms (the dihedral symmetries D4)
+  all fix the middle cell, so the answer is unique regardless of the
+  anchoring orientation chosen during the embedding. }
+
+proc solve_6_1 = (string raw_input) string:
+begin
+    [1:8192]int px, py;
+    for i to 8192 do px[i] := -1; py[i] := -1 od;
+    int g := 0;
+    day6_embed (raw_input, px, py, g);
+    int mid := ENTIER (g / 2);
+    int ans := 0;
+    for i to 8192
+    do if px[i] = mid AND py[i] = mid then ans := i fi od;
+    if ans = 0
+    then err_line ("day 6: no light at the middle cell");
+         posix_exit (6)
+    fi;
+    show_int (ans)
+end;

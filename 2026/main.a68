@@ -1,0 +1,159 @@
+{ Same shape as the 2024 runner in codeberg.org/vincenzopalazzo/AdventOfCode:
+  the harness loads input and expected output, the solution only sees a string. }
+begin
+    pr include "aoc.a68" pr
+    pr include "solutions/day0.a68" pr
+    pr include "solutions/day1.a68" pr
+    pr include "solutions/day2.a68" pr
+    pr include "solutions/day2_part2.a68" pr
+    pr include "solutions/day3.a68" pr
+    pr include "solutions/day3_part2.a68" pr
+    pr include "solutions/day4.a68" pr
+    pr include "solutions/day4_part2.a68" pr
+    pr include "solutions/day5.a68" pr
+    pr include "solutions/day5_part2.a68" pr
+    pr include "solutions/day6_common.a68" pr
+    pr include "solutions/day6.a68" pr
+    pr include "solutions/day6_part2.a68" pr
+    pr include "solutions/day7_common.a68" pr
+    pr include "solutions/day7.a68" pr
+    pr include "solutions/day7_part2.a68" pr
+    pr include "solutions/day8.a68" pr
+    pr include "solutions/day9.a68" pr
+    pr include "solutions/day10.a68" pr
+    pr include "solutions/day11.a68" pr
+    pr include "solutions/day12.a68" pr
+
+    proc usage = void:
+    begin
+        err_line ("usage: aoc --day N --problem N [--example] [--input dir] [--output dir]");
+        err_line ("  reads  input/aoc2026_dayN[eg]_esP.in");
+        err_line ("  checks output/aoc2026_dayN[eg]_esP.out when that file exists");
+        err_line ("  writes output/aoc2026_dayN[eg]_esP.result")
+    end;
+
+    proc puzzle_name = (int day, int problem, bool example) string:
+    begin
+        string name := "aoc2026_day" + show_int (day);
+        if example then name +:= "eg" fi;
+        name + "_es" + show_int (problem)
+    end;
+
+    { Add a branch here when a day lands. The procedure lives in solutions/dayN.a68. }
+    proc dispatch = (int day, int problem, string raw_input) string:
+        if day = 0 AND problem = 1
+        then solve_0_1 (raw_input)
+        elif day = 1 AND problem = 1
+        then solve_1_1 (raw_input)
+        elif day = 1 AND problem = 2
+        then solve_1_2 (raw_input)
+        elif day = 2 AND problem = 1
+        then solve_2_1 (raw_input)
+        elif day = 2 AND problem = 2
+        then solve_2_2 (raw_input)
+        elif day = 3 AND problem = 1
+        then solve_3_1 (raw_input)
+        elif day = 3 AND problem = 2
+        then solve_3_2 (raw_input)
+        elif day = 4 AND problem = 1
+        then solve_4_1 (raw_input)
+        elif day = 4 AND problem = 2
+        then solve_4_2 (raw_input)
+        elif day = 5 AND problem = 1
+        then solve_5_1 (raw_input)
+        elif day = 5 AND problem = 2
+        then solve_5_2 (raw_input)
+        elif day = 6 AND problem = 1
+        then solve_6_1 (raw_input)
+        elif day = 6 AND problem = 2
+        then solve_6_2 (raw_input)
+        elif day = 7 AND problem = 1
+        then solve_7_1 (raw_input)
+        elif day = 7 AND problem = 2
+        then solve_7_2 (raw_input)
+        elif day = 8 AND problem = 1
+        then solve_8_1 (raw_input)
+        elif day = 8 AND problem = 2
+        then solve_8_2 (raw_input)
+        elif day = 9 AND problem = 1
+        then solve_9_1 (raw_input)
+        elif day = 9 AND problem = 2
+        then solve_9_2 (raw_input)
+        elif day = 10 AND problem = 1
+        then solve_10_1 (raw_input)
+        elif day = 10 AND problem = 2
+        then solve_10_2 (raw_input)
+        elif day = 11 AND problem = 1
+        then solve_11_1 (raw_input)
+        elif day = 11 AND problem = 2
+        then solve_11_2 (raw_input)
+        elif day = 12 AND problem = 1
+        then solve_12_1 (raw_input)
+        else
+            begin
+                err_line ("no solution for day " + show_int (day) + " problem " + show_int (problem));
+                posix_exit (2);
+                ""
+            end
+        fi;
+
+    int day := 0, problem := 0, i := 2;
+    bool example := false, got_day := false, got_problem := false;
+    string in_dir := "input", out_dir := "output";
+
+    if argc < 2
+    then usage; posix_exit (2)
+    fi;
+
+    while i <= argc
+    do
+        string arg = argv (i);
+        if arg = "--help" OR arg = "-h"
+        then usage; posix_exit (0)
+        elif arg = "--example" OR arg = "-e"
+        then example := true
+        elif arg = "--day" OR arg = "-d" OR arg = "--problem" OR arg = "-b"
+             OR arg = "--input" OR arg = "-i" OR arg = "--output" OR arg = "-o"
+        then
+            if i + 1 > argc
+            then err_line ("missing value for " + arg); posix_exit (2)
+            fi;
+            i +:= 1;
+            string value = argv (i);
+            if arg = "--day" OR arg = "-d"
+            then day := parse_int (value); got_day := true
+            elif arg = "--problem" OR arg = "-b"
+            then problem := parse_int (value); got_problem := true
+            elif arg = "--input" OR arg = "-i"
+            then in_dir := value
+            else out_dir := value
+            fi
+        else err_line ("unknown argument " + arg); usage; posix_exit (2)
+        fi;
+        i +:= 1
+    od;
+
+    if NOT got_day OR NOT got_problem
+    then usage; posix_exit (2)
+    fi;
+
+    string name = puzzle_name (day, problem, example);
+    string raw_input = read_file (in_dir + "/" + name + ".in");
+    string got = dispatch (day, problem, raw_input);
+    puts (got);
+    puts ("'n");
+    write_file (out_dir + "/" + name + ".result", got);
+
+    string expected := "";
+    if try_read (out_dir + "/" + name + ".out", expected)
+    then
+        if trim_end (got) = trim_end (expected)
+        then err_line ("ok")
+        else err_line ("mismatch");
+             err_line ("got      " + trim_end (got));
+             err_line ("expected " + trim_end (expected));
+             posix_exit (1)
+        fi
+    else err_line ("no expected output, wrote " + name + ".result")
+    fi
+end

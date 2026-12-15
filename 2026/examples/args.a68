@@ -1,0 +1,6 @@
+begin
+    for i to argc
+    do puts (argv (i));
+       puts ("'n")
+    od
+end

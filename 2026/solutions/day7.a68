@@ -1,0 +1,74 @@
+{ Day 7 part 1: find SHOVEL by following the chain of instructions back
+  to an anchor. The puzzle input carries many unrelated instructions. }
+
+proc solve_7_1 = (string raw_input) string:
+begin
+    int maxl := 4096;
+    [1:maxl]int ltype;         { 1 = at, 2 = from, 3 = between }
+    [1:maxl]string lname, o1, o2;
+    [1:maxl]real a1, a2;
+    int nl := 0;
+    day7_parse_rules (raw_input, ltype, lname, o1, o2, a1, a2, nl);
+
+    if nl = 0
+    then err_line ("day 7: no instructions parsed"); posix_exit (11) fi;
+
+    [1:maxl]string kname;
+    [1:maxl]real kx, ky;
+    [1:maxl]bool done;
+    int nk := 0;
+    for i to nl do done[i] := false od;
+
+    proc find_known = (string name) int:
+    begin
+        int k := 1;
+        while k <= nk andth kname[k] /= name
+        do k +:= 1 od;
+        (k <= nk | k | 0)
+    end;
+
+    proc add_known = (string name, real x, real y) void:
+    begin
+        nk +:= 1;
+        if nk > maxl
+        then err_line ("day 7: name table overflow"); posix_exit (12) fi;
+        kname[nk] := name; kx[nk] := x; ky[nk] := y
+    end;
+
+    bool progress := true;
+    while progress
+    do
+        progress := false;
+        for i to nl
+        do
+            if NOT done[i]
+            then
+                if ltype[i] = 1
+                then add_known (lname[i], a1[i], a2[i]); done[i] := true; progress := true
+                elif ltype[i] = 2
+                then int j := find_known (o1[i]);
+                     if j /= 0
+                     then add_known (lname[i], kx[j] + a1[i], ky[j] + a2[i]);
+                          done[i] := true; progress := true
+                     fi
+                elif ltype[i] = 3
+                then int ja := find_known (o1[i]);
+                     int jb := find_known (o2[i]);
+                     if (ja /= 0) andth (jb /= 0)
+                     then add_known (lname[i], (kx[ja] + kx[jb]) / 2.0, (ky[ja] + ky[jb]) / 2.0);
+                          done[i] := true; progress := true
+                     fi
+                fi
+            fi
+        od
+    od;
+
+    int s := find_known ("SHOVEL");
+    if s = 0
+    then err_line ("day 7: SHOVEL could not be resolved"); posix_exit (13) fi;
+    real fx := kx[s], fy := ky[s];
+    int ix := ENTIER (fx + 0.5), iy := ENTIER (fy + 0.5);
+    if ABS (fx - ix) > 1e-6 OR ABS (fy - iy) > 1e-6
+    then err_line ("day 7: fractional SHOVEL coordinates"); posix_exit (14) fi;
+    show_int (ix) + "," + show_int (iy)
+end;

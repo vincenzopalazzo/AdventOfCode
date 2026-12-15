@@ -1,0 +1,47 @@
+{ Day 2 part 2: rearrange the instructions so that at every step the
+  instruction causing the longest jump is chosen. The six distances to
+  the six colours are always a permutation of 1..6 from a fixed position,
+  so the best remaining choice is unique at each step and a greedy works. }
+proc solve_2_2 = (string raw_input) string:
+begin
+    string cycle := "roygbv";
+    int n := UPB raw_input;
+    [6]int cnt;
+    for k to 6 do cnt[k] := 0 od;
+    int remaining := 0;
+
+    int i := LWB raw_input;
+    while i <= n
+    do
+        string ch := raw_input[i];
+        if ch >= "a" AND ch <= "z"
+        then
+            for k to 6
+            do if cycle[k] = ch then cnt[k] +:= 1 fi od
+        fi;
+        i +:= 1
+    od;
+    for k to 6 do remaining +:= cnt[k] od;
+
+    int p := 0, total := 0;
+    while remaining > 0
+    do
+        int rem6 := p MOD 6;
+        int best_i := 0, best_d := -1;
+        for k to 6
+        do
+            if cnt[k] > 0
+            then
+                int ci := k - 1;
+                int d := ((ci - rem6) + 6) MOD 6;
+                if d = 0 then d := 6 fi;
+                if d > best_d then best_d := d; best_i := k fi
+            fi
+        od;
+        cnt[best_i] -:= 1;
+        total +:= best_d;
+        p +:= best_d;
+        remaining -:= 1
+    od;
+    show_int (total)
+end;

@@ -1,0 +1,6 @@
+hello
+examples/args
+examples/count-lines
+examples/sum
+aoc
+*.o

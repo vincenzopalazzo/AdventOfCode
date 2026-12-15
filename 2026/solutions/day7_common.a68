@@ -1,0 +1,108 @@
+{ Day 7 common parser: the hat instructions describe locations in three
+  shapes. Both parts parse the same three rules; the puzzle input carries
+  many additional, unrelated instructions. }
+
+proc day7_next_token = (string s, int m, ref int pos, ref string tok) bool:
+begin
+    while (pos <= m) andth (s[pos] = " ")
+    do pos +:= 1 od;
+    if pos > m
+    then false
+    else int start := pos;
+         while (pos <= m) andth (s[pos] /= " ")
+         do pos +:= 1 od;
+         tok := s[start:pos - 1];
+         true
+    fi
+end;
+
+{ Parse a "dx,dy" token: two signed decimal integers separated by a comma. }
+proc day7_parse_pair = (string tok, ref real x, ref real y) bool:
+begin
+    int p := LWB tok, m := UPB tok;
+    int sx := 1;
+    if p <= m andth tok[p] = "-"
+    then sx := -1; p +:= 1
+    elif p <= m andth tok[p] = "+"
+    then p +:= 1
+    fi;
+    int v := 0, digits := 0;
+    while (p <= m) andth ((ABS tok[p] >= ABS "0") andth (ABS tok[p] <= ABS "9"))
+    do v := v * 10 + ABS tok[p] - ABS "0"; p +:= 1; digits +:= 1 od;
+    if digits = 0
+    then false
+    else x := sx * v;
+         if p <= m andth tok[p] = ","
+         then p +:= 1
+         fi;
+         int sy := 1;
+         if p <= m andth tok[p] = "-"
+         then sy := -1; p +:= 1
+         elif p <= m andth tok[p] = "+"
+         then p +:= 1
+         fi;
+         int w := 0, wdigits := 0;
+         while (p <= m) andth ((ABS tok[p] >= ABS "0") andth (ABS tok[p] <= ABS "9"))
+         do w := w * 10 + ABS tok[p] - ABS "0"; p +:= 1; wdigits +:= 1 od;
+         if wdigits = 0
+         then false
+         else y := sy * w;
+              true
+         fi
+    fi
+end;
+
+{ Parse the file into the three rule tables. The caller owns the rows. }
+proc day7_parse_rules = (string raw_input,
+    ref []int ltype, ref []string lname, ref []string o1, ref []string o2,
+    ref []real a1, ref []real a2, ref int nl_out) void:
+begin
+    int maxl := UPB ltype;
+    int pos := LWB raw_input, n := UPB raw_input;
+    int nl := 0;
+    while pos <= n
+    do
+        int j := pos;
+        while (j <= n) andth (raw_input[j] /= "'n")
+        do j +:= 1 od;
+        string line = (j > pos | raw_input[pos:j - 1] | "");
+        pos := j + 1;
+        if UPB line >= LWB line andth UPB line > 0
+        then
+            int m := UPB line, lp := LWB line;
+            string t0, t1, t2, t3;
+            bool ok0 := day7_next_token (line, m, lp, t0);
+            bool ok1 := day7_next_token (line, m, lp, t1);
+            bool ok2 := day7_next_token (line, m, lp, t2);
+            if ((ok0) AND (ok1) AND (ok2) AND (t1 = "is"))
+            then
+                nl +:= 1;
+                if nl > maxl
+                then err_line ("day 7: too many instructions"); posix_exit (7) fi;
+                lname[nl] := t0;
+                if t2 = "at"
+                then
+                    if (day7_next_token (line, m, lp, t3)) AND (day7_parse_pair (t3, a1[nl], a2[nl]))
+                    then ltype[nl] := 1; o1[nl] := ""; o2[nl] := ""
+                    else err_line ("day 7: bad line: " + line); posix_exit (8) fi
+                elif t2 = "between"
+                then
+                    string ta1, tand, tb1;
+                    if ((day7_next_token (line, m, lp, ta1)) AND (day7_next_token (line, m, lp, tand))
+                         AND (day7_next_token (line, m, lp, tb1)) AND (tand = "and"))
+                    then ltype[nl] := 3; o1[nl] := ta1; o2[nl] := tb1; a1[nl] := 0; a2[nl] := 0
+                    else err_line ("day 7: bad line: " + line); posix_exit (9) fi
+                else
+                    { offset form: t2 is the "dx,dy" token, then "from", then a name }
+                    string tfrom, tb;
+                    if ((day7_parse_pair (t2, a1[nl], a2[nl])) AND (day7_next_token (line, m, lp, tfrom))
+                         AND (day7_next_token (line, m, lp, tb)) AND (tfrom = "from"))
+                    then ltype[nl] := 2; o1[nl] := tb; o2[nl] := ""
+                    else err_line ("day 7: bad line: " + line); posix_exit (10) fi
+                fi
+            fi
+        fi
+    od;
+
+    nl_out := nl
+end;

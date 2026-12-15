@@ -1,0 +1,131 @@
+{ Day 5: parse the microwave buttons and compute every number reachable
+  in at most 3 presses, summing the distinct values. }
+proc digit_val = (string c) int:
+begin
+    int d := -1, k := 0;
+    while k < 10
+    do
+        if c = REPR (ABS "0" + k) then d := k fi;
+        k +:= 1
+    od;
+    d
+end;
+
+proc apply_button = (int v, int opc, int a1, int a2) int:
+begin
+    int result := 0;
+    if opc = 1
+    then
+        { append digit a1; screen showing 0 is replaced }
+        result := (v = 0 | a1 | v*10 + a1)
+    elif opc = 2
+    then result := v * a1
+    elif opc = 3
+    then result := ENTIER (v / a1)
+    elif opc = 4
+    then
+        { replace every digit a1 in the display with digit a2 }
+        string s := show_int (v), t := "";
+        for q to UPB s
+        do
+            string c := s[q];
+            (digit_val (c) = a1 | t := t + REPR (ABS "0" + a2) | t := t + c)
+        od;
+        result := parse_int (t)
+    elif opc = 5
+    then
+        { replace the display with the octal representation, as decimal digits }
+        int r := v;
+        string o := "";
+        if r = 0
+        then o := "0"
+        else
+            while r /= 0
+            do o := REPR (ABS "0" + (r %* 8)) + o;
+               r %:= 8
+            od
+        fi;
+        result := parse_int (o)
+    elif opc = 6
+    then result := ENTIER (v / 10)
+    fi;
+    result
+end;
+
+proc solve_5_1 = (string raw_input) string:
+begin
+    int n := UPB raw_input;
+
+    { parse the buttons: tokens like [*6] separated by spaces }
+    int nb := 0;
+    [16]int opc, a1s, a2s;
+    int i := LWB raw_input;
+    while i <= n
+    do
+        if raw_input[i] = "["
+        then
+            int j := i + 1;
+            while j <= n andth raw_input[j] /= "]"
+            do j +:= 1 od;
+            string inner := raw_input[i + 1:j - 1];
+            nb +:= 1;
+            bool is_replace := false;
+            for q to UPB inner do if inner[q] = "-" then is_replace := true fi od;
+            string c1 := inner[LWB inner];
+            if c1 = "*"
+            then opc[nb] := 2; a1s[nb] := parse_int (inner[LWB inner + 1:UPB inner])
+            elif c1 = "/"
+            then opc[nb] := 3; a1s[nb] := parse_int (inner[LWB inner + 1:UPB inner])
+            elif is_replace
+            then
+                opc[nb] := 4;
+                a1s[nb] := digit_val (inner[LWB inner]);
+                a2s[nb] := digit_val (inner[UPB inner])
+            elif inner = "oct"
+            then opc[nb] := 5
+            elif inner = "bksp"
+            then opc[nb] := 6
+            else opc[nb] := 1; a1s[nb] := parse_int (inner)
+            fi;
+            i := j + 1
+        else i +:= 1
+        fi
+    od;
+
+    { collect distinct values reachable in at most 3 presses }
+    int numc := 0;
+    [1024]int vals;
+    proc add_val = (int v) void:
+    begin
+        bool seen := false;
+        for q to numc do if vals[q] = v then seen := true fi od;
+        if NOT seen then numc +:= 1; vals[numc] := v fi
+    end;
+
+    add_val (0);
+    for i1 to nb
+    do add_val (apply_button (0, opc[i1], a1s[i1], a2s[i1]))
+    od;
+    for i1 to nb
+    do
+        int v1 := apply_button (0, opc[i1], a1s[i1], a2s[i1]);
+        for i2 to nb
+        do add_val (apply_button (v1, opc[i2], a1s[i2], a2s[i2]))
+        od
+    od;
+    for i1 to nb
+    do
+        int v1 := apply_button (0, opc[i1], a1s[i1], a2s[i1]);
+        for i2 to nb
+        do
+            int v2 := apply_button (v1, opc[i2], a1s[i2], a2s[i2]);
+            for i3 to nb
+            do add_val (apply_button (v2, opc[i3], a1s[i3], a2s[i3]))
+            od
+        od
+    od;
+
+    int total := 0;
+    for q to numc do total +:= vals[q] od;
+    show_int (total)
+end;

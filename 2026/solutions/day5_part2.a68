@@ -1,0 +1,115 @@
+{ Day 5 part 2: unlimited presses, but the screen holds at most four
+  digits; a button whose result exceeds four digits does nothing.
+  BFS over the 0..9999 state space from 0. }
+proc apply_button_p2 = (int v, int opc, int a1, int a2) int:
+begin
+    int result := v;
+    if opc = 1
+    then
+        int r := (v = 0 | a1 | v*10 + a1);
+        result := (r <= 9999 | r | v)
+    elif opc = 2
+    then
+        int r := v * a1;
+        result := (r <= 9999 | r | v)
+    elif opc = 3
+    then result := ENTIER (v / a1)
+    elif opc = 4
+    then
+        string s := show_int (v), t := "";
+        for q to UPB s
+        do
+            string c := s[q];
+            (digit_val (c) = a1 | t := t + REPR (ABS "0" + a2) | t := t + c)
+        od;
+        int r := parse_int (t);
+        result := (r <= 9999 | r | v)
+    elif opc = 5
+    then
+        int r := v;
+        string o := "";
+        if r = 0
+        then o := "0"
+        else
+            while r /= 0
+            do o := REPR (ABS "0" + (r %* 8)) + o;
+               r %:= 8
+            od
+        fi;
+        int rr := parse_int (o);
+        result := (rr <= 9999 | rr | v)
+    elif opc = 6
+    then result := ENTIER (v / 10)
+    fi;
+    result
+end;
+
+proc solve_5_2 = (string raw_input) string:
+begin
+    int n := UPB raw_input;
+
+    int nb := 0;
+    [16]int opc, a1s, a2s;
+    int i := LWB raw_input;
+    while i <= n
+    do
+        if raw_input[i] = "["
+        then
+            int j := i + 1;
+            while j <= n andth raw_input[j] /= "]"
+            do j +:= 1 od;
+            string inner := raw_input[i + 1:j - 1];
+            nb +:= 1;
+            bool is_replace := false;
+            for q to UPB inner do if inner[q] = "-" then is_replace := true fi od;
+            string c1 := inner[LWB inner];
+            if c1 = "*"
+            then opc[nb] := 2; a1s[nb] := parse_int (inner[LWB inner + 1:UPB inner])
+            elif c1 = "/"
+            then opc[nb] := 3; a1s[nb] := parse_int (inner[LWB inner + 1:UPB inner])
+            elif is_replace
+            then
+                opc[nb] := 4;
+                a1s[nb] := digit_val (inner[LWB inner]);
+                a2s[nb] := digit_val (inner[UPB inner])
+            elif inner = "oct"
+            then opc[nb] := 5
+            elif inner = "bksp"
+            then opc[nb] := 6
+            else opc[nb] := 1; a1s[nb] := parse_int (inner)
+            fi;
+            i := j + 1
+        else i +:= 1
+        fi
+    od;
+
+    [10000]bool seen;
+    for q to 10000 do seen[q] := false od;
+    seen[1] := true;  { value 0 }
+
+    [10000]int queue;
+    int head := 1, tail := 1;
+    queue[1] := 0;
+    while head <= tail
+    do
+        int v := queue[head];
+        head +:= 1;
+        for b to nb
+        do
+            int w := apply_button_p2 (v, opc[b], a1s[b], a2s[b]);
+            if NOT seen[w + 1]
+            then
+                seen[w + 1] := true;
+                tail +:= 1;
+                queue[tail] := w
+            fi
+        od
+    od;
+
+    int total := 0;
+    for q to 10000
+    do
+        if seen[q] then total +:= q - 1 fi
+    od;
+    show_int (total)
+end;

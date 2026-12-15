@@ -1,0 +1,518 @@
+{ Day 10: Icy Expanse — move every robot into its own shelter with the
+  fewest instructions, then multiply the minima across regions.
+
+  Regions are separated by blank lines. Tiles: paths (.), crystals (#,
+  impassable), robots (@) and shelters (S). Robots move one tile per
+  instruction and may not overlap. For each region the answer is the
+  minimum-cost assignment of robots to shelters, where the assignment
+  cost is the shortest-path distance (in instructions) through passable
+  tiles. Part 1 multiplies the per-region minima. }
+
+proc day10_dr = (int d) int:
+begin
+    int r := 0;
+    if d = 1 then r := -1 elif d = 2 then r := 1 fi;
+    r
+end;
+
+proc day10_dc = (int d) int:
+begin
+    int c := 0;
+    if d = 3 then c := -1 elif d = 4 then c := 1 fi;
+    c
+end;
+
+proc day10_long_from_int = (int v) long int:
+begin
+    if v = 0 then long 0
+    else
+        begin
+            string digits := "";
+            int iv := ABS v;
+            while iv > 0
+            do int d := iv %* 10;
+               digits := REPR (ABS "0" + d) + digits;
+               iv %:= 10
+            od;
+            long int n := long 0;
+            for k to UPB digits
+            do n := n * (long 10) + digit_long (digits[k]) od;
+            (v < 0 | -n | n)
+        end
+    fi
+end;
+
+proc solve_10_1 = (string raw_input) string:
+begin
+    string nl := "'n";
+    int n := UPB raw_input;
+    long int product := long 1;
+
+    [1:128, 1:512]int passable;
+    [1:128, 1:512]int dist;
+    [1:8192]int queue_x, queue_y;
+    [1:32]int rr_x, rr_y, sh_x, sh_y;
+    [1:32, 1:32]int dd;
+
+    [1:128]string rows;
+    int nrows := 0;
+
+    proc flush_region = void:
+    begin
+        if nrows > 0
+        then
+            int rob := 0, shl := 0;
+            for y to nrows
+            do
+                for x to UPB rows[y]
+                do
+                    char ch := rows[y][x];
+                    passable[y, x] := (ch = "#" | 0 | 1);
+                    if ch = "@"
+                    then rob +:= 1; rr_x[rob] := x; rr_y[rob] := y
+                    elif ch = "S"
+                    then shl +:= 1; sh_x[shl] := x; sh_y[shl] := y
+                    fi
+                od
+            od;
+
+            for r from 1 to rob
+            do
+                for y from 1 to nrows
+                do for x from 1 to UPB rows[y] do dist[y, x] := -1 od od;
+                int head := 1, tail := 1;
+                dist[rr_y[r], rr_x[r]] := 0;
+                queue_x[1] := rr_x[r]; queue_y[1] := rr_y[r];
+                while head <= tail
+                do
+                    int qx := queue_x[head], qy := queue_y[head]; head +:= 1;
+                    int qd := dist[qy, qx];
+                    for d to 4
+                    do
+                        int ny := qy + day10_dr (d), nx := qx + day10_dc (d);
+                        if ny >= 1 AND ny <= nrows
+                           AND nx >= 1 AND nx <= UPB rows[ny]
+                           AND passable[ny, nx] = 1 AND dist[ny, nx] = -1
+                        then
+                            dist[ny, nx] := qd + 1;
+                            tail +:= 1; queue_x[tail] := nx; queue_y[tail] := ny
+                        fi
+                    od
+                od;
+                for s from 1 to shl do dd[r, s] := dist[sh_y[s], sh_x[s]] od
+            od;
+
+            { Min-cost assignment over shelter subsets. }
+            long int big := day10_long_from_int (1000000) * (long 1000) +
+                            day10_long_from_int (999999);
+            [1:32, 0:8191]long int dp;
+            int maxmask := 1;
+            for s from 1 to shl do maxmask *:= 2 od;
+            maxmask -:= 1;
+            for ri from 1 to rob + 1
+            do for m from 0 to maxmask do dp[ri, m] := big od od;
+            dp[1, 0] := long 0;
+            for ri from 1 to rob
+            do
+                for m from 0 to maxmask
+                do
+                    if dp[ri, m] < big
+                    then
+                        for s from 1 to shl
+                        do
+                            int shift := 1;
+                            for t to s - 1 do shift *:= 2 od;
+                            int rembits := m MOD (2 * shift);
+                            if rembits < shift AND dd[ri, s] >= 0
+                            then
+                                long int cand := dp[ri, m] +
+                                    day10_long_from_int (dd[ri, s]);
+                                int nm := m + shift;
+                                if cand < dp[ri + 1, nm]
+                                then dp[ri + 1, nm] := cand fi
+                            fi
+                        od
+                    fi
+                od
+            od;
+
+            long int best := big;
+            for m from 0 to maxmask
+            do if dp[rob + 1, m] < best then best := dp[rob + 1, m] fi od;
+            if best >= big
+            then
+                err_line ("day 10: unreachable shelter assignment in a region");
+                posix_exit (1)
+            fi;
+            product := product * best;
+            nrows := 0
+        fi
+    end;
+
+    int i := LWB raw_input;
+    while i <= n
+    do
+        int j := i;
+        while j <= n andth raw_input[j] /= nl[1] do j +:= 1 od;
+        string line := (j > i | raw_input[i:j - 1] | "");
+        if UPB trim_end (line) = 0
+        then flush_region
+        else
+            nrows +:= 1;
+            rows[nrows] := line
+        fi;
+        i := j + 1
+    od;
+    flush_region;
+
+    show_long (product)
+end;
+
+{ ---- Part 2: broadcast mode ---------------------------------------------
+
+  One instruction is broadcast to all robots each turn; every robot moves
+  if it is able to do so, otherwise stays put. Robots in shelters still
+  follow instructions (and leave shelters when instructed), but may not
+  move onto crystals or onto a tile already taken at the start of the
+  turn. Find the minimum instructions after which every robot is in its
+  own shelter at the same time; multiply the minima across all regions.
+
+  Solved as A* over joint sorted robot positions. The heuristic is the
+  maximum over robots of the grid distance from its tile to the nearest
+  shelter (multi-source BFS from the shelters once per region): a
+  broadcast delivers at most one step per robot, so a robot can never be
+  ready before its own distance — that max is an admissible bound. }
+
+proc solve_10_2 = (string raw_input) string:
+begin
+    string nl := "'n";
+    int n := UPB raw_input;
+    long int product := long 1;
+
+    [1:128]string rows;
+    int nrows := 0;
+
+    { Heap, not automatic. A local row is lowered to a dynamic C frame
+      (sub sp) of the enclosing procedure. These pools are hundreds of
+      MB, far past Docker's default 8192 KB stack, and ga68 then dies
+      with SIGSEGV and no diagnostic. A `heap` sample-generator calls
+      _libga68_malloc instead. }
+    heap [1:50000000, 1:17]int kpos;
+    heap [1:50000000]int knext;
+    heap [1:50000000]int kgscore;
+    [1:2000003]int bucket;
+    int nkeys := 0;
+    for b to 2000003 do bucket[b] := 0 od;
+
+    heap [1:40000000]int pjid;
+    heap [1:40000000]int pjf;
+    int pqn := 0;
+
+    proc p2_hash = (ref []int key, int count) int:
+    begin
+        int h := 131;
+        for i to count do h := (h * 131 + key[i]) MOD 2000003 od;
+        h + 1
+    end;
+
+    proc p2_find = (ref []int key, int count) int:
+    begin
+        int h := p2_hash (key, count);
+        int idx := bucket[h];
+        int result := 0;
+        bool searching := true;
+        while idx /= 0 AND searching
+        do
+            if kpos[idx, 1] = count
+            then
+                bool ae := true;
+                for i to count do if kpos[idx, i + 1] /= key[i] then ae := false fi od;
+                if ae then result := idx; searching := false fi
+            fi;
+            if searching then idx := knext[idx] fi
+        od;
+        result
+    end;
+
+    { Insert or relax: returns the state id; lowers the stored g when the
+      new one is better (lazy A* deletion relies on gscore decreasing), and
+      sets p2_status: 1 = new state, 2 = relaxed to a better g, 0 = known
+      state, nothing changed (the caller must not re-push then). }
+    int p2_status := 0;
+    proc p2_probe = (ref []int key, int count, int g) int:
+    begin
+        int h := p2_hash (key, count);
+        int result := p2_find (key, count);
+        if result /= 0
+        then
+            p2_status := 0;
+            if kgscore[result] > g
+            then kgscore[result] := g; p2_status := 2 fi
+        else
+            if nkeys >= 50000000
+            then err_line ("day 10 part 2: state pool exhausted"); posix_exit (1) fi;
+            nkeys +:= 1;
+            kpos[nkeys, 1] := count;
+            for i to count do kpos[nkeys, i + 1] := key[i] od;
+            kgscore[nkeys] := g;
+            knext[nkeys] := bucket[h];
+            bucket[h] := nkeys;
+            result := nkeys;
+            p2_status := 1
+        fi;
+        result
+    end;
+
+    proc p2_load = (int id, ref []int key) void:
+    begin
+        for i to 17 do key[i] := kpos[id, i] od
+    end;
+
+    proc pq_push = (int id, int fval) void:
+    begin
+        pqn +:= 1;
+        if pqn > 40000000
+        then err_line ("day 10 part 2: priority queue exhausted"); posix_exit (1) fi;
+        pjid[pqn] := id; pjf[pqn] := fval;
+        int j := pqn;
+        bool going := true;
+        while j > 1 AND going
+        do
+            int up := j OVER 2;
+            if pjf[up] > pjf[j]
+            then
+                int tf := pjf[up]; pjf[up] := pjf[j]; pjf[j] := tf;
+                int ti := pjid[up]; pjid[up] := pjid[j]; pjid[j] := ti;
+                j := up
+            else going := false
+            fi
+        od
+    end;
+
+    proc pq_pop = (ref int r_f, ref int r_id) void:
+    begin
+        r_f := pjf[1]; r_id := pjid[1];
+        pqn -:= 1;
+        if pqn > 0
+        then
+            pjf[1] := pjf[pqn + 1]; pjid[1] := pjid[pqn + 1];
+            int j := 1;
+            bool going := true;
+            while going
+            do
+                int l := 2 * j, r := l + 1;
+                int small := j;
+                if l <= pqn AND pjf[l] < pjf[small] then small := l fi;
+                if r <= pqn AND pjf[r] < pjf[small] then small := r fi;
+                if small = j then going := false
+                else
+                    int tf := pjf[small]; pjf[small] := pjf[j]; pjf[j] := tf;
+                    int ti := pjid[small]; pjid[small] := pjid[j]; pjid[j] := ti;
+                    j := small
+                fi
+            od
+        fi
+    end;
+
+    proc p2_flush = void:
+    begin
+        if nrows > 0
+        then
+            nkeys := 0;
+            pqn := 0;
+            for b to 2000003 do bucket[b] := 0 od;
+            [1:128, 1:512]int passable;
+            [1:32]int rx, ry, sx, sy;
+            int rob := 0, shl := 0;
+            for y to nrows
+            do
+                for x to UPB rows[y]
+                do
+                    char ch := rows[y][x];
+                    passable[y, x] := (ch = "#" | 0 | 1);
+                    if ch = "@"
+                    then rob +:= 1; rx[rob] := x; ry[rob] := y
+                    elif ch = "S"
+                    then shl +:= 1; sx[shl] := x; sy[shl] := y
+                    fi
+                od
+            od;
+
+            { goal: shelter list sorted ascending as packed y*512+x }
+            [1:32]int goal;
+            for i to shl do goal[i] := sy[i] * 512 + sx[i] od;
+            for a from 1 to shl - 1
+            do int best := a;
+               for b from a + 1 to shl
+               do if goal[b] < goal[best] then best := b fi od;
+               int t := goal[a]; goal[a] := goal[best]; goal[best] := t
+            od;
+
+            [1:32]int glist;
+            for i to shl do glist[i] := goal[i] od;
+
+            { start key, sorted }
+            [1:32]int start;
+            for i to rob do start[i] := ry[i] * 512 + rx[i] od;
+            for a from 1 to rob - 1
+            do int best := a;
+               for b from a + 1 to rob
+               do if start[b] < start[best] then best := b fi od;
+               int t := start[a]; start[a] := start[best]; start[best] := t
+            od;
+
+            { distance to nearest shelter per tile: multi-source BFS }
+            [1:128, 1:512]int pdist;
+            for y from 1 to 128 do for x from 1 to 512 do pdist[y, x] := -1 od od;
+            [1:8192]int bq_x, bq_y;
+            int bhead := 1, btail := 0;
+            for i to shl
+            do
+                pdist[sy[i], sx[i]] := 0;
+                btail +:= 1;
+                bq_x[btail] := sx[i]; bq_y[btail] := sy[i]
+            od;
+            while bhead <= btail
+            do
+                int qx := bq_x[bhead], qy := bq_y[bhead];
+                bhead +:= 1;
+                int qd := pdist[qy, qx];
+                for d to 4
+                do
+                    int ny := qy + day10_dr (d), nx := qx + day10_dc (d);
+                    bool ok := (ny >= 1) andth (ny <= nrows);
+                    if ok then ok := (nx >= 1) andth (nx <= UPB rows[ny]) fi;
+                    if ok then ok := (passable[ny, nx] = 1) andth (pdist[ny, nx] = -1) fi;
+                    if ok then
+                        pdist[ny, nx] := qd + 1;
+                        btail +:= 1;
+                        bq_x[btail] := nx; bq_y[btail] := ny
+                    fi
+                od
+            od;
+
+            [1:17]int wkey;
+            int count := rob;
+            for i to rob do wkey[i] := start[i] od;
+            int start_id := p2_probe (wkey, count, 0);
+            int sh := 0;
+            for i to rob
+            do
+                int p := start[i];
+                int ny := p OVER 512, nx := p MOD 512;
+                int dd := pdist[ny, nx];
+                if dd > sh then sh := dd fi
+            od;
+            pq_push (start_id, sh);
+
+            int answer := -1;
+            bool done := false;
+            int nodes := 0;
+            while pqn > 0 AND NOT done
+            do
+                int cf := 0, cid := 0;
+                pq_pop (cf, cid);
+                nodes +:= 1;
+                if (nodes MOD 5000000) = 0
+                then err_line ("tick nodes=" + show_int (nodes) + " nkeys=" + show_int (nkeys)) fi;
+                [1:17]int ss;
+                p2_load (cid, ss);
+                int cnt := ss[1];
+
+                { heuristic: max over robots of distance to nearest shelter }
+                int hval := 0;
+                for i to cnt
+                do
+                    int p := ss[i + 1];
+                    int ny := p OVER 512, nx := p MOD 512;
+                    int dd := pdist[ny, nx];
+                    if dd > hval then hval := dd fi
+                od;
+                int gcur := cf - hval;
+
+                if kgscore[cid] = gcur
+                then
+                    { best-g expansion of this state }
+                    bool iseq := (cnt = shl);
+                    for i to cnt
+                    do if iseq AND ss[i + 1] /= glist[i] then iseq := false fi od;
+                    if iseq
+                    then
+                        done := true; answer := gcur
+                    else
+                        int g := gcur + 1;
+                        for d to 4
+                        do
+                            int dy := day10_dr (d), dx := day10_dc (d);
+                            [1:17]int ns;
+                            for i to cnt
+                            do
+                                int p := ss[i + 1];
+                                int py := p OVER 512, px := p MOD 512;
+                                int ny := py + dy, nx := px + dx;
+                                int npack := ny * 512 + nx;
+                                bool ok := false;
+                                if ny >= 1 andth ny <= nrows
+                                then
+                                    if nx >= 1 andth nx <= UPB rows[ny]
+                                    then ok := passable[ny, nx] = 1 fi
+                                fi;
+                                bool occu := false;
+                                for j to cnt
+                                do if ss[j + 1] = npack then occu := true fi od;
+                                if ok AND NOT occu
+                                then ns[i] := npack
+                                else ns[i] := p
+                                fi
+                            od;
+                            { insertion sort of positions (ns[1..cnt]) }
+                            for a from 2 to cnt
+                            do int v := ns[a]; int j := a;
+                               while j > 1 andth ns[j - 1] > v
+                               do ns[j] := ns[j - 1]; j -:= 1 od;
+                               ns[j] := v
+                            od;
+                            int nid := p2_probe (ns, cnt, g);
+                            if p2_status /= 0
+                            then
+                                int fh := 0;
+                                for i to cnt
+                                do
+                                    int ny := ns[i] OVER 512, nx := ns[i] MOD 512;
+                                    int dd := pdist[ny, nx];
+                                    if dd > fh then fh := dd fi
+                                od;
+                                pq_push (nid, g + fh)
+                            fi
+                        od
+                    fi
+                fi
+            od;
+
+            if answer = -1
+            then err_line ("day 10: unreachable shelter occupancy in a region");
+                 posix_exit (1)
+            fi;
+            product := product * day10_long_from_int (answer);
+            nrows := 0
+        fi
+    end;
+
+    int i := LWB raw_input;
+    while i <= n
+    do
+        int j := i;
+        while j <= n AND raw_input[j] /= nl[1] do j +:= 1 od;
+        string line := (j > i | raw_input[i:j - 1] | "");
+        if UPB trim_end (line) = 0
+        then p2_flush
+        else
+            nrows +:= 1;
+            rows[nrows] := line
+        fi;
+        i := j + 1
+    od;
+    p2_flush;
+
+    show_long (product)
+end;

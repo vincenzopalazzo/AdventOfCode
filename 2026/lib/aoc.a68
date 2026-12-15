@@ -1,0 +1,116 @@
+{ Advent of Code helpers for ga68. }
+{ No Revised Report transput yet: use puts, gets, getchar, fopen. }
+{ Strings are 1-based. Newline inside a literal is the break quote-n. }
+
+proc show_int = (int n) string:
+begin
+    if n = 0
+    then "0"
+    else
+        int v := ABS n;
+        string s := "";
+        while v /= 0
+        do string digit := "0";
+           digit[1] := REPR (ABS "0" + (v %* 10));
+           s := digit + s;
+           v %:= 10
+        od;
+        (n < 0 | "-" + s | s)
+    fi
+end;
+
+proc put_int = (int n) void:
+    puts (show_int (n));
+
+proc put_line = (string s) void:
+    puts (s + "'n");
+
+{ Parse a leading signed integer. Stops at the first non-digit. }
+proc parse_int = (string s) int:
+begin
+    int i := LWB s, n := 0, sign := 1;
+    while i <= UPB s andth s[i] = " "
+    do i +:= 1 od;
+    if i <= UPB s andth s[i] = "-"
+    then sign := -1; i +:= 1
+    elif i <= UPB s andth s[i] = "+"
+    then i +:= 1
+    fi;
+    while i <= UPB s andth (s[i] >= "0" AND s[i] <= "9")
+    do n := n * 10 + ABS s[i] - ABS "0";
+       i +:= 1
+    od;
+    sign * n
+end;
+
+proc puts_int_line = (int n) void:
+begin
+    put_int (n);
+    puts ("'n")
+end;
+
+proc err_line = (string s) void:
+    fputs (stderr, s + "'n");
+
+{ Drop trailing spaces, tabs and newlines so "11'n" compares equal to "11". }
+proc trim_end = (string s) string:
+begin
+    int n := UPB s;
+    while n >= LWB s andth (s[n] = "'n" OR s[n] = "'r" OR s[n] = " " OR s[n] = "'t")
+    do n -:= 1 od;
+    (n < LWB s | "" | s[:n])
+end;
+
+{ Read a whole file. fgets yields one line, including the newline, or empty at EOF. }
+proc read_file = (string path) string:
+begin
+    int fd = fopen (path, file_o_rdonly);
+    if fd = -1
+    then err_line ("cannot open " + path);
+         posix_exit (1);
+         ""
+    else
+        string all := "", line := fgets (fd, 0);
+        while UPB line > 0
+        do all +:= line;
+           line := fgets (fd, 0)
+        od;
+        fclose (fd);
+        all
+    fi
+end;
+
+{ Yields false when the file is absent. Does not exit. }
+proc try_read = (string path, ref string content) bool:
+begin
+    int fd = fopen (path, file_o_rdonly);
+    if fd = -1
+    then false
+    else
+        content := "";
+        string line := fgets (fd, 0);
+        while UPB line > 0
+        do content +:= line;
+           line := fgets (fd, 0)
+        od;
+        fclose (fd);
+        true
+    fi
+end;
+
+proc write_file = (string path, string content) void:
+begin
+    int fd := fopen (path, file_o_wronly OR file_o_trunc);
+    if fd = -1
+    then fd := fcreate (path, 8r644)
+    fi;
+    if fd = -1
+    then err_line ("cannot write " + path);
+         posix_exit (1)
+    fi;
+    fputs (fd, content);
+    if UPB content = 0 orel content[UPB content] /= "'n"
+    then fputs (fd, "'n")
+    fi;
+    fclose (fd)
+end;
