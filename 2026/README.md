@@ -60,6 +60,11 @@ Layout:
   a suspected ga68 location-generator stack-allocation bug, reduced in
   [scratch.a68](scratch.a68); the GCC patch is a proposal, not a fix that
   was compiled here.
+- [asm/](asm) — an independent AArch64 assembly implementation of every
+  day (GNU `as`, static `ld`, raw Linux syscalls, no libc). See
+  [asm/README.md](asm/README.md) and the concept guide
+  [guide/assembly-101.md](guide/assembly-101.md). `asm/check.sh` builds
+  and verifies all 47 example/real cases in the arm64 container.
 
 ## Status
 
@@ -70,3 +75,10 @@ Days 1–12 complete (24★/24★, every day calendar page showed `**` on
 hello, the worked examples, the day-0 harness, and every published day and
 part, each matching the `.out` file in its directory. Per-day solutions are
 in `solutions/`, with write-ups in `dayN/`. Advent of Code 2026 is complete.
+
+The AArch64 assembly port in `asm/` was added on 2026-12-17. Its
+`./asm/check.sh` was run green that day (47/47 cases: day 0, every
+published example, and every real part, including day 12
+`1081927349289874`), producing a static aarch64 ELF. GitHub Actions is
+currently billing-locked, so CI could not be exercised for this change;
+the container run is the live verification.
