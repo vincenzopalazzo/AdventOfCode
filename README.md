@@ -28,7 +28,7 @@ Status wording: star counts below were verified directly against `https://advent
 - [Year 2023](2023): Complete (50★/50★, site-verified 2026-12-13). Ruby.
 - [Year 2024](2024): Complete (50★/50★, site-verified 2026-12-13). Go.
 - [Year 2025](2025): Complete (24★/24★, site-verified 2026-12-14). Days 1–12 complete. Carbon (toolchain pinned in `Makefile`, nightly 2026.12.07, sha256-verified).
-- [Year 2026](2026): Complete (24★/24★, site-verified 2026-12-15). Algol 68 (`ga68` / GCC 16), imported verbatim from the experiment repo `git.hedwig.sh/vincenzopalazzo/aoc-algol68` on 2026-12-15 (`./2026/check.sh` green); that repo is archived after this import merged.
+- [Year 2026](2026): Complete (24★/24★, site-verified 2026-12-15). Algol 68 (`ga68` / GCC 16), imported verbatim from the experiment repo `git.hedwig.sh/vincenzopalazzo/aoc-algol68` on 2026-12-15 (`./2026/check.sh` green); that repo is archived after this import merged. Also includes a pure AArch64 assembly port (`2026/asm/`, GNU `as` + raw Linux syscalls, no libc) whose `./asm/check.sh` passed all 47 example/real cases on 2026-12-17 (local/container verification; GitHub Actions billing-locked).
 
 
 ## License
